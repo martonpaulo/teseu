@@ -1,0 +1,40 @@
+# Teseu
+
+Rules for a project that changes every part and stays the same project.
+
+> **State: draft 0.** The rules are written. The tool that checks them, the Claude skill and the site do not exist yet. [The issues](https://github.com/martonpaulo/teseu/issues) say what comes next.
+
+## The ship
+
+The people of Athens kept the ship of Theseus. When a plank rotted, they put a new one in its place. After many years no old plank was left. Philosophers have asked since then: is it still the same ship?
+
+Software lives this every day. The name changes. The database changes. The app becomes a page, the page gets an API, the vendor closes.
+
+Teseu is the Portuguese name of Theseus. It says how to build so that each plank can be replaced alone. It also says what must never be lost on the way:
+
+- the rules of the product
+- the data of the person
+- the promises made to others
+
+## The rules in one minute
+
+1. **Three places from day one**: the core (the rules), the edges (one adapter for each outside thing that you use) and the form (an app, a page, a command, an API).
+2. **Growth adds files and moves none.**
+3. **The name is data.** What must not change with it is written down.
+4. **Versions, channels and APIs are promises**, and each says what may break and when.
+5. **Each part is checked alone**, inside a budget of time and memory.
+6. **Your choices are yours.** No language, host, framework or vendor is fixed. Each choice is recorded with its reason.
+
+[Read the twenty rules](docs/rules.md). [See where they come from](docs/evidence.md), with the numbers and their limits.
+
+## Use it today
+
+Give the page of rules to your coding agent, or read it before you create the first folder:
+
+```text
+Read https://raw.githubusercontent.com/martonpaulo/teseu/main/docs/rules.md and propose the first folders of this project. Say which rules do not fit it, and why.
+```
+
+## Licence
+
+[MIT](LICENSE). Files made to be copied into your project will say MIT-0, so they need no notice.
