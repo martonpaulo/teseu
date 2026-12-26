@@ -74,11 +74,60 @@ These come from [the examples](../examples/), run on one Linux laptop with Go 1.
 
 **Channels on a module proxy.** [The trial](reference/versions-and-channels.md#a-trial-on-a-scratch-registry) took one module from alpha to beta to stable on a file-based Go module proxy. Its output is in [`examples/channels/output.txt`](../examples/channels/output.txt).
 
+## The blind trial
+
+Run on 26 December 2026, on one Linux laptop, with Go 1.27.5, Node 26.15.1 and the host's `sqlite3` 3.54.1, against Draft 0 at `ce603bd`. The rules were read from the README on, as on a first day, with the reference pages that it links. No note of the rules' authors was read.
+
+The product is made up: a server where a small team books rooms, with a JSON API, sign-in by token, a JSON file and a web page. A follows the rules. B is the usual Go layout: one `main` package, with the page embedded. Day one was frozen by a commit before the steps were written. Each step was then built in both, one commit each, and every test passed after each commit.
+
+| | A | B |
+| :--- | ---: | ---: |
+| Day one: files, lines | 32, 1,774 | 10, 643 |
+| Step 1, a terminal client for Linux: added, edited | 7, 2 | 3, 0 |
+| Step 2, version 2 of the API, with full times: added, edited, removed | 6, 4, 2 | 2, 4, 0 |
+| Step 3, SQLite through the host's program, and a copy of the file: added, edited | 7, 2 | 2, 2 |
+| Step 4, a room out of service: added, edited | 12, 18 | 3, 8 |
+| After step 4: files, lines | 62, 3,664 | 20, 1,487 |
+| Files moved | 0 | 0 |
+| Edits outside the list of rule 7, by `growth_check.py`, steps 1 to 4 | 1, 4, 0, 16 | |
+| Edits to a file that holds a rule of the product, steps 1 to 4 | 0, 0, 0, 1 | 0, 1, 0, 2 |
+
+- **The server's core did not change** in step 2. In step 3 it gained one file, a snapshot of all the data for the copy, and no edit.
+- **Step 4 was the only step not known in any form before day one.** It edited 18 files in A: the use case and the store's interface in the core, every adapter of the stored data with its contract test, both versions of the API, both clients and the documents.
+- **Rules found inside a screen.** In A, one: the time fields step by 15 minutes, a hint that repeats the rule of the quarter hour. In B, the same hint, the end after the start and the limit of 4 hours in the page, and the rule of who may cancel and when, in the page and again in the terminal client.
+- **B's copies of the cancel rule read the day and the hours in the client's time zone**, not the server's. They show the wrong answer when the two zones differ, and no test of B catches it. In A the server sends `can_cancel`, so the second client needed no table of cases.
+- In step 2 of A, one of the 4 edits outside the list was the new client's joining file, which A had not added to the record's list. Two were the version 1 adapter of the terminal client, removed because nothing used it.
+- In step 4 a test of B's terminal client broke on the new route and was edited. In A the fake of the same test got its new methods in a new test file, which Go allows.
+
+**Checks.** With an empty private build cache, all the tests of A's server took 8.5 s and 288 MB, and those of B took 8.3 s and 292 MB: most of it builds the standard library. With a warm cache, each took under 1 s. After a change of one line in A's SQLite adapter, Go's test cache ran 2 of A's 8 test packages again: the adapter and the copy tool. B's server is one package, so every change runs all its tests.
+
+The trial's projects are kept in a scratch copy and are not published.
+
+## Outcomes
+
+Each finding of the blind trial ends in a change here, a proposed issue, or nothing to adopt.
+
+- **Fixed here.** [Rule 7](rules.md#7-growth-adds-and-does-not-move) said the root holds records only, and [the server page](reference/server.md#an-app-and-a-server-in-one-repository) put `cases/` and `api/` there. The root now also holds what several programs read.
+- **Fixed here.** A client that only shows what a server decides had no place to put a core. Two clients of the trial carried a core of types only. [When a rule is wrong for you](rules.md#when-a-rule-is-wrong-for-you) now says that such a client has no core.
+- **Fixed here.** A hint that repeats a rule, such as a time field that steps by 15 minutes, fit no kind of [the second-client page](reference/second-client.md#four-kinds-of-interface-rule). It is now a fourth kind, and it stays in the client's own code.
+- **Fixed here.** The first draft of the terminal client printed its usage with the display name in lower case, so a rename would have renamed the command. [Rule 9](rules.md#9-frozen-values-are-written-down) and [the names page](reference/names.md#frozen-values) now name a command and its settings as frozen values.
+- **Fixed here.** [Rule 14](rules.md#14-an-api-has-a-version-of-its-own) said that a value refused that was accepted before needs a new version. Read strictly, a new rule of the product, such as a room closed for repairs, would need a new version of every API. The rule now says it does not.
+- **Proposed issue: Rule 7: name the files that growth edits in practice, and let the record add to the list.** The README, the documents of an API, a new form's joining file, the store's interface and each adapter of a stored type were edited in every trial. Rule 7 also says nothing of a test that a new feature breaks.
+- **Proposed issue: Rule 7: let a step that replaces an adapter remove the old one.** Rule 3 asks to remove what nothing uses, and `growth_check.py` counts the removal against rule 7. Git also reports an old test and its successor as a move.
+- **Proposed issue: Rule 10: put each step between versions of a stored format in its adapter, and give each engine its own count.** A step in the core would have to name the fields of the file, and [the edges page](reference/edges.md#what-an-adapter-does) says only the adapter knows them. The trial had a file at version 2 and a database at version 2, each with its own samples.
+- **Proposed issue: Rule 10: say where a copy between two storage engines lives and what it proves.** The copy read the old engine through a file added to its adapter's package, and a snapshot added to the core. It wrote, read back, compared and left the original as it was.
+- **Proposed issue: Rule 8 and the server page: say where one value or one core lives when two programs share it.** The terminal client reached the display name only by pointing its build at the server's folder.
+- **Proposed issue: Rule 14: say whether two version folders may share code that is not a translation.** Version 2 copied about 50 lines of sign-in and error handling from version 1.
+- **Nothing to adopt: rule 6.1 held.** The server's `can_cancel` kept the second client free of the rule, and B's copies show what its absence costs.
+- **Nothing to adopt: rule 15 already fits a documented tool.** The flags of `sqlite3` are documented, so they count as promised. The probe of the trial was a choice.
+- **Nothing to adopt: the time zone data has a version.** The trial's record named none, but the host's package of zone data has one.
+- **Nothing to adopt: separate build units.** They saved under 1 s on this size, as in the earlier trials. A larger product is still to measure.
+
 ## What this does not show
 
 - No hour of work was measured, only files and commits.
 - The counts are floors: about 60 % of the changes were found, and 6.5 % of 170 labels read again were wrong.
 - Three large repositories hold 78 % of the issues that were read.
-- Whoever adopted the shape in the trials knew which steps would come. A blind trial is still to do.
+- Whoever adopted the shape in the first trials knew which steps would come. In [the blind trial](#the-blind-trial), the same person wrote day one, the steps and both layouts, and knew the kinds of three of the four steps from the issue that asked for them.
 - The trials of compiled languages, servers, APIs and channels are small and made up. No store and no public registry was used, so the rules on them still rest on the sources that they name.
 - No trial moved rules out of the screens of a real first client on macOS.

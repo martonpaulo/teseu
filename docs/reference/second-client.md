@@ -2,15 +2,16 @@
 
 This page shows [rule 6](../rules.md#6-a-rule-lives-where-every-client-reaches-it) when a product that started on one system gets a client on another. In the examples, the first client is in [Swift](../../examples/swift/), for a Mac, and the second is a [web page](../../examples/js/).
 
-## Three kinds of interface rule
+## Four kinds of interface rule
 
-The first client's rules are written in the words of its system. Sort each one into one of three kinds:
+The first client's rules are written in the words of its system. Sort each one into one of four kinds:
 
 | Kind | Example | Where it goes |
 | :--- | :--- | :--- |
 | What the person needs | «A late loan cannot be extended.» «Every destructive action can be undone.» | The core, or the server, so that every client reaches it |
 | How one system does it | «The Extend button is off in the toolbar.» «Undo is Command + Z, in the Edit menu.» | The notes of that client. The second client finds its own system's way |
 | Only drawing | «The late date is red.» «The list has 12 points of space between rows.» | The client's own code. Nothing is shared |
+| A hint that repeats a rule | «The time field steps by 15 minutes.» | The client's own code, as help. The core or the server still decides, and the client shows its refusal |
 
 A sentence of the second kind often hides one of the first kind. «The Extend button is off when the loan is late» holds the rule «a late loan cannot be extended».
 
@@ -19,7 +20,7 @@ A sentence of the second kind often hides one of the first kind. «The Extend bu
 1. **List.** Read each screen of the first client. Write each condition that changes what the person can do: an `if` near a button, a disabled control, a check before a save, an alert.
 2. **Sort.** Give each line one kind from the table above.
 3. **Move the first kind.** Move each rule that the person needs into the core, one at a time, with a table of cases. The screen then asks the core.
-4. **Leave the rest.** The second and the third kinds stay in the first client. Do not copy them to the second client.
+4. **Leave the rest.** The other kinds stay in the first client. Do not copy them to the second client: it finds its own way.
 
 Move a rule only when the second client needs it. [A project that already exists](adoption.md) says why.
 

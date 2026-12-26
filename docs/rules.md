@@ -85,7 +85,7 @@ Two known exceptions:
 - A screen asks one question when the new system lacks a function.
 - In a compiled language, a part that becomes its own build unit needs new import lines.
 
-For this to hold, **the root has records only** (the licence, the README, the project's record). Each program has its own named folder, even when there is one.
+For this to hold, **the root has records only**: the licence, the README, the project's record, and the files that several programs read, such as the documents of an API or a table of cases. Each program has its own named folder, even when there is one.
 
 Example: [`growth_check.py`](../examples/python/tool/growth_check.py).
 
@@ -99,7 +99,7 @@ Example: [`product.py`](../examples/python/core/product.py).
 
 ### 9. Frozen values are written down
 
-Some values must stay when the name changes, because a machine or another person holds them. Examples are a package name, a database name, a port, a link and a storage key. Write each one in the project's record, with the files that hold it and the reason. It changes only by a numbered migration.
+Some values must stay when the name changes, because a machine or another person holds them. Examples are a package name, a database name, a port, a link, a storage key, and the name of a command and of its settings. Write each one in the project's record, with the files that hold it and the reason. It changes only by a numbered migration.
 
 A rename that follows the name everywhere can hide a person's data. In one drill it changed the name of a database, and all 267 tests stayed green.
 
@@ -176,6 +176,8 @@ It is not the version of the product. The caller names the version, in the addre
 | A value accepted that was refused before | A value refused that was accepted before |
 | A fix that makes the answer match the documents | Another type, unit, default, order or meaning |
 
+A new rule of the product that refuses more, such as a room that is closed for repairs, applies to every version. It is not a change of the API, so it needs no new version.
+
 1. **Callers ignore what they do not know.** Write it in the documents of the API on day one.
 2. **Two versions work at the same time.** Each has its own folder and its own translation. The core has one shape and does not know that versions exist.
 3. **The old one has an end date**, written when the new one opens. You choose the time. [GitHub](https://docs.github.com/en/rest/about-the-rest-api/api-versions) gives 24 months. The answer can carry the date in the [`Deprecation`](https://www.rfc-editor.org/rfc/rfc9745.html) and [`Sunset`](https://www.rfc-editor.org/rfc/rfc8594.html) headers.
@@ -239,6 +241,7 @@ Example: [`exceptions_check.py`](../examples/python/tool/exceptions_check.py).
 - **A product that is one file on purpose** keeps one file. It has the three places as sections.
 - **A host that fixes the layout** wins. Write down which file it forces, and why.
 - **A product that speaks the host's words**, such as a tab manager, needs no translation of those words.
+- **A client that only shows what a server decides** has no core. Its edge talks to the server, and its form draws the answer.
 - **An existing project** takes the records and the checks first. Its files move only when a real change needs it.
 
 ## Words
