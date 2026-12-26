@@ -1,0 +1,7 @@
+# The names that the core may import, one per line, besides its own files.
+# Anything else is refused (rule 2). A new name here is a change that a reviewer sees.
+errors
+fmt
+sort
+strings
+time

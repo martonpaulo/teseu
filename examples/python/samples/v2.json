@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "loans": [
+    {"item": "Drill", "borrower": "Sam", "due": "2026-03-09", "returned": null},
+    {"item": "Tent", "borrower": "Kim", "due": "2026-04-01", "returned": "2026-03-30"}
+  ]
+}

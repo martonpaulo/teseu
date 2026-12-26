@@ -1,0 +1,31 @@
+# Record of the Go example
+
+The project's record of this made-up product: a server with two versions of its API, a command and a scheduled job.
+
+## Choices
+
+| Choice | Answer | Why | Cost to change |
+| :--- | :--- | :--- | :--- |
+| Language | Go, standard library only | One build tool and no packages to update | Every file |
+| Storage engine | One JSON file, or memory | Enough for one person, and easy to read in a test | One new adapter in `edges/` |
+| Version of the API | In the address: `/v1`, `/v2` | A person can try it in a browser | Every caller |
+
+## Frozen values
+
+| Value | Files | Reason |
+| :--- | :--- | :--- |
+| `/v1/loans` | `forms/api/v1/v1.go` | Callers of version 1 hold this address until its end date. |
+| `"format": 1` | `forms/command/command.go` | Programs read the JSON output of the command. |
+
+## Version 1 of the API
+
+- Marked old on 1 July 2026. It stops answering on 1 July 2027.
+- Callers ignore fields that they do not know.
+
+## Checks
+
+| Part | Command | Seconds | Memory MB |
+| :--- | :--- | ---: | ---: |
+| core | `go test ./core/...` | 30 | 500 |
+| core imports | `go run ./tool/checkcore core` | 30 | 500 |
+| all | `go test ./...` | 120 | 1000 |

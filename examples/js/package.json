@@ -1,0 +1,11 @@
+{
+  "name": "lend-web",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "The web client of Lend, a made-up product. An example of the rules of Teseu.",
+  "scripts": {
+    "test": "node --test tests/",
+    "build": "node forms/web/build.js"
+  }
+}

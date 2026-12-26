@@ -25,7 +25,7 @@ Teseu is the Portuguese name of Theseus. It says how to build so that each plank
 5. **Each part is checked alone**, inside a budget of time and memory.
 6. **Your choices are yours.** No language, host, framework or vendor is fixed. Each choice is recorded with its reason.
 
-[Read the twenty rules](docs/rules.md). [See where they come from](docs/evidence.md), with the numbers and their limits.
+[Read the twenty rules](docs/rules.md). [See them in folders and code](docs/reference/), in four languages. [See where they come from](docs/evidence.md), with the numbers and their limits.
 
 ## Use it today
 
@@ -34,6 +34,16 @@ Give the page of rules to your coding agent, or read it before you create the fi
 ```text
 Read https://raw.githubusercontent.com/martonpaulo/teseu/main/docs/rules.md and propose the first folders of this project. Say which rules do not fit it, and why.
 ```
+
+## Versions
+
+Teseu follows its own [rule 12](docs/rules.md#12-a-version-number-says-what-it-promises). What is public is the number and the name of each rule, because people cite them, and the files under MIT-0 in [`examples/`](examples/).
+
+- A rule that is removed or gets another number raises the first number.
+- A new rule or a new example raises the second.
+- Clearer words, with the same meaning, raise the third.
+
+There is one channel, stable. Until the first tag, the rules page says «Draft 0».
 
 ## Licence
 

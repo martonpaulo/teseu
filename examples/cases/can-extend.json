@@ -1,0 +1,12 @@
+{
+  "rule": "A loan can be extended at most twice, and never once it is late.",
+  "readers": ["examples/js/tests/extend.test.js", "examples/swift/Tests/LendCoreTests/ExtendTests.swift"],
+  "cases": [
+    {"name": "a new loan", "extensions": 0, "daysLate": 0, "expected": true},
+    {"name": "extended once", "extensions": 1, "daysLate": 0, "expected": true},
+    {"name": "extended twice", "extensions": 2, "daysLate": 0, "expected": false},
+    {"name": "due today is not late", "extensions": 0, "daysLate": 0, "expected": true},
+    {"name": "one day late", "extensions": 0, "daysLate": 1, "expected": false},
+    {"name": "late and extended once", "extensions": 1, "daysLate": 3, "expected": false}
+  ]
+}

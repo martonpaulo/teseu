@@ -1,0 +1,32 @@
+"""Each frozen value is still in each file that the record names (rule 9).
+
+    python3 -m tool.frozen_check [ROOT]
+
+Exit 0: every value is in place. 1: a value is missing. 2: nothing was judged.
+"""
+
+import sys
+from pathlib import Path
+
+from tool.record import code, read, table
+
+
+def run(root: Path) -> tuple[int, list[str]]:
+    rows = table(read(root / "RECORD.md"), "Frozen values")
+    out, judged, missing = [], 0, 0
+    for row in rows:
+        value = code(row["Value"])[0]
+        for name in code(row["Files"]):
+            judged += 1
+            path = root / name
+            if not path.exists() or value not in path.read_text(encoding="utf-8"):
+                missing += 1
+                out.append(f"{name} no longer holds the frozen value {value}: {row['Reason']}")
+    out.append(f"frozen_check: judged {judged} places, {missing} missing")
+    return (2 if judged == 0 else 1 if missing else 0), out
+
+
+if __name__ == "__main__":
+    status, lines = run(Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd())
+    print("\n".join(lines))
+    sys.exit(status)

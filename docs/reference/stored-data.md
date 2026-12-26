@@ -1,0 +1,62 @@
+# Stored data
+
+This page shows [rule 10](../rules.md#10-stored-data-has-one-owner-and-one-version) in code. The [Python example](../../examples/python/) holds each part of it.
+
+## One number from day one
+
+The file has one field for its version, from the first release:
+
+```json
+{
+  "version": 1,
+  "loans": [
+    {"item": "Drill", "person": "Sam", "due": "2026-03-09"}
+  ]
+}
+```
+
+Each engine has its own place for the number:
+
+| Engine | Where the number goes |
+| :--- | :--- |
+| A JSON or other text file | A field at the top, as above |
+| SQLite | `PRAGMA user_version` |
+| A server database | A table with one row, or the tool that runs the steps |
+| A key-value store in a browser or a phone | One key, such as `schema_version`, next to the data |
+
+## A step is a pure function
+
+[`core/migrate.py`](../../examples/python/core/migrate.py) has one step for each version. A step takes a document and returns a new one. It reads no file and no clock, so a test can call it with any input.
+
+```python
+def step_1_to_2(doc: dict) -> dict:
+    """Version 2 renamed "person" to "borrower" and added "returned"."""
+    loans = [
+        {"item": loan["item"], "borrower": loan["person"], "due": loan["due"], "returned": None}
+        for loan in doc["loans"]
+    ]
+    return {"version": 2, "loans": loans}
+```
+
+After its release, a step is never edited. A fix is a new step.
+
+## The one owner
+
+[`edges/json_store.py`](../../examples/python/edges/json_store.py) is the only code that reads or writes the file. When it reads an old file, it runs the steps in memory. When it writes, it writes the current version.
+
+## Data newer than the code
+
+A person can open the data with an old build, such as a phone that did not update. Then the adapter writes nothing and says why:
+
+```text
+$ python3 -m forms.command late ./folder-with-version-9
+Lend: the data has version 9 and this build knows 2: it writes nothing
+```
+
+[`test_store.py`](../../examples/python/tests/test_store.py) checks that the file is the same after the refusal. The Go example does the same in [`filestore/store_test.go`](../../examples/go/edges/filestore/store_test.go).
+
+## Samples
+
+Each released version leaves a made-up file in [`samples/`](../../examples/python/samples/): `v1.json`, then `v2.json`. [`test_core.py`](../../examples/python/tests/test_core.py) opens every sample with the current build, and it fails when the number of samples is not the number of versions.
+
+A sample holds every field that its version allows, with values that a person could write. It holds no data of a real person.

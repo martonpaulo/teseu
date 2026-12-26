@@ -1,0 +1,63 @@
+== 1. alpha only
+published v1.0.0-alpha.1
+  go get: go: downloading example.com/tally v1.0.0-alpha.1
+  go get: go: added example.com/tally v1.0.0-alpha.1
+  go.mod requires: require example.com/tally v1.0.0-alpha.1 // indirect
+  runs: alpha
+== 2. beta published
+published v1.0.0-beta.1
+  go get: go: downloading example.com/tally v1.0.0-beta.1
+  go get: go: upgraded example.com/tally v1.0.0-alpha.1 => v1.0.0-beta.1
+  go.mod requires: require example.com/tally v1.0.0-beta.1 // indirect
+  runs: beta
+== 3. stable published
+published v1.0.0
+  go get: go: downloading example.com/tally v1.0.0
+  go get: go: upgraded example.com/tally v1.0.0-beta.1 => v1.0.0
+  go.mod requires: require example.com/tally v1.0.0 // indirect
+  runs: stable
+== 4. the next beta: latest stays on stable
+published v1.1.0-beta.1
+  go.mod requires: require example.com/tally v1.0.0 // indirect
+  runs: stable
+  versions: example.com/tally v1.0.0-alpha.1 v1.0.0-beta.1 v1.0.0 v1.1.0-beta.1
+== 5. a person joins the beta by naming it
+  go get: go: downloading example.com/tally v1.1.0-beta.1
+  go get: go: upgraded example.com/tally v1.0.0 => v1.1.0-beta.1
+  go.mod requires: require example.com/tally v1.1.0-beta.1 // indirect
+  runs: beta-next
+== 6. the person leaves the beta for stable
+  go get: go: downgraded example.com/tally v1.1.0-beta.1 => v1.0.0
+  go.mod requires: require example.com/tally v1.0.0 // indirect
+  runs: stable
+== 7. a published version is changed in place
+  verifying example.com/tally@v1.0.0: checksum mismatch
+  	downloaded: h1:oXJxW7bnIqdV2MITjH42urR6kTBNjV2UI5vrB04N3YY=
+  	go.sum:     h1:b8d02/PkFMKcu2cjpgNVQsq1CAmJOMxhkBpbLtEMBOY=
+  
+  SECURITY ERROR
+  This download does NOT match an earlier download recorded in go.sum.
+  The bits may have been replaced on the origin server, or an attacker may
+  have intercepted the download attempt.
+  
+  For more information, see 'go help module-auth'.
+  go: downloading example.com/tally v1.0.0
+  verifying example.com/tally@v1.0.0: checksum mismatch
+  	downloaded: h1:oXJxW7bnIqdV2MITjH42urR6kTBNjV2UI5vrB04N3YY=
+  	go.sum:     h1:b8d02/PkFMKcu2cjpgNVQsq1CAmJOMxhkBpbLtEMBOY=
+  
+  SECURITY ERROR
+  This download does NOT match an earlier download recorded in go.sum.
+  The bits may have been replaced on the origin server, or an attacker may
+  have intercepted the download attempt.
+  
+  For more information, see 'go help module-auth'.
+== 8. close the beta: v1.1.0 retracts v1.1.0-beta.1
+published v1.1.0
+  go get: go: downloading example.com/tally v1.1.0
+  go get: go: upgraded example.com/tally v1.0.0 => v1.1.0
+  go.mod requires: require example.com/tally v1.1.0 // indirect
+  runs: stable-next
+  versions: example.com/tally v1.0.0-alpha.1 v1.0.0-beta.1 v1.0.0 v1.1.0
+  with retracted: example.com/tally v1.0.0-alpha.1 v1.0.0-beta.1 v1.0.0 v1.1.0-beta.1 v1.1.0
+  get the closed beta: go: warning: example.com/tally@v1.1.0-beta.1: retracted by module author: the beta is closed: use v1.1.0 go: to switch to the latest unretracted version, run: 	go get example.com/tally@latest go: downgraded example.com/tally v1.1.0 => v1.1.0-beta.1 

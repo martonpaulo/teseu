@@ -1,6 +1,6 @@
 # The rules of Teseu
 
-Draft 0. These rules are used and measured, but no tool checks them yet. Each rule has a name, so you can cite it.
+Draft 0. These rules are used and measured, but no tool checks them yet. Each rule has a name, so you can cite it. Each rule links to a short example that runs, and [the reference pages](reference/) show the folders and the code in four languages.
 
 Teseu is for a project of any size, by one person or a small team, with people or agents that write the code. It fixes no language, no framework, no host and no vendor.
 
@@ -27,9 +27,13 @@ Product code is in one of three places from the first commit, even with one file
 
 Code that never reaches the person, such as scripts and test support, is a fourth kind: `tool`. It may use everything, and no product code uses it.
 
+Example: [the folders of the Go example](../examples/go/).
+
 ### 2. A list of what the core may use
 
 The core imports its own files and the few names that you list, such as the language's math functions. Everything else is refused. A list of forbidden names does not work: in one trial it let a planted network call pass.
+
+Example: [`checkcore`](../examples/go/tool/checkcore/main.go).
 
 ### 3. One adapter for each outside thing you use
 
@@ -37,9 +41,13 @@ The adapter is the only file that names the outside thing. It turns outside data
 
 **Write nothing for a thing that you do not use.** A project that runs in Chrome has a Chrome adapter. It has no Firefox adapter until somebody asks for Firefox.
 
+Example: [`json_store.py`](../examples/python/edges/json_store.py).
+
 ### 4. One place joins the parts
 
 Each form has one small file that picks the adapters and hands them to the core. Only that file asks «which system is this?».
+
+Example: [`forms/api/main.go`](../examples/go/forms/api/main.go).
 
 ### 5. The form is a part
 
@@ -55,6 +63,8 @@ A product can have several forms at once. They share the core and never call eac
 
 A server has the same three places. A route is a form. The database, the queue and the mail service are edges.
 
+Example: [three forms on one core](../examples/go/forms/).
+
 ### 6. A rule lives where every client reaches it
 
 A product that starts on one system often gets a second client: a page after an app, or Linux after macOS. So:
@@ -63,6 +73,8 @@ A product that starts on one system often gets a second client: a page after an 
 2. When two clients share no language, one table of cases says the input and the expected result. The tests of both clients read that table.
 3. Each client follows the habits of its own system: its shortcuts, its menus, its words. Copying the look of the first client is not the goal.
 4. An interface rule says what the person needs («every destructive action can be undone»). How one system does it goes in that client's notes.
+
+Example: [one table of cases](../examples/cases/can-extend.json), read by two clients.
 
 ### 7. Growth adds and does not move
 
@@ -75,17 +87,23 @@ Two known exceptions:
 
 For this to hold, **the root has records only** (the licence, the README, the project's record). Each program has its own named folder, even when there is one.
 
+Example: [`growth_check.py`](../examples/python/tool/growth_check.py).
+
 ## What changes, and what must not
 
 ### 8. The name is data
 
 The display name is one value. Folders, types and scripts are named by what they do. A rename then changes one value and the texts that people read.
 
+Example: [`product.py`](../examples/python/core/product.py).
+
 ### 9. Frozen values are written down
 
 Some values must stay when the name changes, because a machine or another person holds them. Examples are a package name, a database name, a port, a link and a storage key. Write each one in the project's record, with the files that hold it and the reason. It changes only by a numbered migration.
 
 A rename that follows the name everywhere can hide a person's data. In one drill it changed the name of a database, and all 267 tests stayed green.
+
+Example: [`frozen_check.py`](../examples/python/tool/frozen_check.py) and its rename drill.
 
 ### 10. Stored data has one owner and one version
 
@@ -94,6 +112,8 @@ A rename that follows the name everywhere can hide a person's data. In one drill
 3. Each step from one version to the next is a pure function in the core, never edited after release.
 4. Code that meets a newer version than it knows writes nothing and says so.
 5. Each released version leaves a made-up sample. Every later build opens every sample.
+
+Example: [`migrate.py`](../examples/python/core/migrate.py) and its [samples](../examples/python/samples/).
 
 ### 11. Choices are recorded, not assumed
 
@@ -111,6 +131,8 @@ Teseu does not choose for you. For each choice below, your project writes what i
 
 A choice in this table needs no adapter of its own. It is a decision to record, and a store engine or a framework still stays inside its edge or its form.
 
+Example: [a record of choices](../examples/go/RECORD.md), and [time and language as values](../examples/js/forms/web/view.js).
+
 ## Promises
 
 ### 12. A version number says what it promises
@@ -118,6 +140,8 @@ A choice in this table needs no adapter of its own. It is a decision to record, 
 Say in one line what is public: the stored data, the command, the API, the file format. Then use the number to say what an update does to it. [Semantic Versioning](https://semver.org/) is the default: a break raises the first number, an addition the second, a fix the third. Below 1.0.0, anything may change.
 
 A product for people, with no public interface for programs, may use dates. Then its stored data still follows [rule 10](#10-stored-data-has-one-owner-and-one-version).
+
+Example: [`surface-check.js`](../examples/js/tool/surface-check.js).
 
 ### 13. A channel is a promise, not a feeling
 
@@ -140,6 +164,8 @@ The host gives the mechanism:
 - a test track or a private listing in a store
 - a pre-release on a code host
 
+Example: [`build.js`](../examples/js/forms/web/build.js).
+
 ### 14. An API has a version of its own
 
 It is not the version of the product. The caller names the version, in the address (`/v1`) or in a header. Which one is a choice of [rule 11](#11-choices-are-recorded-not-assumed).
@@ -158,6 +184,8 @@ It is not the version of the product. The caller names the version, in the addre
 
 The same rule covers what a command prints for programs, a file format and a link that opens your product.
 
+Example: [a server with two versions](../examples/go/forms/api/).
+
 ### 15. Know what others promise you
 
 For each outside thing, write two answers and the version that you checked.
@@ -171,9 +199,13 @@ For each outside thing, write two answers and the version that you checked.
 
 A mismatch stops only the feature that needs it, and the product says why in one sentence.
 
+Example: [a probe](../examples/js/tests/probe.test.js) and [a read-back](../examples/python/edges/json_store.py).
+
 ### 16. Leaving is planned
 
 Each adapter and each feature has a list of what it leaves behind: accounts, keys, files, scheduled jobs, pages. The removal is done when a script says that the list is empty.
+
+Example: [`leftovers.py`](../examples/python/tool/leftovers.py).
 
 ## Proof
 
@@ -181,17 +213,25 @@ Each adapter and each feature has a list of what it leaves behind: accounts, key
 
 Each part builds and tests with only what it uses. Its check has a limit of seconds and of memory, written in the project's record. A change runs the checks of the parts that it touches and of the parts that use them. The full run belongs to the main branch.
 
+Example: [`budget.py`](../examples/python/tool/budget.py).
+
 ### 18. A check proves that it can fail
 
 It has a test with a planted break. It prints how many files it judged, and zero is an error.
+
+Example: [the planted break of `checkcore`](../examples/go/tool/checkcore/main_test.go).
 
 ### 19. A decision is a pure function
 
 It takes the facts and the time as values and returns what to do. The code that touches the outside is small and holds no decision. In the first trial, one growth step needed no edit only because one decision had been split out this way.
 
+Example: [`Reminders`](../examples/go/core/remind.go).
+
 ### 20. A broken rule is written down
 
 An exception names the rule, the file and the reason. The list only gets shorter. A project that adopts Teseu late starts with its present breaks on that list and moves no file only to be tidy.
+
+Example: [`exceptions_check.py`](../examples/python/tool/exceptions_check.py).
 
 ## When a rule is wrong for you
 

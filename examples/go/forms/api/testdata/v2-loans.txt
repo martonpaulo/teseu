@@ -1,0 +1,4 @@
+status: 200 OK
+Content-Type: application/json
+
+{"loans":[{"id":"1","item":"Drill","borrower":{"name":"Sam"},"lent_at":"2026-03-02T00:00:00Z","due_at":"2026-03-09T00:00:00Z","note":"with two bits"}]}

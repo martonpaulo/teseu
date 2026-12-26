@@ -1,0 +1,7 @@
+status: 200 OK
+Content-Type: application/json
+Deprecation: @1782864000
+Sunset: Thu, 01 Jul 2027 00:00:00 GMT
+Link: </v2/loans>; rel="successor-version"
+
+{"loans":[{"id":"1","item":"Drill","person":"Sam","due":"2026-03-09","note":"with two bits"}]}

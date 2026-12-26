@@ -1,0 +1,93 @@
+import shutil
+import sys
+import tempfile
+import textwrap
+import unittest
+from pathlib import Path
+
+from tool import budget, exceptions_check, growth_check, leftovers
+from tool.frozen_check import run as frozen_check
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class Tools(unittest.TestCase):
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.dir)
+
+    def record(self, text: str) -> Path:
+        (self.dir / "RECORD.md").write_text(textwrap.dedent(text))
+        return self.dir
+
+    def test_frozen_check_passes_on_this_example(self):
+        status, lines = frozen_check(ROOT)
+        self.assertEqual(status, 0, lines)
+
+    def test_frozen_check_judging_nothing_is_an_error(self):
+        self.assertEqual(frozen_check(self.record("# Empty\n"))[0], 2)
+
+    def test_leftovers_fail_while_something_is_left(self):
+        root = self.record("""\
+            ## Leaves behind
+
+            | Feature | Kind | Thing |
+            | :--- | :--- | :--- |
+            | reminders | file | `reminders.log` |
+            | reminders | line | `crontab.txt`: `lend-remind` |
+            """)
+        (root / "reminders.log").write_text("sent\n")
+        (root / "crontab.txt").write_text("0 7 * * * lend-remind\n")
+        status, lines = leftovers.run(root, "reminders")
+        self.assertEqual(status, 1)
+        self.assertEqual(len(lines), 3)
+        (root / "reminders.log").unlink()
+        (root / "crontab.txt").write_text("")
+        self.assertEqual(leftovers.run(root, "reminders")[0], 0)
+        self.assertEqual(leftovers.run(root, "export")[0], 2)
+
+    def test_exceptions_only_get_shorter(self):
+        head = "## Exceptions\n\n| Rule | File | Reason |\n| :--- | :--- | :--- |\n"
+        before = self.dir / "before.md"
+        before.write_text(head + "| 7 | `a.py` | one reason |\n")
+        after = self.dir / "after.md"
+        after.write_text(head + "| 7 | `a.py` | one reason |\n| 2 | `b.py` | |\n")
+        status, lines = exceptions_check.run(before, after)
+        self.assertEqual(status, 1)
+        self.assertTrue(any("no Reason" in line for line in lines))
+        self.assertTrue(any("grew from 1 to 2" in line for line in lines))
+        after.write_text(head)
+        self.assertEqual(exceptions_check.run(before, after)[0], 0)
+
+    def test_growth_refuses_a_move_and_an_unlisted_edit(self):
+        allowed = ["forms/command.py", "RECORD.md"]
+        ok = "A\tedges/sqlite_store.py\nM\tforms/command.py\nM\tRECORD.md\n"
+        self.assertEqual(growth_check.run(ok, allowed)[0], 0)
+        bad = "R100\tcore/loans.py\tcore/loan.py\nM\tcore/migrate.py\n"
+        status, lines = growth_check.run(bad, allowed)
+        self.assertEqual(status, 1)
+        self.assertEqual(lines[:2], ["moved: core/loans.py -> core/loan.py", "edited outside the list: core/migrate.py"])
+        self.assertEqual(growth_check.run("", allowed)[0], 2)
+
+    def test_budget_stops_a_slow_check_and_fails_a_large_one(self):
+        py = Path(sys.executable).as_posix()
+        root = self.record(f"""\
+            ## Checks
+
+            | Part | Command | Seconds | Memory MB |
+            | :--- | :--- | ---: | ---: |
+            | fast | `{py} -c "pass"` | 10 | 100 |
+            | slow | `{py} -c "import time; time.sleep(5)"` | 1 | 100 |
+            | large | `{py} -c "b = bytearray(300 * 1024 * 1024); b[::4096] = bytes(len(b[::4096]))"` | 10 | 100 |
+            """)
+        shutil.copytree(ROOT / "tool", root / "tool")
+        status, lines = budget.run(root, [])
+        self.assertEqual(status, 1, lines)
+        self.assertIn("fast: passed", lines[0])
+        self.assertIn("slow: stopped after 1 s", lines[1])
+        self.assertIn("large: used", lines[2])
+        self.assertEqual(lines[3], "budget: ran 3 checks, 2 failed")
+
+
+if __name__ == "__main__":
+    unittest.main()

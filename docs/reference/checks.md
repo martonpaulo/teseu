@@ -1,0 +1,82 @@
+# Checks and budgets
+
+This page shows [rule 2](../rules.md#2-a-list-of-what-the-core-may-use), [rule 7](../rules.md#7-growth-adds-and-does-not-move), [rule 17](../rules.md#17-each-part-is-checked-alone-with-a-budget), [rule 18](../rules.md#18-a-check-proves-that-it-can-fail) and [rule 20](../rules.md#20-a-broken-rule-is-written-down) in code. The checks in the examples are small on purpose. They show the behavior, and they are not the checker that Teseu plans to publish.
+
+## A list of what the core may use
+
+[`checkcore`](../../examples/go/tool/checkcore/main.go) reads every import of the Go core with the standard parser. An import passes when it is a core package or a name on [`allowed.txt`](../../examples/go/tool/checkcore/allowed.txt):
+
+```text
+$ go run ./tool/checkcore core
+checkcore: judged 2 files, refused 0 imports
+```
+
+Each language has its own way to read the imports:
+
+| Language | Read the imports with | Known gap |
+| :--- | :--- | :--- |
+| Go | `go/parser`, or `go list -json` | A core can still call `time.Now` from an allowed package. A check of calls closes this gap |
+| Python | The `ast` module | `importlib` and `__import__` load a name at run time |
+| JavaScript or TypeScript | A parser, or a tool for import rules | `import()` with a computed name, and globals such as `fetch` that need no import |
+| Swift | The target's dependencies in `Package.swift` | Swift can call C with no import, so the manifest alone does not hold a core |
+
+So a list of imports is necessary, and a check of calls is the second half. The languages with globals, such as JavaScript, need a list of the globals that the core may use.
+
+## A check proves that it can fail
+
+[`main_test.go`](../../examples/go/tool/checkcore/main_test.go) runs the check three times:
+
+| Input | Exit | Output |
+| :--- | ---: | :--- |
+| A clean core | 0 | `judged 1 files, refused 0 imports` |
+| A planted `import _ "net/http"` | 1 | The file and the refused name |
+| A folder with no Go file | 2 | `judged 0 files` |
+
+Every check in the examples prints what it judged, and judging nothing is exit 2: [`frozen_check.py`](../../examples/python/tool/frozen_check.py), [`leftovers.py`](../../examples/python/tool/leftovers.py), [`growth_check.py`](../../examples/python/tool/growth_check.py) and [`surface-check.js`](../../examples/js/tool/surface-check.js).
+
+## Each part alone
+
+Each part builds and tests with only what it uses:
+
+| Language | Check one part |
+| :--- | :--- |
+| Go | `go test ./core/...` |
+| Python | `python3 -m unittest tests.test_core` |
+| JavaScript | `node --test tests/extend.test.js` |
+| Swift | `swift build --target LendCore` |
+
+## A budget
+
+[`tool/budget.py`](../../examples/python/tool/budget.py) reads the table of checks from the record and runs each one:
+
+```markdown
+| Part | Command | Seconds | Memory MB |
+| :--- | :--- | ---: | ---: |
+| core | `python3 -m unittest tests.test_core` | 10 | 100 |
+```
+
+It stops a check that runs past its seconds. After the check ends, it reads the largest memory that the check used. This includes the processes that the check started. The runner works for any language: the Go example's [record](../../examples/go/RECORD.md) has a table of the same form.
+
+Say whether a budget is for a cold run, with empty caches, or a warm one. The two can differ by a large factor: [the evidence](../evidence.md#runs-of-the-examples) has the times of the Go example.
+
+## Growth adds and does not move
+
+[`tool/growth_check.py`](../../examples/python/tool/growth_check.py) reads the list of changed files from Git:
+
+```text
+git diff --name-status -M main | python3 -m tool.growth_check RECORD.md
+```
+
+For a change that renames `core/loans.py` and edits `core/migrate.py`, it prints:
+
+```text
+moved: core/loans.py -> core/loan.py
+edited outside the list: core/migrate.py
+growth_check: judged 2 changed files, 2 outside the rule
+```
+
+An added file passes. A moved file fails. An edited file passes only when it is on the record's list «Growth may edit».
+
+## Exceptions only get shorter
+
+[`tool/exceptions_check.py`](../../examples/python/tool/exceptions_check.py) compares the table «Exceptions» of the record before and after a change. It fails when a row has no rule, no file or no reason, and when the list grew. A reviewer who accepts a new exception then sees that the check failed for it.
