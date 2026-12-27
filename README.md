@@ -32,7 +32,10 @@ Teseu is the Portuguese name of Theseus. It says how to build so that each plank
 Give the page of rules to your coding agent, or read it before you create the first folder:
 
 ```text
-Read https://raw.githubusercontent.com/martonpaulo/teseu/main/docs/rules.md and propose the first folders of this project. Say which rules do not fit it, and why.
+Read this page:
+https://raw.githubusercontent.com/martonpaulo/teseu/main/docs/rules.md
+Then propose the first folders of this project.
+Say which rules do not fit it, and why.
 ```
 
 ## Versions

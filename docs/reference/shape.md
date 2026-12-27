@@ -2,6 +2,16 @@
 
 This page shows [rule 1](../rules.md#1-three-places), [rule 4](../rules.md#4-one-place-joins-the-parts), [rule 5](../rules.md#5-the-form-is-a-part) and [rule 7](../rules.md#7-growth-adds-and-does-not-move) as folders.
 
+## Contents
+
+- [Who may use whom](#who-may-use-whom)
+- [The root](#the-root)
+- [Go](#go)
+- [Python](#python)
+- [JavaScript or TypeScript](#javascript-or-typescript)
+- [Swift](#swift)
+- [What the second tree adds](#what-the-second-tree-adds)
+
 ## Who may use whom
 
 An arrow means «may use». No arrow goes into a form, and no arrow leaves the core.

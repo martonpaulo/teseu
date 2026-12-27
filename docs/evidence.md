@@ -2,6 +2,19 @@
 
 The numbers are totals from the repositories of one person, most of them private. They say what went wrong there. They do not prove that Teseu cures it.
 
+## Contents
+
+- [What was read](#what-was-read)
+- [What was tried](#what-was-tried)
+- [Trials of December 2026](#trials-of-december-2026)
+- [Runs of the examples](#runs-of-the-examples)
+- [The blind trial](#the-blind-trial)
+- [Outcomes](#outcomes)
+- [A builder who did not know the steps](#a-builder-who-did-not-know-the-steps)
+- [Three tools before a checker](#three-tools-before-a-checker)
+- [The proposals of 25 December](#the-proposals-of-25-december)
+- [What this does not show](#what-this-does-not-show)
+
 ## What was read
 
 17,849 commits in 31 repositories, July to December 2026, sorted by the kind of change.

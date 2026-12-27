@@ -12,6 +12,7 @@ Teseu is for a project of any size, by one person or a small team, with people o
 - [Proof](#proof): 17 to 20
 - [When a rule is wrong for you](#when-a-rule-is-wrong-for-you)
 - [Words](#words)
+- [Sources](#sources)
 
 ## The shape
 
