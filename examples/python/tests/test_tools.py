@@ -72,6 +72,14 @@ class Tools(unittest.TestCase):
         self.assertEqual(lines[:2], ["moved: core/loans.py -> core/loan.py", "edited outside the list: core/migrate.py"])
         self.assertEqual(growth_check.run("", allowed)[0], 2)
 
+    def test_growth_passes_a_replaced_adapter_and_its_test_but_not_a_lone_removal(self):
+        # A step that replaces an adapter removes the old one and its test (rule 3); a move still fails.
+        replaced = "A\tedges/sqlite_store.py\nD\tedges/json_store.py\nA\ttests/test_sqlite.py\nD\ttests/test_store.py\n"
+        self.assertEqual(growth_check.run(replaced, [])[0], 0)
+        status, lines = growth_check.run("D\tcore/loans.py\nA\tedges/sqlite_store.py\n", [])
+        self.assertEqual((status, lines[0]), (1, "removed outside the list: core/loans.py"))
+        self.assertEqual(growth_check.run("R100\tedges/json_store.py\tedges/store.py\n", [])[0], 1)
+
     def test_budget_stops_a_slow_check_and_fails_a_large_one(self):
         py = Path(sys.executable).as_posix()
         root = self.record(f"""\

@@ -90,6 +90,8 @@ Two known exceptions:
 - A screen asks one question when the new system lacks a function.
 - In a compiled language, a part that becomes its own build unit needs new import lines.
 
+A step that replaces an adapter removes the old one and its tests, as rule 3 asks. That removal is no move.
+
 For this to hold, **the root has records only**: the licence, the README, the project's record, the files that tools of the whole repository read, such as `.gitignore`, and the files that several programs read, such as the documents of an API or a table of cases. Each program has its own named folder, even when there is one.
 
 Example: [`growth_check.py`](../examples/python/tool/growth_check.py).

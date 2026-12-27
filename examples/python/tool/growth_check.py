@@ -2,7 +2,10 @@
 
     git diff --name-status -M BASE | python3 -m tool.growth_check RECORD.md
 
-Exit 0: the change only adds, or edits listed files. 1: a file moved or an unlisted file changed. 2: no change to judge.
+A removed file passes when the same change adds a file in its folder: a step that replaces an adapter removes the
+old one and its tests (rule 3). Git may report such a pair as a move; then read the diff with `--no-renames`.
+
+Exit 0: the change only adds, replaces, or edits listed files. 1: a file moved or an unlisted file changed. 2: no change to judge.
 """
 
 import fnmatch
@@ -14,12 +17,13 @@ from tool.record import code, items, read
 
 def run(diff: str, allowed: list[str]) -> tuple[int, list[str]]:
     out, judged, broken = [], 0, 0
+    added = {str(Path(line.split("\t")[-1]).parent) for line in diff.splitlines() if line.startswith("A")}
     for line in diff.splitlines():
         if not line.strip():
             continue
         judged += 1
         status, *paths = line.split("\t")
-        if status.startswith("A"):
+        if status.startswith("A") or (status.startswith("D") and str(Path(paths[0]).parent) in added):
             continue
         if status.startswith("R"):
             broken += 1

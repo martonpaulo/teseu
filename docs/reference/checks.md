@@ -81,6 +81,8 @@ growth_check: judged 2 changed files, 2 outside the rule
 
 An added file passes. A moved file fails. An edited file passes only when it is on the record's list «Growth may edit».
 
+A step that replaces an adapter removes the old one and its tests, as [rule 3](../rules.md#3-one-adapter-for-each-outside-thing-you-use) asks. A removed file passes when the same change adds a file in its folder. Git calls a removed file and an added one a move when their contents are alike, so an old test and its successor can read as `moved`. Run the diff again with `--no-renames`: a replacement then shows as a removal and an addition in one folder, and passes. A file that only moved to a new folder still fails.
+
 ## Exceptions only get shorter
 
 [`tool/exceptions_check.py`](../../examples/python/tool/exceptions_check.py) compares the table «Exceptions» of the record before and after a change. It fails when a row has no rule, no file or no reason, and when the list grew. A reviewer who accepts a new exception then sees that the check failed for it.
