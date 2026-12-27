@@ -1,6 +1,6 @@
 # Record of the Go example
 
-The project's record of this made-up product: a server with two versions of its API, a command and a scheduled job.
+The project's record of this made-up product: a server with two versions of its API, a command, a scheduled job and a copy between two stores.
 
 ## Choices
 

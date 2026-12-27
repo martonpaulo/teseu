@@ -4,7 +4,7 @@ Small code that runs, one example for each rule of [the rules page](../docs/rule
 
 | Folder | Language | What it shows | How to run its tests |
 | :--- | :--- | :--- | :--- |
-| [`go/`](go/) | Go | A server with two versions of its API, a command and a scheduled job | `go test ./...` |
+| [`go/`](go/) | Go | A server with two versions of its API, a command, a scheduled job and a copy between two stores | `go test ./...` |
 | [`python/`](python/) | Python | Stored data with versions, names, frozen values and small checks | `python3 -m unittest discover -s tests -t .` |
 | [`js/`](js/) | JavaScript | A web client, channels, a probe and a check of the public names | `node --test tests/` |
 | [`swift/`](swift/) | Swift | The first client, with each place as its own build unit | `swift test` |
@@ -28,7 +28,7 @@ These files are made to be copied. They are under [MIT-0](LICENSE): copy them wi
 | [7. Growth adds and does not move](../docs/rules.md#7-growth-adds-and-does-not-move) | [`python/tool/growth_check.py`](python/tool/growth_check.py) |
 | [8. The name is data](../docs/rules.md#8-the-name-is-data) | [`python/core/product.py`](python/core/product.py), tested in [`test_names.py`](python/tests/test_names.py) |
 | [9. Frozen values are written down](../docs/rules.md#9-frozen-values-are-written-down) | [`python/RECORD.md`](python/RECORD.md) and [`python/tool/frozen_check.py`](python/tool/frozen_check.py), with a rename drill in [`test_names.py`](python/tests/test_names.py) |
-| [10. Stored data has one owner and one version](../docs/rules.md#10-stored-data-has-one-owner-and-one-version) | [`python/edges/json_steps.py`](python/edges/json_steps.py) and [`python/samples/json/`](python/samples/json/) |
+| [10. Stored data has one owner and one version](../docs/rules.md#10-stored-data-has-one-owner-and-one-version) | [`python/edges/json_steps.py`](python/edges/json_steps.py) and [`python/samples/json/`](python/samples/json/), and a copy between two stores in [`go/forms/copy/`](go/forms/copy/) |
 | [11. Choices are recorded](../docs/rules.md#11-choices-are-recorded-not-assumed) | [`go/RECORD.md`](go/RECORD.md), and the time and the language passed as values in [`js/forms/web/view.js`](js/forms/web/view.js) |
 | [12. A version number says what it promises](../docs/rules.md#12-a-version-number-says-what-it-promises) | [`js/tool/surface-check.js`](js/tool/surface-check.js) |
 | [13. A channel is a promise](../docs/rules.md#13-a-channel-is-a-promise-not-a-feeling) | [`js/forms/web/build.js`](js/forms/web/build.js) |

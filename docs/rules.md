@@ -121,8 +121,9 @@ Example: [`frozen_check.py`](../examples/python/tool/frozen_check.py) and its re
 3. Each step from one version to the next is a pure function beside the adapter, never edited after release. A step names the fields of the stored format, and only the adapter knows them ([the edges page](reference/edges.md#what-an-adapter-does)). The core says only what newer data means, in its own words.
 4. Code that meets a newer version than it knows writes nothing and says so.
 5. Each released version leaves a made-up sample. Every later build opens every sample. Before the first release no version is released, so the format may still change and owes no sample; the version that ships first leaves the first one.
+6. A copy from one engine to another is a form that joins both adapters through the core's interface, so it names no field of either format. Before the new engine is used it proves that it wrote every value, read them back, and found them equal to the old ones. It leaves the old engine as it was, and running it twice changes nothing ([the stored-data page](reference/stored-data.md#a-copy-between-two-engines)).
 
-Example: [`json_steps.py`](../examples/python/edges/json_steps.py) and its [samples](../examples/python/samples/json/).
+Example: [`json_steps.py`](../examples/python/edges/json_steps.py) and its [samples](../examples/python/samples/json/), and the copy of [`forms/copy/`](../examples/go/forms/copy/).
 
 ### 11. Choices are recorded, not assumed
 

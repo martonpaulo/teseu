@@ -57,6 +57,19 @@ Lend: the data has version 9 and this build knows 2: it writes nothing
 
 [`test_store.py`](../../examples/python/tests/test_store.py) checks that the file is the same after the refusal. The Go example does the same in [`filestore/store_test.go`](../../examples/go/edges/filestore/store_test.go).
 
+## A copy between two engines
+
+A product that moves from a file to a database copies the data once. The copy is a form, like a scheduled job: it joins the two adapters and calls each through the core's interface. So it names no field of either format, the old adapter does not learn the new engine, and the core gains no type for it. When the core's interface cannot give every stored value, the step adds that read to the interface.
+
+[`forms/copy/`](../../examples/go/forms/copy/) in the Go example copies the loans from one store to another. Before it says yes, it proves four things:
+
+1. It wrote every loan.
+2. It read them back through the new adapter.
+3. What it read equals what the old adapter gave.
+4. The old adapter still gives the same.
+
+It never changes the old engine. A person puts it aside only after the joining file uses the new one. A second run finds the same loans and writes nothing; a new store that holds other loans is refused. [`copy_test.go`](../../examples/go/forms/copy/copy_test.go) checks each case, with a stand-in store that loses a field.
+
 ## Samples
 
 Each released version leaves a made-up file in the engine's own folder, [`samples/json/`](../../examples/python/samples/json/): `v1.json`, then `v2.json`. [`test_store.py`](../../examples/python/tests/test_store.py) opens every sample with the current build, and it fails when the number of samples is not the number of versions. A second engine gets `samples/<engine>/` and its own count.
