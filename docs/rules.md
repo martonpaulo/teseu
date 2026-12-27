@@ -188,8 +188,8 @@ It is not the version of the product. The caller names the version, in the addre
 
 A new rule of the product that refuses more, such as a room that is closed for repairs, applies to every version. It is not a change of the API, so it needs no new version.
 
-1. **Callers ignore what they do not know.** Write it in the documents of the API on day one.
-2. **Two versions work at the same time.** Each has its own folder and its own translation. The core has one shape and does not know that versions exist.
+1. **Callers ignore what they do not know.** Write it in the documents of the API on day one. The server ignores an unknown field of a request the same way. A reader that writes the data back keeps the fields that it does not know ([the API page](reference/api-versions.md#a-field-that-is-not-known)).
+2. **Two versions work at the same time.** Each has its own folder and its own translation. The core has one shape and does not know that versions exist. Code that decides no shape of an answer, such as sign-in or writing JSON, is shared from one package beside the version folders; a version folder never imports another ([what two versions share](reference/api-versions.md#what-two-versions-share)).
 3. **The old one has an end date**, written when the new one opens. You choose the time. [GitHub](https://docs.github.com/en/rest/about-the-rest-api/api-versions) gives 24 months. The answer can carry the date in the [`Deprecation`](https://www.rfc-editor.org/rfc/rfc9745.html) and [`Sunset`](https://www.rfc-editor.org/rfc/rfc8594.html) headers.
 4. **A recorded example of each version is a test.** It fails when an answer changes.
 5. **A client that is installed counts as a stranger.** You update your server today, and the old app stays on a phone for a year. Only a client that is always updated together with its server needs no version.

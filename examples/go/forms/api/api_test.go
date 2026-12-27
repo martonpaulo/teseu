@@ -29,10 +29,19 @@ func server(t *testing.T) *httptest.Server {
 
 // Rule 14.4: a recorded example of each version is a test. It fails when an answer changes.
 // Run with UPDATE=1 to record the answers again after a change that the version allows.
+// The POST records rule 14.1 for a request: the server ignores a field that it does not know.
 func TestRecordedAnswers(t *testing.T) {
-	ts := server(t)
-	for _, version := range []string{"v1", "v2"} {
-		resp, err := http.Get(ts.URL + "/" + version + "/loans")
+	for _, c := range []struct{ name, method, path, body string }{
+		{"v1-loans", http.MethodGet, "/v1/loans", ""},
+		{"v2-loans", http.MethodGet, "/v2/loans", ""},
+		{"v2-post-unknown-field", http.MethodPost, "/v2/loans", `{"item":"Tent","borrower":{"name":"Kim"},"days":3,"color":"green"}`},
+	} {
+		ts := server(t)
+		req, err := http.NewRequest(c.method, ts.URL+c.path, strings.NewReader(c.body))
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp, err := http.DefaultClient.Do(req)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -46,7 +55,7 @@ func TestRecordedAnswers(t *testing.T) {
 			}
 		}
 		got += "\n" + body.String()
-		path := filepath.Join("testdata", version+"-loans.txt")
+		path := filepath.Join("testdata", c.name+".txt")
 		if os.Getenv("UPDATE") == "1" {
 			if err := os.WriteFile(path, []byte(got), 0o644); err != nil {
 				t.Fatal(err)
@@ -57,7 +66,7 @@ func TestRecordedAnswers(t *testing.T) {
 			t.Fatal(err)
 		}
 		if got != string(want) {
-			t.Errorf("%s changed.\n--- recorded\n%s\n--- now\n%s", version, want, got)
+			t.Errorf("%s changed.\n--- recorded\n%s\n--- now\n%s", c.name, want, got)
 		}
 	}
 }

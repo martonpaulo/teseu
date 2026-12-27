@@ -2,12 +2,12 @@
 package v1
 
 import (
-	"encoding/json"
 	"fmt"
 	"net/http"
 	"time"
 
 	"example.com/lend/core"
+	"example.com/lend/forms/api/reply"
 )
 
 // loan is the shape of version 1. Note was added inside version 1: a new optional field breaks no caller.
@@ -44,8 +44,7 @@ func Handler(svc core.Service, ends Ends) http.Handler {
 		for _, l := range loans {
 			out.Loans = append(out.Loans, loan{ID: l.ID, Item: l.Item, Person: l.Borrower, Due: l.DueOn.Format(time.DateOnly), Note: l.Note})
 		}
-		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(out)
+		reply.JSON(w, http.StatusOK, out)
 	})
 	return mux
 }

@@ -9,6 +9,7 @@ core/loan.go          one shape of a loan, with no version
 forms/api/
   main.go             joins the parts
   routes.go           /v1/ goes to v1, /v2/ goes to v2
+  reply/reply.go      code both versions share: writing JSON
   v1/v1.go            the shape of version 1
   v2/v2.go            the shape of version 2
   testdata/           one recorded answer for each version
@@ -25,11 +26,36 @@ The field `note` came later inside version 1. A new optional field needs no new 
 
 Both versions call the same `core.Service`. A loan made through `POST /v2/loans` shows in `GET /v1/loans`. [`core_test.go`](../../examples/go/core/core_test.go) fails if a core file names a version, such as `v1` or `/v2`.
 
+## What two versions share
+
+In [the blind trial](../evidence.md#outcomes), version 2 copied the sign-in and the error handling of version 1. The copies then drift apart, and nothing in a version's promise needs them apart.
+
+So code that decides no shape of an answer is shared: sign-in, the log of a request, writing JSON. It lives in one package of the API's own folder, beside the version folders: [`reply/`](../../examples/go/forms/api/reply/reply.go) in the Go example. Each version folder keeps what it promises: its field names, its types, its status codes and its error messages.
+
+A version folder never imports another. Version 1 goes away at its end date, and version 2 must not go with it. A change to the shared package changes every version at once, so the recorded answers of every version are its test.
+
+## A field that is not known
+
+A server ignores a field of a request that it does not know, as a caller ignores one in an answer. A newer client may send a field that an older server never had. The recorded answer [`v2-post-unknown-field.txt`](../../examples/go/forms/api/testdata/v2-post-unknown-field.txt) shows `POST /v2/loans` with `"color"`: the loan is made and the answer says nothing of the color.
+
+A reader that also writes keeps the fields that it does not know. Otherwise an old build erases what a newer build added inside the same version, as soon as it saves. The Go [file store](../../examples/go/edges/filestore/store.go) keeps each loan as it read it and writes back the fields that it does not know, at the top of the file and in each loan; `TestAddKeepsUnknownFields` in [`store_test.go`](../../examples/go/edges/filestore/store_test.go) checks it. A store that rebuilds its file from the core's values, as the Python example does, cannot keep them: it keeps the rows that it read beside the values, as the Go store does.
+
+## The order of errors
+
+A request can be wrong in several ways at once. The server checks them in this order, and answers the first:
+
+1. Who is calling: 401 when nobody, 403 when that person may not. A stranger learns nothing before this check, not even whether a loan exists.
+2. The address and the version: 404 for an unknown route, 410 for a version past its end date.
+3. The shape of the request: 400 when the body is not what the version promised. An unknown field is not an error.
+4. The rules of the product: 409 or 422, with the core's reason.
+
+Each error then names the first thing that the caller can fix. Write the order in the documents of the API; it stays the same inside a version.
+
 ## What the tests hold
 
 | Test in [`api_test.go`](../../examples/go/forms/api/api_test.go) | It fails when |
 | :--- | :--- |
-| `TestRecordedAnswers` | The status, a header or the body of either version is not the recorded one in `testdata/` |
+| `TestRecordedAnswers` | The status, a header or the body of either version, or of a `POST` with an unknown field, is not the recorded one in `testdata/` |
 | `TestOnlyTheOldVersionHasAnEndDate` | Version 1 lacks its end date, or version 2 has one |
 | `TestAnOldCallerIgnoresANewField` | A caller written before `note` cannot read the answer |
 | `TestBothVersionsShareTheCore` | A loan made through version 2 is missing in version 1, or an unknown field in the request is refused |
@@ -54,7 +80,7 @@ Link: </v2/loans>; rel="successor-version"
 
 The test reads the same answer twice. A caller that ignores unknown fields keeps working. A caller that refuses them, with Go's `DisallowUnknownFields`, breaks on the new `note`. So write the rule in the documents of the API, and use the tolerant decoder in your own clients.
 
-The server does the same with a request: `POST /v2/loans` ignores a field that it does not know, such as `"color"`.
+The server does the same with a request: `POST /v2/loans` ignores a field that it does not know, such as `"color"` ([a field that is not known](#a-field-that-is-not-known)).
 
 ## In the address or in a header
 

@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"example.com/lend/core"
+	"example.com/lend/forms/api/reply"
 )
 
 type borrower struct {
@@ -44,7 +45,7 @@ func Handler(svc core.Service, now func() time.Time) http.Handler {
 		for _, l := range loans {
 			out.Loans = append(out.Loans, translate(l))
 		}
-		writeJSON(w, http.StatusOK, out)
+		reply.JSON(w, http.StatusOK, out)
 	})
 	mux.HandleFunc("POST /v2/loans", func(w http.ResponseWriter, r *http.Request) {
 		// Unknown fields in the request are ignored, as the documents of the API say.
@@ -54,7 +55,7 @@ func Handler(svc core.Service, now func() time.Time) http.Handler {
 			Days     int      `json:"days"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "the body is not JSON"})
+			reply.JSON(w, http.StatusBadRequest, map[string]string{"error": "the body is not JSON"})
 			return
 		}
 		if in.Days <= 0 {
@@ -63,18 +64,12 @@ func Handler(svc core.Service, now func() time.Time) http.Handler {
 		l, err := svc.Lend(in.Item, in.Borrower.Name, now(), in.Days)
 		switch {
 		case errors.Is(err, core.ErrEmpty), errors.Is(err, core.ErrAlreadyOut):
-			writeJSON(w, http.StatusConflict, map[string]string{"error": err.Error()})
+			reply.JSON(w, http.StatusConflict, map[string]string{"error": err.Error()})
 		case err != nil:
-			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "the loan was not saved"})
+			reply.JSON(w, http.StatusInternalServerError, map[string]string{"error": "the loan was not saved"})
 		default:
-			writeJSON(w, http.StatusCreated, translate(l))
+			reply.JSON(w, http.StatusCreated, translate(l))
 		}
 	})
 	return mux
-}
-
-func writeJSON(w http.ResponseWriter, status int, v any) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(v)
 }
