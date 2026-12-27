@@ -102,6 +102,8 @@ Example: [`growth_check.py`](../examples/python/tool/growth_check.py).
 
 The display name is one value. Folders, types and scripts are named by what they do. A rename then changes one value and the texts that people read.
 
+With two forms or more, the value lives in one file that every form reaches: the shared core, or a data file at the root that each build reads. A form that reaches it through another program's folder has two owners for one value.
+
 Example: [`product.py`](../examples/python/core/product.py).
 
 ### 9. Frozen values are written down

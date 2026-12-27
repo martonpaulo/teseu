@@ -74,6 +74,19 @@ api/             the description of each version of the API
 
 The app still counts as a stranger to the server. One repository does not make one release: a person keeps an old app on a phone, so the API keeps its versions ([rule 14](../rules.md#14-an-api-has-a-version-of-its-own)).
 
+### Where a shared core or value lives
+
+A core or a value that two programs share has a folder of its own at the root, beside theirs, such as `shared/`. Each program depends on it by a path. Neither program reaches into the other's folder for it: in a trial, a terminal client reached the display name only by pointing its build at the server's folder, so the client's build depended on the server's folder ([the blind trial](../evidence.md#the-blind-trial)).
+
+| Language | How each program reaches `shared/` |
+| :--- | :--- |
+| Go | `shared/` is a module of its own; a `go.work` file at the root lists it and each program's module |
+| Python | `shared/` is a package with its own `pyproject.toml`; each program's package manager lists it as a path dependency, such as uv's `shared = { path = "../shared" }` under `[tool.uv.sources]` |
+| Swift | `shared/` is a package with its own `Package.swift`; each program's package adds `.package(path: "../shared")` |
+| JavaScript or TypeScript | `shared/` is a package with its own `package.json`; a workspace of the package manager lists it, and each program depends on it by name |
+
+A value that is only data, such as the display name ([rule 8](../rules.md#8-the-name-is-data)), may instead be one data file at the root that each build reads. It is then one of the files that several programs read, which [rule 7](../rules.md#7-growth-adds-and-does-not-move) lets the root hold.
+
 ## When the shape is wrong
 
 A server that only passes calls to another service, with no rule of its own, is all edge. A gateway or a proxy of this kind needs one adapter and one form, and no core.
