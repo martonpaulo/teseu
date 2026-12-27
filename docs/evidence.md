@@ -175,7 +175,7 @@ The builder's notes named 21 points. Three were the files left out of its copy. 
 - **Issue [#17](https://github.com/martonpaulo/teseu/issues/17).** Step 1 broke two tests and step 3 edited the core for a new rule of the product. Both are new data for the list of rule 7.
 - **Issue [#18](https://github.com/martonpaulo/teseu/issues/18).** Step 1 removed the old adapter, and Git reported its probe as a move, again.
 - **Issue [#11](https://github.com/martonpaulo/teseu/issues/11).** A command with six verbs and four settings needed 14 rows of frozen values, and the frozen check only finds a string in a file.
-- **Issue [#23](https://github.com/martonpaulo/teseu/issues/23): the example tools read the record from the folder they run in.** The shape page puts the record at the root and the program in its own folder, and a leftover in the home folder breaks the leftovers check. The builder had to change three of the copied tools.
+- **Issue [#23](https://github.com/martonpaulo/teseu/issues/23): the example tools read the record from the folder they run in.** The shape page puts the record at the root and the program in its own folder, and a leftover in the home folder breaks the leftovers check. The builder had to change three of the copied tools. Fixed: the tools find the record at the root from the program's folder, and a path that starts with `~` starts at the home folder ([the shape](reference/shape.md#the-root)).
 - **Nothing to adopt: rule 10 held.** The day-one build of A refused to write newer data, and B's lost data without a sign.
 - **Nothing to adopt: the probe of a feed with no version.** The builder ran its probe by hand before a release and recorded the day it read. Rule 15's probe also runs on the first version.
 

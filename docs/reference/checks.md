@@ -55,7 +55,7 @@ Each part builds and tests with only what it uses:
 | core | `python3 -m unittest tests.test_core` | 10 | 100 |
 ```
 
-It stops a check that runs past its seconds. After the check ends, it reads the largest memory that the check used. This includes the processes that the check started. The runner works for any language: the Go example's [record](../../examples/go/RECORD.md) has a table of the same form.
+It runs each check at the root, the folder of the record ([the shape](shape.md#the-root)). It stops a check that runs past its seconds. After the check ends, it reads the largest memory that the check used. This includes the processes that the check started. The runner works for any language: the Go example's [record](../../examples/go/RECORD.md) has a table of the same form.
 
 Say whether a budget is for a cold run, with empty caches, or a warm one. The two can differ by a large factor: [the evidence](../evidence.md#runs-of-the-examples) has the times of the Go example.
 

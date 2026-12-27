@@ -2,6 +2,7 @@
 
     python3 -m tool.budget [PART ...]
 
+Each check runs at the root, the folder that holds RECORD.md, found from the folder this runs in or above it.
 A check over its time is stopped. Memory is the largest resident size of the check, read after it ends.
 Exit 0: every check passed inside its budget. 1: a check failed or went over. 2: no check was found.
 """
@@ -13,7 +14,9 @@ import sys
 import time
 from pathlib import Path
 
-from tool.record import code, read, table
+from tool.record import code, find_root, read, table
+
+PROGRAM = Path(__file__).resolve().parent.parent  # the folder that holds tool/
 
 
 def peak_mb() -> float:
@@ -35,13 +38,17 @@ def run_one(command: str, seconds: float, memory_mb: float, cwd: Path) -> tuple[
     return True, f"passed in {took:.1f} s of {seconds:g}, {peak:.0f} MB of {memory_mb:g}"
 
 
-def run(root: Path, parts: list[str]) -> tuple[int, list[str]]:
+def run(start: Path, parts: list[str]) -> tuple[int, list[str]]:
+    root = find_root(start)
+    if root is None:
+        return 2, [f"budget: no RECORD.md in {start} or above it"]
     rows = [row for row in table(read(root / "RECORD.md"), "Checks") if not parts or row["Part"] in parts]
     out, failed = [], 0
     for row in rows:
         # Each check runs in its own process, so the peak of one is not the peak of the next.
-        probe = [sys.executable, "-m", "tool.budget", "--one", code(row["Command"])[0], row["Seconds"], row["Memory MB"]]
-        done = subprocess.run(probe, cwd=root, capture_output=True, text=True)
+        # It starts in the tools' own folder, which may not be the root, and runs the check at the root.
+        probe = [sys.executable, "-m", "tool.budget", "--one", str(root), code(row["Command"])[0], row["Seconds"], row["Memory MB"]]
+        done = subprocess.run(probe, cwd=PROGRAM, capture_output=True, text=True)
         failed += done.returncode != 0
         out.append(f"{row['Part']}: {done.stdout.strip()}")
     out.append(f"budget: ran {len(rows)} checks, {failed} failed")
@@ -50,7 +57,7 @@ def run(root: Path, parts: list[str]) -> tuple[int, list[str]]:
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--one"]:
-        ok, line = run_one(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), Path.cwd())
+        ok, line = run_one(sys.argv[3], float(sys.argv[4]), float(sys.argv[5]), Path(sys.argv[2]))
         print(line)
         sys.exit(0 if ok else 1)
     status, lines = run(Path.cwd(), sys.argv[1:])

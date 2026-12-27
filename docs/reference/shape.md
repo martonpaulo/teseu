@@ -46,6 +46,8 @@ RECORD.md        the project's record: choices, frozen values, budgets, exceptio
 app/             the program, with its own build manifest
 ```
 
+The record's paths start at the root, and its commands run there: `app/core/loan.py`, not `core/loan.py`. A path that starts with `~` starts at the person's home folder, such as `~/.lend.json`. The [example tools](../../examples/python/tool/) find the record from the folder they run in or the first one above it that holds `RECORD.md`, so they work from the root, from `app/`, and in the examples, where each program and its record share one folder.
+
 The program's folder is named by what it is, `app/` or `server/`, never by the product's name ([rule 8](../rules.md#8-the-name-is-data)). The trees below are the inside of `app/`. Lend is the made-up product of [the examples](../../examples/). Each tree is drawn twice: on day one, with one form, and later with three forms.
 
 ## Go

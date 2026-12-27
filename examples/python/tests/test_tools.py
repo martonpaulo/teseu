@@ -1,9 +1,11 @@
+import os
 import shutil
 import sys
 import tempfile
 import textwrap
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tool import budget, exceptions_check, growth_check, leftovers
 from tool.frozen_check import run as frozen_check
@@ -45,6 +47,51 @@ class Tools(unittest.TestCase):
         (root / "crontab.txt").write_text("")
         self.assertEqual(leftovers.run(root, "reminders")[0], 0)
         self.assertEqual(leftovers.run(root, "export")[0], 2)
+
+    def test_tools_find_the_record_above_the_program(self):
+        # The record is at the root and the program in its own folder; its paths start at the root (#23).
+        root = self.record("""\
+            ## Frozen values
+
+            | Value | Files | Reason |
+            | :--- | :--- | :--- |
+            | `lend.json` | `app/store.py` | A person's loans are in this file. |
+
+            ## Leaves behind
+
+            | Feature | Kind | Thing |
+            | :--- | :--- | :--- |
+            | reminders | file | `app/reminders.log` |
+            """)
+        (root / "app").mkdir()
+        (root / "app" / "store.py").write_text('NAME = "lend.json"\n')
+        (root / "app" / "reminders.log").write_text("sent\n")
+        self.assertEqual(frozen_check(root / "app"), (0, ["frozen_check: judged 1 places, 0 missing"]))
+        self.assertEqual(leftovers.run(root / "app", "reminders")[0], 1)
+        (root / "app" / "reminders.log").unlink()
+        self.assertEqual(leftovers.run(root / "app", "reminders")[0], 0)
+        alone = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, alone)
+        status, lines = leftovers.run(alone, "reminders")
+        self.assertEqual(status, 2)
+        self.assertIn("no RECORD.md", lines[0])
+
+    def test_leftovers_check_a_file_in_the_home_folder(self):
+        home = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, home)
+        root = self.record("""\
+            ## Leaves behind
+
+            | Feature | Kind | Thing |
+            | :--- | :--- | :--- |
+            | totals | file | `~/.lend-totals.json` |
+            """)
+        with mock.patch.dict(os.environ, {"HOME": str(home)}):
+            self.assertEqual(leftovers.run(root, "totals")[0], 0)
+            (home / ".lend-totals.json").write_text("{}\n")
+            status, lines = leftovers.run(root, "totals")
+            self.assertEqual((status, lines[0]), (1, "file ~/.lend-totals.json is still there"))
+        self.assertFalse((root / "~").exists())
 
     def test_exceptions_only_get_shorter(self):
         head = "## Exceptions\n\n| Rule | File | Reason |\n| :--- | :--- | :--- |\n"
@@ -101,7 +148,7 @@ class Tools(unittest.TestCase):
             | slow | `{py} -c "import time; time.sleep(5)"` | 1 | 100 |
             | large | `{py} -c "b = bytearray(300 * 1024 * 1024); b[::4096] = bytes(len(b[::4096]))"` | 10 | 100 |
             """)
-        shutil.copytree(ROOT / "tool", root / "tool")
+        # The record is in another folder than tool/, as when the program has its own folder (#23).
         status, lines = budget.run(root, [])
         self.assertEqual(status, 1, lines)
         self.assertIn("fast: passed", lines[0])

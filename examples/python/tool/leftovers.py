@@ -8,15 +8,18 @@ Exit 0: nothing is left. 1: something is left. 2: the record lists nothing for t
 import sys
 from pathlib import Path
 
-from tool.record import code, read, table
+from tool.record import code, find_root, place, read, table
 
 
-def run(root: Path, feature: str) -> tuple[int, list[str]]:
+def run(start: Path, feature: str) -> tuple[int, list[str]]:
+    root = find_root(start)
+    if root is None:
+        return 2, [f"leftovers: no RECORD.md in {start} or above it"]
     rows = [row for row in table(read(root / "RECORD.md"), "Leaves behind") if row["Feature"] == feature]
     left = []
     for row in rows:
         names = code(row["Thing"])
-        path = root / names[0]
+        path = place(root, names[0])
         if row["Kind"] == "file" and path.exists():
             left.append(f"file {names[0]} is still there")
         if row["Kind"] == "line" and path.exists() and names[1] in path.read_text(encoding="utf-8"):
