@@ -1,0 +1,13 @@
+id: js-core-reads-outside
+language: javascript
+severity: error
+message: The core takes the time and the network as values (rule 2 and rule 19).
+files:
+  - "**/core/**/*.js"
+rule:
+  any:
+    - pattern: Date.now()
+    - pattern: new Date()
+    - pattern: fetch($$$)
+    - pattern: document
+    - pattern: localStorage

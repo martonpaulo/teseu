@@ -29,3 +29,5 @@ The project's record of this made-up product: a server with two versions of its 
 | core | `go test ./core/...` | 30 | 500 |
 | core imports | `go run ./tool/checkcore core` | 30 | 500 |
 | all | `go test ./...` | 120 | 1000 |
+
+The limits are for a cold run, with empty caches.

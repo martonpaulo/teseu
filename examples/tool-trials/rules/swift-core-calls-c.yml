@@ -1,0 +1,9 @@
+id: swift-core-calls-c
+language: swift
+severity: error
+message: The core calls C with no import, which an import list does not see (rule 2).
+files:
+  - "**/LendCore/**/*.swift"
+rule:
+  kind: attribute
+  regex: "^@_silgen_name"

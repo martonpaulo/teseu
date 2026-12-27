@@ -1,0 +1,13 @@
+id: go-core-reads-clock
+language: go
+severity: error
+message: The core takes the time as a value. It never reads the clock (rule 19).
+files:
+  - "**/core/**/*.go"
+ignores:
+  - "**/*_test.go"
+rule:
+  any:
+    - pattern: time.Now()
+    - pattern: time.Since($T)
+    - pattern: time.Until($T)

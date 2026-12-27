@@ -23,6 +23,8 @@ The project's record of this made-up product. The checks in `tool/` read the tab
 | edges | `python3 -m unittest tests.test_store` | 10 | 100 |
 | tool | `python3 -m unittest tests.test_tools tests.test_names` | 60 | 400 |
 
+The limits are for a cold run, with empty caches.
+
 ## Leaves behind
 
 | Feature | Kind | Thing |

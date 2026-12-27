@@ -1,0 +1,13 @@
+id: go-core-renames-import
+language: go
+severity: error
+message: The core renames no import, so a call keeps the name that the other rules look for (rule 2).
+files:
+  - "**/core/*.go"
+ignores:
+  - "**/*_test.go"
+rule:
+  kind: import_spec
+  has:
+    field: name
+    kind: package_identifier

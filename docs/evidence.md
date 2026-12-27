@@ -112,16 +112,53 @@ Each finding of the blind trial ends in a change here, a proposed issue, or noth
 - **Fixed here.** A hint that repeats a rule, such as a time field that steps by 15 minutes, fit no kind of [the second-client page](reference/second-client.md#four-kinds-of-interface-rule). It is now a fourth kind, and it stays in the client's own code.
 - **Fixed here.** The first draft of the terminal client printed its usage with the display name in lower case, so a rename would have renamed the command. [Rule 9](rules.md#9-frozen-values-are-written-down) and [the names page](reference/names.md#frozen-values) now name a command and its settings as frozen values.
 - **Fixed here.** [Rule 14](rules.md#14-an-api-has-a-version-of-its-own) said that a value refused that was accepted before needs a new version. Read strictly, a new rule of the product, such as a room closed for repairs, would need a new version of every API. The rule now says it does not.
-- **Proposed issue: Rule 7: name the files that growth edits in practice, and let the record add to the list.** The README, the documents of an API, a new form's joining file, the store's interface and each adapter of a stored type were edited in every trial. Rule 7 also says nothing of a test that a new feature breaks.
-- **Proposed issue: Rule 7: let a step that replaces an adapter remove the old one.** Rule 3 asks to remove what nothing uses, and `growth_check.py` counts the removal against rule 7. Git also reports an old test and its successor as a move.
-- **Proposed issue: Rule 10: put each step between versions of a stored format in its adapter, and give each engine its own count.** A step in the core would have to name the fields of the file, and [the edges page](reference/edges.md#what-an-adapter-does) says only the adapter knows them. The trial had a file at version 2 and a database at version 2, each with its own samples.
-- **Proposed issue: Rule 10: say where a copy between two storage engines lives and what it proves.** The copy read the old engine through a file added to its adapter's package, and a snapshot added to the core. It wrote, read back, compared and left the original as it was.
-- **Proposed issue: Rule 8 and the server page: say where one value or one core lives when two programs share it.** The terminal client reached the display name only by pointing its build at the server's folder.
-- **Proposed issue: Rule 14: say whether two version folders may share code that is not a translation.** Version 2 copied about 50 lines of sign-in and error handling from version 1.
+- **Issue [#17](https://github.com/martonpaulo/teseu/issues/17): Rule 7: name the files that growth edits in practice, and let the record add to the list.** The README, the documents of an API, a new form's joining file, the store's interface and each adapter of a stored type were edited in every trial. Rule 7 also says nothing of a test that a new feature breaks.
+- **Issue [#18](https://github.com/martonpaulo/teseu/issues/18): Rule 7: let a step that replaces an adapter remove the old one.** Rule 3 asks to remove what nothing uses, and `growth_check.py` counts the removal against rule 7. Git also reports an old test and its successor as a move.
+- **Issue [#19](https://github.com/martonpaulo/teseu/issues/19): Rule 10: put each step between versions of a stored format in its adapter, and give each engine its own count.** A step in the core would have to name the fields of the file, and [the edges page](reference/edges.md#what-an-adapter-does) says only the adapter knows them. The trial had a file at version 2 and a database at version 2, each with its own samples.
+- **Issue [#20](https://github.com/martonpaulo/teseu/issues/20): Rule 10: say where a copy between two storage engines lives and what it proves.** The copy read the old engine through a file added to its adapter's package, and a snapshot added to the core. It wrote, read back, compared and left the original as it was.
+- **Issue [#21](https://github.com/martonpaulo/teseu/issues/21): Rule 8 and the server page: say where one value or one core lives when two programs share it.** The terminal client reached the display name only by pointing its build at the server's folder.
+- **Issue [#22](https://github.com/martonpaulo/teseu/issues/22): Rule 14: say whether two version folders may share code that is not a translation.** Version 2 copied about 50 lines of sign-in and error handling from version 1.
 - **Nothing to adopt: rule 6.1 held.** The server's `can_cancel` kept the second client free of the rule, and B's copies show what its absence costs.
 - **Nothing to adopt: rule 15 already fits a documented tool.** The flags of `sqlite3` are documented, so they count as promised. The probe of the trial was a choice.
 - **Nothing to adopt: the time zone data has a version.** The trial's record named none, but the host's package of zone data has one.
 - **Nothing to adopt: separate build units.** They saved under 1 s on this size, as in the earlier trials. A larger product is still to measure.
+
+## Three tools before a checker
+
+Run on 27 December 2026, on one Linux laptop, each tool in a throwaway container at a pinned version: ast-grep 0.39.5, golangci-lint 2.1.6 with only depguard, and pytest 8.4.2 with pytest-testmon 2.1.3. The tools ran on a copy of [the examples](../examples/), with planted breaks. [`tool-trials/`](../examples/tool-trials/) runs them again, and its [output](../examples/tool-trials/output.txt) is the source of this section.
+
+| Tool | Job | Caught | Missed |
+| :--- | :--- | :--- | :--- |
+| ast-grep | Calls that the core may not make | The clock read in the Go and JavaScript cores, and Swift's `@_silgen_name`, which an import list does not see The Go clock read through a renamed import, until a second rule refused renamed imports in the core. Both Go breaks, once the core's folder was renamed from `core/` to `domain/` |
+| depguard | The core's list of imports, strict | A planted import of `net/http` | A core folder renamed to `domain/`, and a file pattern that matched no file |
+| pytest-testmon | Only the tests that a change touches | One line of the store adapter ran 1 test, one line of the core ran 1 test, no change ran none | A sample of stored data made unreadable ran no test. All tests found 4 failures |
+
+- **No tool proves that it judged something.** ast-grep prints one count for the whole run. It stayed at 52 files when one rule judged nothing. depguard printed «0 issues» for a pattern that matched no file. Both pass rule 18 only inside a wrapper that counts the files of each rule.
+- **A planted break of each kind is still needed.** The renamed import and the unmatched pattern each passed with exit 0.
+- **A runner of touched parts follows code, not data.** pytest-testmon does not see a sample that a test opens. Go's test cache does: it tracks the files that a test opens.
+
+### Outcomes of the tools
+
+- **Changed rule.** [Rule 18](rules.md#18-a-check-proves-that-it-can-fail) now asks for a count for each rule of a check, not one total.
+- **Changed rule.** [Rule 2](rules.md#2-a-list-of-what-the-core-may-use) now says that an import list does not see every way out, and that the core renames no import.
+- **Changed rule.** [Rule 17](rules.md#17-each-part-is-checked-alone-with-a-budget) now says that a file which a test reads belongs to the part that reads it.
+- **For [#10](https://github.com/martonpaulo/teseu/issues/10).** The checker can call depguard for Go imports and ast-grep for calls, in any of their languages. It keeps its own count of files for each rule, and its own planted breaks. It does not reuse pytest-testmon as the runner of touched parts.
+
+## The proposals of 25 December
+
+[The trials of December 2026](#trials-of-december-2026) ended in nine proposals. Each one is decided here.
+
+| Proposal | Decision |
+| :--- | :--- |
+| Rule 7: a longer list of files that growth may edit | Issue [#17](https://github.com/martonpaulo/teseu/issues/17) |
+| Rule 8: with two forms, the name lives in one file that every form reaches | Issue [#21](https://github.com/martonpaulo/teseu/issues/21) |
+| Rule 10: steps in the adapter, a copy between engines, what counts as a sample | Issues [#19](https://github.com/martonpaulo/teseu/issues/19) and [#20](https://github.com/martonpaulo/teseu/issues/20) |
+| Rule 17: a cold or a warm budget; a check over its limit is stopped and fails | Changed rule. Cold and warm differed by 8 to 47 times in [the runs](#runs-of-the-examples), and two trials stopped when the laptop ran out of memory. The records of the examples now say that their limits are cold. That a part saves build time only when the change stays in it is not adopted: [separate build units](#outcomes) saved under 1 s |
+| Rule 18: a check writes nothing in the project | Nothing to adopt yet. The case behind it is in notes that this run could not read. Of the tools above, only pytest-testmon wrote a file in the project, its own `.testmondata`, and it cost nothing |
+| Rule 2: keep the allowed imports in the record; Swift calls C with no import | Changed rule, for the call with no import, which ast-grep caught. The list stays beside its check, where a reviewer sees each new name |
+| Rule 6.2: one table of cases for every second client, in any language | Nothing to adopt. Two clients in one language share the core, and in [the blind trial](#the-blind-trial) the second client needed no table because the server decided |
+| Rule 14: unknown fields in a request, the order of errors, a reader keeps unknown fields | Issue [#22](https://github.com/martonpaulo/teseu/issues/22) |
+| Rule 15: run a probe when a library is adopted, too | Nothing to adopt. A probe that runs when the version changes also runs on the first version |
 
 ## What this does not show
 

@@ -11,6 +11,7 @@ Small code that runs, one example for each rule of [the rules page](../docs/rule
 | [`cases/`](cases/) | JSON | One table of cases that the web and the Swift tests both read | |
 | [`growth-trial/`](growth-trial/) | Python and Go | The Go server grown by three steps in two layouts | See [its page](growth-trial/README.md) |
 | [`channels/`](channels/) | Shell and Python | Alpha, beta and stable on a scratch Go module proxy | `bash channels/trial.sh EMPTY_FOLDER` |
+| [`tool-trials/`](tool-trials/) | Shell, with podman | ast-grep, depguard and pytest-testmon tried on these examples, with planted breaks | `bash tool-trials/trial.sh EMPTY_FOLDER` |
 
 These files are made to be copied. They are under [MIT-0](LICENSE): copy them with no notice.
 
@@ -19,7 +20,7 @@ These files are made to be copied. They are under [MIT-0](LICENSE): copy them wi
 | Rule | Example |
 | :--- | :--- |
 | [1. Three places](../docs/rules.md#1-three-places) | The folders of [`go/`](go/): `core/`, `edges/`, `forms/` and `tool/` |
-| [2. A list of what the core may use](../docs/rules.md#2-a-list-of-what-the-core-may-use) | [`go/tool/checkcore/main.go`](go/tool/checkcore/main.go) and its list, [`allowed.txt`](go/tool/checkcore/allowed.txt) |
+| [2. A list of what the core may use](../docs/rules.md#2-a-list-of-what-the-core-may-use) | [`go/tool/checkcore/main.go`](go/tool/checkcore/main.go) and its list, [`allowed.txt`](go/tool/checkcore/allowed.txt), and the calls refused in [`tool-trials/rules/`](tool-trials/rules/) |
 | [3. One adapter for each outside thing](../docs/rules.md#3-one-adapter-for-each-outside-thing-you-use) | [`python/edges/json_store.py`](python/edges/json_store.py) |
 | [4. One place joins the parts](../docs/rules.md#4-one-place-joins-the-parts) | [`go/forms/api/main.go`](go/forms/api/main.go) |
 | [5. The form is a part](../docs/rules.md#5-the-form-is-a-part) | Three forms on one core: [`go/forms/`](go/forms/), with a job that can run twice in [`job_test.go`](go/forms/job/job_test.go) |

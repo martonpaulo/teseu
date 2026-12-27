@@ -59,6 +59,10 @@ It stops a check that runs past its seconds. After the check ends, it reads the 
 
 Say whether a budget is for a cold run, with empty caches, or a warm one. The two can differ by a large factor: [the evidence](../evidence.md#runs-of-the-examples) has the times of the Go example.
 
+## Tools that exist
+
+Three existing tools were tried on these examples before any checker was written: ast-grep, depguard and pytest-testmon. Each holds part of a check, and none proves alone that it judged something. [The evidence](../evidence.md#three-tools-before-a-checker) has the results, and [`tool-trials/`](../../examples/tool-trials/) runs them again.
+
 ## Growth adds and does not move
 
 [`tool/growth_check.py`](../../examples/python/tool/growth_check.py) reads the list of changed files from Git:

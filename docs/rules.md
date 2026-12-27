@@ -33,7 +33,9 @@ Example: [the folders of the Go example](../examples/go/).
 
 The core imports its own files and the few names that you list, such as the language's math functions. Everything else is refused. A list of forbidden names does not work: in one trial it let a planted network call pass.
 
-Example: [`checkcore`](../examples/go/tool/checkcore/main.go).
+An import list does not see every way out. Swift's `@_silgen_name` calls C with no import, and a name on the list can still read the clock. A second check refuses such calls by their form, and the core renames no import, so the form stays visible.
+
+Example: [`checkcore`](../examples/go/tool/checkcore/main.go), and [the rules for calls](../examples/tool-trials/rules/) of the core.
 
 ### 3. One adapter for each outside thing you use
 
@@ -213,13 +215,13 @@ Example: [`leftovers.py`](../examples/python/tool/leftovers.py).
 
 ### 17. Each part is checked alone, with a budget
 
-Each part builds and tests with only what it uses. Its check has a limit of seconds and of memory, written in the project's record. A change runs the checks of the parts that it touches and of the parts that use them. The full run belongs to the main branch.
+Each part builds and tests with only what it uses. Its check has a limit of seconds and of memory, written in the project's record, which says whether the limit is for a cold build or a warm one. A check that passes its limit is stopped, and it fails. A change runs the checks of the parts that it touches and of the parts that use them. A file that a test reads, such as a sample of stored data, belongs to the part that reads it. The full run belongs to the main branch.
 
 Example: [`budget.py`](../examples/python/tool/budget.py).
 
 ### 18. A check proves that it can fail
 
-It has a test with a planted break. It prints how many files it judged, and zero is an error.
+It has a test with a planted break. It prints how many files each of its rules judged, and zero is an error. A total for the whole run is not enough: it stays the same when one rule judges nothing.
 
 Example: [the planted break of `checkcore`](../examples/go/tool/checkcore/main_test.go).
 

@@ -1,0 +1,4 @@
+# ast-grep reads its rules from rules/. Each rule names calls that the core may not make,
+# even through a package that it may import (rule 2 and rule 19).
+ruleDirs:
+  - rules

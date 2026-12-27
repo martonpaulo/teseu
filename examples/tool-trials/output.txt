@@ -1,0 +1,44 @@
+== ast-grep: the examples as they are
+sg: summary|file: scannedFileCount=47,skippedFileCount=0
+exit 0
+== ast-grep: four planted breaks (Go clock, Go clock through an alias, JS clock, Swift C call)
+  ┌─ swift/Sources/LendCore/Planted.swift:1:1
+  ┌─ js/core/planted.js:1:28
+  ┌─ go/core/alias.go:3:8
+  ┌─ go/core/clock.go:6:33
+sg: summary|file: scannedFileCount=52,skippedFileCount=0
+exit 1
+== ast-grep: the same, with the Go core renamed to domain/
+  ┌─ swift/Sources/LendCore/Planted.swift:1:1
+  ┌─ js/core/planted.js:1:28
+sg: summary|file: scannedFileCount=52,skippedFileCount=0
+exit 1
+== depguard: the examples as they are
+0 issues.
+exit 0
+== depguard: a planted import of net/http
+../go/core/net.go:3:8: import 'net/http' is not allowed from list 'core' (depguard)
+import "net/http"
+       ^
+1 issues:
+* depguard: 1
+exit 1
+== depguard: the same, with the Go core renamed to domain/
+0 issues.
+exit 0
+== depguard: the same files, with the glob **/core/**/*.go
+0 issues.
+exit 0
+== pytest-testmon on python/, one step after another
+-- first run:
+16 passed, 1 warning in 1.40s
+-- no change:
+no tests ran in 0.00s
+-- one line of the store adapter:
+1 passed, 2 deselected, 1 warning in 0.04s
+-- one line of the core:
+1 passed, 3 deselected, 1 warning in 0.04s
+-- a sample of stored data made unreadable:
+no tests ran in 0.00s
+-- the same, all tests:
+4 failed, 12 passed in 1.35s

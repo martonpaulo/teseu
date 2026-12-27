@@ -1,0 +1,23 @@
+# golangci-lint with depguard only: the core may import its own packages and the names
+# of tool/checkcore/allowed.txt, and nothing else (rule 2). The list is strict: what it
+# does not name is refused.
+version: "2"
+linters:
+  default: none
+  enable:
+    - depguard
+  settings:
+    depguard:
+      rules:
+        core:
+          list-mode: strict
+          files:
+            - "**/core/*.go"
+            - "!$test"
+          allow:
+            - errors
+            - fmt
+            - sort
+            - strings
+            - time
+            - example.com/lend/core
