@@ -13,6 +13,7 @@
 - Branch policy: `main` only.
 - Commit policy: commit each coherent task after it is complete and validated.
 - Push policy: push validated commits to `origin/main`.
+- Rule questions: on
 - Gate: `cd examples/go && go test ./... && go run ./tool/checkcore core && cd ../python && python3 -m unittest discover -s tests -t . && cd ../js && node --test tests/`
 - Commits: Conventional Commits, one subject each. A commit made for an issue ends with `(#<issue number>)`.
 - Versioning: semantic, from the first tagged release. Until then the rules page says «Draft 0».
