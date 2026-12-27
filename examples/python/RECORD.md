@@ -20,9 +20,9 @@ The project's record of this made-up product. The checks in `tool/` read the tab
 
 ## Growth may edit
 
-- `forms/command.py`
-- `RECORD.md`
-- `README.md`
+- `forms/command.py`: the joining file of the command
+- `RECORD.md`: the project's record
+- `README.md`: the README
 
 ## Checks
 

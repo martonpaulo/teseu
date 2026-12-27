@@ -36,8 +36,12 @@ def run(diff: str, allowed: list[str]) -> tuple[int, list[str]]:
     return (2 if judged == 0 else 1 if broken else 0), out
 
 
+def allowed(record: str) -> list[str]:
+    """The paths of the record's list «Growth may edit». Each item starts with a path in code; a reason may follow."""
+    return [found[0] for found in (code(item) for item in items(record, "Growth may edit")) if found]
+
+
 if __name__ == "__main__":
-    allowed = [code(item)[0] for item in items(read(Path(sys.argv[1])), "Growth may edit")]
-    status, lines = run(sys.stdin.read(), allowed)
+    status, lines = run(sys.stdin.read(), allowed(read(Path(sys.argv[1]))))
     print("\n".join(lines))
     sys.exit(status)

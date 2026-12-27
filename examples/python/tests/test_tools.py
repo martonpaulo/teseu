@@ -72,6 +72,16 @@ class Tools(unittest.TestCase):
         self.assertEqual(lines[:2], ["moved: core/loans.py -> core/loan.py", "edited outside the list: core/product.py"])
         self.assertEqual(growth_check.run("", allowed)[0], 2)
 
+    def test_growth_reads_the_records_list_with_reasons(self):
+        # Rule 7: the record names the files of each kind by path, and may add one with its reason.
+        record = "## Growth may edit\n\n- `api/*.md`: the documents of the API\n- `RECORD.md`\n- a line with no path\n\n## Exceptions\n\n- `core/rules.py`\n"
+        paths = growth_check.allowed(record)
+        self.assertEqual(paths, ["api/*.md", "RECORD.md"])
+        self.assertEqual(growth_check.run("M\tapi/v1.md\n", paths)[0], 0)
+        self.assertEqual(growth_check.run("M\tcore/rules.py\n", paths)[0], 1)
+        self.assertEqual(growth_check.allowed("## Choices\n"), [])
+        self.assertEqual(growth_check.run("M\tREADME.md\n", growth_check.allowed("## Choices\n"))[0], 1)
+
     def test_growth_passes_a_replaced_adapter_and_its_test_but_not_a_lone_removal(self):
         # A step that replaces an adapter removes the old one and its test (rule 3); a move still fails.
         replaced = "A\tedges/sqlite_store.py\nD\tedges/json_store.py\nA\ttests/test_sqlite.py\nD\ttests/test_store.py\n"

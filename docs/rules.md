@@ -83,7 +83,17 @@ Example: [one table of cases](../examples/cases/can-extend.json), read by two cl
 
 ### 7. Growth adds and does not move
 
-A new feature, form, system, store or vendor adds files. It moves no file, and it edits no rule of the core and no screen. It may edit only this list: the file that joins the parts, the build manifest, the package list, the project's record, a list of tests.
+A new feature, form, system, store or vendor adds files. It moves no file, and it edits no rule of the core and no screen. It may edit only these files, each one edited in [the trials](evidence.md#the-blind-trial):
+
+- the project's record and the README;
+- the build manifest and the package list;
+- each file that lists the parts: the file that joins the parts of a form, the routes of each version of an API, the core's list of use cases, a list of tests;
+- the documents of an API;
+- when the feature uses more of an outside thing, such as a new kind of stored data: the core's interface to it, each adapter of it, and their contract test.
+
+The project's record names these files by path, in its list «Growth may edit», and may add a file to it with its reason. The check reads that list.
+
+A test that a new feature breaks reached past its part, such as a test that uses the real adapter where rule 3 asks for a stand-in. Fix the test, and count it. A stand-in that gains the new calls of an interface is one of its adapters; where the language allows, the new calls go in a new file.
 
 Two known exceptions:
 

@@ -103,9 +103,11 @@ The product is made up: a server where a small team books rooms, with a JSON API
 | After step 4: files, lines | 62, 3,664 | 20, 1,487 |
 | Files moved | 0 | 0 |
 | Edits outside the list of rule 7, by `growth_check.py`, steps 1 to 4 | 1, 4, 0, 16 | |
+| Step 4 again, under the list of rule 7 after [#17](https://github.com/martonpaulo/teseu/issues/17) | 5 | |
 | Edits to a file that holds a rule of the product, steps 1 to 4 | 0, 0, 0, 1 | 0, 1, 0, 2 |
 
 - **The server's core did not change** in step 2. In step 3 it gained one file, a snapshot of all the data for the copy, and no edit.
+- **Step 4 counted again.** On 27 December 2026 the same `growth_check.py` read step 4's diff from the scratch copy, with a record that names the files of rule 7's new kinds. 11 of the 16 edits outside the list are now on it: the documents of both versions, the routes of both versions, the core's list of use cases with its interface of the store, the three store adapters and their contract test, and the terminal's interface of the API with the web page's adapter of it. The 5 left are the two screens, the copy's snapshot in the core and its file in the old adapter, which [rule 10](rules.md#10-stored-data-has-one-owner-and-one-version) now places in a form, and the copy's test.
 - **Step 4 was the only step not known in any form before day one.** It edited 18 files in A: the use case and the store's interface in the core, every adapter of the stored data with its contract test, both versions of the API, both clients and the documents.
 - **Rules found inside a screen.** In A, one: the time fields step by 15 minutes, a hint that repeats the rule of the quarter hour. In B, the same hint, the end after the start and the limit of 4 hours in the page, and the rule of who may cancel and when, in the page and again in the terminal client.
 - **B's copies of the cancel rule read the day and the hours in the client's time zone**, not the server's. They show the wrong answer when the two zones differ, and no test of B catches it. In A the server sends `can_cancel`, so the second client needed no table of cases.

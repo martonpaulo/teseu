@@ -79,7 +79,16 @@ edited outside the list: core/product.py
 growth_check: judged 2 changed files, 2 outside the rule
 ```
 
-An added file passes. A moved file fails. An edited file passes only when it is on the record's list «Growth may edit».
+An added file passes. A moved file fails. An edited file passes only when it is on the record's list «Growth may edit». Each item of that list starts with a path or a pattern in code, and may say why after it:
+
+```markdown
+## Growth may edit
+
+- `api/*.md`: the documents of the API
+- `forms/command.py`: the joining file of the command
+```
+
+The list holds the files of [rule 7's kinds](../rules.md#7-growth-adds-and-does-not-move) for this project, and any file that the project adds, with its reason. A record with no such list lets growth edit nothing.
 
 A step that replaces an adapter removes the old one and its tests, as [rule 3](../rules.md#3-one-adapter-for-each-outside-thing-you-use) asks. A removed file passes when the same change adds a file in its folder. Git calls a removed file and an added one a move when their contents are alike, so an old test and its successor can read as `moved`. Run the diff again with `--no-renames`: a replacement then shows as a removal and an addition in one folder, and passes. A file that only moved to a new folder still fails.
 
