@@ -15,7 +15,7 @@ The file has one field for its version, from the first release:
 }
 ```
 
-Each engine has its own place for the number:
+Each engine has its own number, its own steps and its own samples. A file and a database of the same product can both be at version 2, each with its own meaning. Each engine has its own place for the number:
 
 | Engine | Where the number goes |
 | :--- | :--- |
@@ -24,9 +24,11 @@ Each engine has its own place for the number:
 | A server database | A table with one row, or the tool that runs the steps |
 | A key-value store in a browser or a phone | One key, such as `schema_version`, next to the data |
 
-## A step is a pure function
+## A step is a pure function beside its adapter
 
-[`core/migrate.py`](../../examples/python/core/migrate.py) has one step for each version. A step takes a document and returns a new one. It reads no file and no clock, so a test can call it with any input.
+[`edges/json_steps.py`](../../examples/python/edges/json_steps.py) has one step for each version of the file. A step takes a document and returns a new one. It reads no file and no clock, so a test can call it with any input.
+
+A step names the fields of the file, such as `"person"`, and only the adapter knows them ([the edges page](edges.md#what-an-adapter-does)). So the steps live beside the adapter, not in the core. The core holds only `NewerData`, the error that every adapter raises in the core's words.
 
 ```python
 def step_1_to_2(doc: dict) -> dict:
@@ -42,7 +44,7 @@ After its release, a step is never edited. A fix is a new step.
 
 ## The one owner
 
-[`edges/json_store.py`](../../examples/python/edges/json_store.py) is the only code that reads or writes the file. When it reads an old file, it runs the steps in memory. When it writes, it writes the current version.
+[`edges/json_store.py`](../../examples/python/edges/json_store.py) is the only code that reads or writes the file. When it reads an old file, it runs the steps of `json_steps.py` in memory. When it writes, it writes the current version.
 
 ## Data newer than the code
 
@@ -57,6 +59,8 @@ Lend: the data has version 9 and this build knows 2: it writes nothing
 
 ## Samples
 
-Each released version leaves a made-up file in [`samples/`](../../examples/python/samples/): `v1.json`, then `v2.json`. [`test_core.py`](../../examples/python/tests/test_core.py) opens every sample with the current build, and it fails when the number of samples is not the number of versions.
+Each released version leaves a made-up file in the engine's own folder, [`samples/json/`](../../examples/python/samples/json/): `v1.json`, then `v2.json`. [`test_store.py`](../../examples/python/tests/test_store.py) opens every sample with the current build, and it fails when the number of samples is not the number of versions. A second engine gets `samples/<engine>/` and its own count.
+
+A sample is owed from the first release on. Before it, no person holds the data, so the format may still change in place and the first version that ships leaves `v1`.
 
 A sample holds every field that its version allows, with values that a person could write. It holds no data of a real person.

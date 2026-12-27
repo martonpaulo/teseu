@@ -7,8 +7,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from core.loans import late
-from core.migrate import NewerData
+from core.loans import NewerData, late
 from core.product import DISPLAY_NAME
 from edges.json_store import JsonStore
 

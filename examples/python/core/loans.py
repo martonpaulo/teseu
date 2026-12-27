@@ -12,6 +12,10 @@ class Loan:
     returned: date | None = None
 
 
+class NewerData(Exception):
+    """The stored data is newer than this build. Each adapter raises it in these words; nothing is written."""
+
+
 def late(loans: list[Loan], today: date) -> list[Loan]:
     """The loans that are not returned and are past their day."""
     return [loan for loan in loans if loan.returned is None and loan.due < today]

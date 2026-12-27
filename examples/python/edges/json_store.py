@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 
 from core.loans import Loan
-from core.migrate import CURRENT, to_current
+from edges.json_steps import CURRENT, to_current
 
 # A frozen value: a person's loans are in this file. See RECORD.md.
 FILE_NAME = "lend.json"

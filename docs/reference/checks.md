@@ -71,11 +71,11 @@ Three existing tools were tried on these examples before any checker was written
 git diff --name-status -M main | python3 -m tool.growth_check RECORD.md
 ```
 
-For a change that renames `core/loans.py` and edits `core/migrate.py`, it prints:
+For a change that renames `core/loans.py` and edits `core/product.py`, it prints:
 
 ```text
 moved: core/loans.py -> core/loan.py
-edited outside the list: core/migrate.py
+edited outside the list: core/product.py
 growth_check: judged 2 changed files, 2 outside the rule
 ```
 

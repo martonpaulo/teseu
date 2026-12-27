@@ -41,5 +41,5 @@ echo '-- first run:'; $t
 echo '-- no change:'; $t
 echo '-- one line of the store adapter:'; sed -i 's/indent=2/indent=4/' edges/json_store.py; $t
 echo '-- one line of the core:'; sed -i 's/loan.due < today\\]/today > loan.due]/' core/loans.py; $t
-echo '-- a sample of stored data made unreadable:'; echo '{' > samples/v1.json; $t
+echo '-- a sample of stored data made unreadable:'; echo '{' > samples/json/v1.json; $t
 echo '-- the same, all tests:'; python3 -m pytest -q -o cache_dir=/tmp/pc 2>&1 | tail -1"

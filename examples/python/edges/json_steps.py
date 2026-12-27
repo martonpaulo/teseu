@@ -1,8 +1,11 @@
-"""Each step from one version of the stored data to the next (rule 10).
+"""Each step from one version of the JSON file to the next (rule 10).
 
-A step is a pure function: a document in, a document out. A released step is never edited.
-A new version adds a step at the end of STEPS.
+A step names the fields of the file, which only its adapter knows, so it lives beside the adapter and
+not in the core. It is a pure function: a document in, a document out. A released step is never
+edited. A new version adds a step at the end of STEPS. Another engine keeps its own number and steps.
 """
+
+from core.loans import NewerData
 
 CURRENT = 2
 
@@ -17,10 +20,6 @@ def step_1_to_2(doc: dict) -> dict:
 
 
 STEPS = {1: step_1_to_2}
-
-
-class NewerData(Exception):
-    """The data is newer than this build. Nothing is written."""
 
 
 def to_current(doc: dict) -> dict:

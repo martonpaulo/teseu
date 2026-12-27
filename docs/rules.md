@@ -117,12 +117,12 @@ Example: [`frozen_check.py`](../examples/python/tool/frozen_check.py) and its re
 ### 10. Stored data has one owner and one version
 
 1. One adapter reads and writes it.
-2. One number says its version, from day one.
-3. Each step from one version to the next is a pure function in the core, never edited after release.
+2. One number says its version, from day one. Each storage engine has its own number and its own samples: a file and a database move from version to version apart.
+3. Each step from one version to the next is a pure function beside the adapter, never edited after release. A step names the fields of the stored format, and only the adapter knows them ([the edges page](reference/edges.md#what-an-adapter-does)). The core says only what newer data means, in its own words.
 4. Code that meets a newer version than it knows writes nothing and says so.
-5. Each released version leaves a made-up sample. Every later build opens every sample.
+5. Each released version leaves a made-up sample. Every later build opens every sample. Before the first release no version is released, so the format may still change and owes no sample; the version that ships first leaves the first one.
 
-Example: [`migrate.py`](../examples/python/core/migrate.py) and its [samples](../examples/python/samples/).
+Example: [`json_steps.py`](../examples/python/edges/json_steps.py) and its [samples](../examples/python/samples/json/).
 
 ### 11. Choices are recorded, not assumed
 

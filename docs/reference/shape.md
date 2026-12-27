@@ -85,17 +85,17 @@ pyproject.toml                   pyproject.toml
 core/                            core/
   __init__.py                      __init__.py
   loans.py                         loans.py
-  migrate.py                       migrate.py
   product.py   the display name    product.py
 edges/                           edges/
+  json_steps.py                    json_steps.py
   json_store.py                    json_store.py
 forms/                             mail.py
   command.py   joins the parts   forms/
 samples/                           command.py   joins the parts
-  v1.json                          api.py       joins the parts
-tests/                             job.py       joins the parts
-tool/                            samples/
-                                 tests/
+  json/                            api.py       joins the parts
+    v1.json                        job.py       joins the parts
+tests/                           samples/
+tool/                            tests/
                                  tool/
 ```
 

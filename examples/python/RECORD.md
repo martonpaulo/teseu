@@ -7,7 +7,7 @@ The project's record of this made-up product. The checks in `tool/` read the tab
 | Choice | Answer | Why | Cost to change |
 | :--- | :--- | :--- | :--- |
 | Language | Python 3, standard library only | Nothing to install, so the checks run anywhere | Every file |
-| Storage engine | One JSON file in a folder that the command names | A person can read and copy it | One new adapter in `edges/` |
+| Storage engine | One JSON file in a folder that the command names, version 2 | A person can read and copy it | One new adapter in `edges/`, with its own version number, steps and samples |
 | Build manifest | None, because nobody installs it | A `pyproject.toml` comes with the first published copy, and holds the version number | One new file |
 
 ## Frozen values
@@ -16,7 +16,7 @@ The project's record of this made-up product. The checks in `tool/` read the tab
 | :--- | :--- | :--- |
 | `lend.json` | `edges/json_store.py` | A person's loans are in this file. A new name hides them. |
 | `COMMAND = "lend"` | `forms/command.py` | The command that people type. A rename of the product keeps it. |
-| `"person"` | `core/migrate.py`, `samples/v1.json` | The field name of version 1 of the stored data. Old files still have it. |
+| `"person"` | `edges/json_steps.py`, `samples/json/v1.json` | The field name of version 1 of the stored file. Old files still have it. |
 
 ## Growth may edit
 

@@ -66,10 +66,10 @@ class Tools(unittest.TestCase):
         allowed = ["forms/command.py", "RECORD.md"]
         ok = "A\tedges/sqlite_store.py\nM\tforms/command.py\nM\tRECORD.md\n"
         self.assertEqual(growth_check.run(ok, allowed)[0], 0)
-        bad = "R100\tcore/loans.py\tcore/loan.py\nM\tcore/migrate.py\n"
+        bad = "R100\tcore/loans.py\tcore/loan.py\nM\tcore/product.py\n"
         status, lines = growth_check.run(bad, allowed)
         self.assertEqual(status, 1)
-        self.assertEqual(lines[:2], ["moved: core/loans.py -> core/loan.py", "edited outside the list: core/migrate.py"])
+        self.assertEqual(lines[:2], ["moved: core/loans.py -> core/loan.py", "edited outside the list: core/product.py"])
         self.assertEqual(growth_check.run("", allowed)[0], 2)
 
     def test_growth_passes_a_replaced_adapter_and_its_test_but_not_a_lone_removal(self):
