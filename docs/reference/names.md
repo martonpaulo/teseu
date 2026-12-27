@@ -32,7 +32,7 @@ A frozen value is held outside the code, by a machine or a person. It stays when
 | An address that callers hold | `/v1/loans` |
 | An output that programs read | `"format": 1` in the command's JSON |
 | A package name, a bundle identifier, a storage key, a port | Not used in the examples |
-| A command that people type, and the names of its settings | Not used in the examples. A usage text that prints the display name in lower case renames the command with it |
+| A command that people type, and the names of its settings | `lend`, in the Python and Go commands. A usage text that prints the display name in lower case renames the command with it |
 
 [The record of the Python example](../../examples/python/RECORD.md) lists each frozen value with the files that hold it and the reason:
 

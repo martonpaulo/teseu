@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 
 from core.loans import Loan
-from core.migrate import NewerData
+from core.migrate import CURRENT, NewerData
 from edges.json_store import FILE_NAME, JsonStore, NotKept
 
 SAMPLES = Path(__file__).resolve().parent.parent / "samples"
@@ -26,7 +26,7 @@ class Store(unittest.TestCase):
         self.assertEqual(json.loads((self.folder / FILE_NAME).read_text())["version"], 2)
 
     def test_newer_data_is_not_written(self):
-        newer = '{"version": 3, "loans": []}'
+        newer = json.dumps({"version": CURRENT + 1, "loans": []})  # a new version must not break this test
         (self.folder / FILE_NAME).write_text(newer)
         with self.assertRaises(NewerData):
             JsonStore(self.folder).save([])

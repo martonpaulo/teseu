@@ -16,6 +16,7 @@ The project's record of this made-up product: a server with two versions of its 
 | :--- | :--- | :--- |
 | `/v1/loans` | `forms/api/v1/v1.go` | Callers of version 1 hold this address until its end date. |
 | `"format": 1` | `forms/command/command.go` | Programs read the JSON output of the command. |
+| `lend` | `forms/command/command.go` | The command that people type. A rename of the product keeps it. |
 
 ## Version 1 of the API
 

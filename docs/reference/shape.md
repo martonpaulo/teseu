@@ -33,10 +33,10 @@ The root holds records. Each program has its own folder, even when there is only
 README.md
 LICENSE
 RECORD.md        the project's record: choices, frozen values, budgets, exceptions
-lend/            the program, with its own build manifest
+app/             the program, with its own build manifest
 ```
 
-The trees below are the inside of `lend/`. Lend is the made-up product of [the examples](../../examples/). Each tree is drawn twice: on day one, with one form, and later with three forms.
+The program's folder is named by what it is, `app/` or `server/`, never by the product's name ([rule 8](../rules.md#8-the-name-is-data)). The trees below are the inside of `app/`. Lend is the made-up product of [the examples](../../examples/). Each tree is drawn twice: on day one, with one form, and later with three forms.
 
 ## Go
 

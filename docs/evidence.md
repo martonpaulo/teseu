@@ -123,6 +123,47 @@ Each finding of the blind trial ends in a change here, a proposed issue, or noth
 - **Nothing to adopt: the time zone data has a version.** The trial's record named none, but the host's package of zone data has one.
 - **Nothing to adopt: separate build units.** They saved under 1 s on this size, as in the earlier trials. A larger product is still to measure.
 
+## A builder who did not know the steps
+
+Run on 27 December 2026, on one Linux laptop, with Python 3.15.3, against Draft 0 at `1679626`. In [the blind trial](#the-blind-trial) one person wrote day one and the steps. Here two agents of the same model split the work. The builder got a copy of the public rules, without this page and the trial folders, and a description of the product. It built day one twice and wrote down each rule it found unclear. The grower wrote the three steps in a file that the builder could not read, before day one was handed back. Then it grew both layouts and counted them. The builder's session also loaded this repository's instructions for agents, which name no step. It reported that it did not use them.
+
+The product is made up: Tally, a command that splits the costs of a trip between its members, in several currencies, with the daily rates of a central bank. Python's standard library only, one JSON file, no test on the network. A follows the rules, with the program in its own folder. B is the usual Python layout: one package and a `pyproject.toml`.
+
+| | A | B |
+| :--- | ---: | ---: |
+| Day one: files, lines, tests | 32, 1,614, 39 | 18, 875, 22 |
+| Step 1, a JSON rate service replaces the bank's feed: added, edited, removed, moved | 3, 5, 2, 1 | 1, 5, 1, 0 |
+| Step 2, a read-only web page of balances: added, edited | 2, 2 | 2, 2 |
+| Step 3, a member who joins late or leaves early shares only the costs of their days: added, edited | 3, 7 | 1, 5 |
+| After step 3: files, lines | 38, 1,929 | 21, 1,085 |
+| Edits outside the list of rule 7, by `growth_check.py`, steps 1 to 3 | 5, 0, 4 | |
+| Edits to a file that holds a rule of the product, steps 1 to 3 | 0, 0, 1 | 1, 0, 1 |
+
+- **The core did not change** in steps 1 and 2. B's step 1 edited the file that also holds the rule of which day's rate an expense uses.
+- **Step 1 cost A 5 edits outside the list.** Two are the removed adapter and its recorded feed, and one is its probe, which Git reports as a move. Two are tests of the form and of the store, which used the real bank adapter with a recorded feed because the builder had made no stand-in.
+- **The adapter's interface followed the first vendor.** The bank's feed has only the latest day, so the adapter offered `latest()`. The new service is asked for one day, and the form's call changed with it.
+- **Step 3 is a new rule of the product.** It edited the core's trip, the step between stored versions, the store adapter and one test. Rule 7 says growth edits no rule of the core, and no layout could hold that here.
+- **Stored data.** A raised its stored version to 2, with a step and a sample. B kept version 1 and read the new field when present, as is usual. A day-one build of B then wrote over a file from step 3, exited with 0 and dropped the days of every member. A day-one build of A refused with one sentence, exit 1, and the file kept them.
+- **No rule went into the web page** in either layout. The page shows what the command already computes.
+
+The builder's notes named 21 points. Three were the files left out of its copy. The trial's projects are kept in a scratch copy and are not published.
+
+### Outcomes of the second blind trial
+
+- **Fixed here.** [Rule 3](rules.md#3-one-adapter-for-each-outside-thing-you-use) said «one implementation», and [the edges page](reference/edges.md#the-stand-in-and-the-contract-test) asked for a stand-in too. The builder followed the rule and made none, so a new vendor edited two tests. Rule 3 now asks for a stand-in for the tests of the core and the forms, and an interface shaped by what the core needs.
+- **Fixed here.** The Python example printed its usage with the display name in lower case, which [the names page](reference/names.md#frozen-values) warns against. Its command is now a frozen value with a test, and the Go example's record names its command too.
+- **Fixed here.** [Rule 18](rules.md#18-a-check-proves-that-it-can-fail) said a check that judges zero fails, and the list of exceptions is meant to become empty. The rule now says such a check prints that the list is empty. The Python example's check does, and it fails when the record has no table.
+- **Fixed here.** [The shape page](reference/shape.md) named the program's folder after the product, against [rule 8](rules.md#8-the-name-is-data). It is now `app/`.
+- **Fixed here.** The root's list of [rule 7](rules.md#7-growth-adds-and-does-not-move) left out a file that the tools of the whole repository read, such as `.gitignore`. [Rule 4](rules.md#4-one-place-joins-the-parts) said «one small file», and the Python example joins the parts in a block of its entry file. Both now say so.
+- **Fixed here.** The Python example's record had no table of choices, so the builder copied the Go one. It has one now, with where the version number goes before there is a manifest.
+- **Fixed here.** A test of the Python store wrote version 3 as the newer version. A's test did the same with 2 and broke when step 3 made 2 current. It now writes the current version plus one.
+- **Issue [#17](https://github.com/martonpaulo/teseu/issues/17).** Step 1 broke two tests and step 3 edited the core for a new rule of the product. Both are new data for the list of rule 7.
+- **Issue [#18](https://github.com/martonpaulo/teseu/issues/18).** Step 1 removed the old adapter, and Git reported its probe as a move, again.
+- **Issue [#11](https://github.com/martonpaulo/teseu/issues/11).** A command with six verbs and four settings needed 14 rows of frozen values, and the frozen check only finds a string in a file.
+- **Issue [#23](https://github.com/martonpaulo/teseu/issues/23): the example tools read the record from the folder they run in.** The shape page puts the record at the root and the program in its own folder, and a leftover in the home folder breaks the leftovers check. The builder had to change three of the copied tools.
+- **Nothing to adopt: rule 10 held.** The day-one build of A refused to write newer data, and B's lost data without a sign.
+- **Nothing to adopt: the probe of a feed with no version.** The builder ran its probe by hand before a release and recorded the day it read. Rule 15's probe also runs on the first version.
+
 ## Three tools before a checker
 
 Run on 27 December 2026, on one Linux laptop, each tool in a throwaway container at a pinned version: ast-grep 0.39.5, golangci-lint 2.1.6 with only depguard, and pytest 8.4.2 with pytest-testmon 2.1.3. The tools ran on a copy of [the examples](../examples/), with planted breaks. [`tool-trials/`](../examples/tool-trials/) runs them again, and its [output](../examples/tool-trials/output.txt) is the source of this section.
@@ -165,6 +206,6 @@ Run on 27 December 2026, on one Linux laptop, each tool in a throwaway container
 - No hour of work was measured, only files and commits.
 - The counts are floors: about 60 % of the changes were found, and 6.5 % of 170 labels read again were wrong.
 - Three large repositories hold 78 % of the issues that were read.
-- Whoever adopted the shape in the first trials knew which steps would come. In [the blind trial](#the-blind-trial), the same person wrote day one, the steps and both layouts, and knew the kinds of three of the four steps from the issue that asked for them.
+- Whoever adopted the shape in the first trials knew which steps would come. In [the blind trial](#the-blind-trial), the same person wrote day one, the steps and both layouts, and knew the kinds of three of the four steps from the issue that asked for them. In [the second](#a-builder-who-did-not-know-the-steps), the builder knew no step, but the grower that wrote the steps also grew both layouts.
 - The trials of compiled languages, servers, APIs and channels are small and made up. No store and no public registry was used, so the rules on them still rest on the sources that they name.
 - No trial moved rules out of the screens of a real first client on macOS.

@@ -57,7 +57,10 @@ class Tools(unittest.TestCase):
         self.assertTrue(any("no Reason" in line for line in lines))
         self.assertTrue(any("grew from 1 to 2" in line for line in lines))
         after.write_text(head)
-        self.assertEqual(exceptions_check.run(before, after)[0], 0)
+        self.assertEqual(exceptions_check.run(before, after), (0, ["exceptions_check: the list is empty, 1 before"]))
+        # Rule 18: a record that lost its table judges nothing, and that is an error, not a pass.
+        after.write_text("## Frozen values\n")
+        self.assertEqual(exceptions_check.run(before, after)[0], 2)
 
     def test_growth_refuses_a_move_and_an_unlisted_edit(self):
         allowed = ["forms/command.py", "RECORD.md"]

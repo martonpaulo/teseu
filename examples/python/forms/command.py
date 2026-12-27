@@ -12,10 +12,13 @@ from core.migrate import NewerData
 from core.product import DISPLAY_NAME
 from edges.json_store import JsonStore
 
+# A frozen value: the command that people type. It does not follow the display name. See RECORD.md.
+COMMAND = "lend"
+
 
 def main(argv: list[str], today: date) -> int:
     if not argv or argv[0] != "late":
-        print(f"usage: {DISPLAY_NAME.lower()} late [FOLDER]", file=sys.stderr)
+        print(f"usage: {COMMAND} late [FOLDER]", file=sys.stderr)
         return 2
     store = JsonStore(Path(argv[1]) if len(argv) > 1 else Path.cwd())
     try:

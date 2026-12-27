@@ -39,7 +39,9 @@ Example: [`checkcore`](../examples/go/tool/checkcore/main.go), and [the rules fo
 
 ### 3. One adapter for each outside thing you use
 
-The adapter is the only file that names the outside thing. It turns outside data into the core's words, in both directions. It exists from day one, with one implementation.
+The adapter is the only file that names the outside thing. It turns outside data into the core's words, in both directions. It exists from day one, with one real implementation.
+
+Its interface says what the core needs, such as the rates of one day, not what the first vendor offers, such as its latest file. The tests of the core and of the forms use a stand-in in memory, never the real adapter with a recorded answer. The stand-in and the real adapter run the same contract test. Then a new vendor changes no test but its own.
 
 **Write nothing for a thing that you do not use.** A project that runs in Chrome has a Chrome adapter. It has no Firefox adapter until somebody asks for Firefox.
 
@@ -47,7 +49,7 @@ Example: [`json_store.py`](../examples/python/edges/json_store.py).
 
 ### 4. One place joins the parts
 
-Each form has one small file that picks the adapters and hands them to the core. Only that file asks «which system is this?».
+Each form has one small file, or one marked block of its entry file, that picks the adapters and hands them to the core. Only that file asks «which system is this?».
 
 Example: [`forms/api/main.go`](../examples/go/forms/api/main.go).
 
@@ -87,7 +89,7 @@ Two known exceptions:
 - A screen asks one question when the new system lacks a function.
 - In a compiled language, a part that becomes its own build unit needs new import lines.
 
-For this to hold, **the root has records only**: the licence, the README, the project's record, and the files that several programs read, such as the documents of an API or a table of cases. Each program has its own named folder, even when there is one.
+For this to hold, **the root has records only**: the licence, the README, the project's record, the files that tools of the whole repository read, such as `.gitignore`, and the files that several programs read, such as the documents of an API or a table of cases. Each program has its own named folder, even when there is one.
 
 Example: [`growth_check.py`](../examples/python/tool/growth_check.py).
 
@@ -221,7 +223,7 @@ Example: [`budget.py`](../examples/python/tool/budget.py).
 
 ### 18. A check proves that it can fail
 
-It has a test with a planted break. It prints how many files each of its rules judged, and zero is an error. A total for the whole run is not enough: it stays the same when one rule judges nothing.
+It has a test with a planted break. It prints how many files each of its rules judged, and zero is an error. A check of a list that is meant to become empty, such as the exceptions of [rule 20](#20-a-broken-rule-is-written-down), prints that the list is empty instead. A total for the whole run is not enough: it stays the same when one rule judges nothing.
 
 Example: [the planted break of `checkcore`](../examples/go/tool/checkcore/main_test.go).
 

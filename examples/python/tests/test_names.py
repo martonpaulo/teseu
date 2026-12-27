@@ -31,6 +31,8 @@ class TheNameIsData(unittest.TestCase):
         (copy / "lend.json").write_text('{"version": 2, "loans": [{"item": "Drill", "borrower": "Sam", "due": "2026-03-09", "returned": null}]}')
         out = subprocess.run([sys.executable, "-m", "forms.command", "late", "."], cwd=copy, capture_output=True, text=True)
         self.assertEqual(out.stdout, "Shelf: the Drill is late, lent to Sam\n")
+        usage = subprocess.run([sys.executable, "-m", "forms.command"], cwd=copy, capture_output=True, text=True)
+        self.assertEqual(usage.stderr, "usage: lend late [FOLDER]\n")  # the command is a frozen value
 
     def test_the_drill_a_rename_that_follows_the_name_everywhere_is_caught(self):
         # Rule 9: replace the name in every file, as a careless rename does. The frozen check must fail.
