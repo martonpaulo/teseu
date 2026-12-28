@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "plants": [
+    {"name": "Fern", "every_days": 3, "watered": "2026-03-01", "outdoor": false},
+    {"name": "Tomato", "every_days": 1, "watered": "2026-03-02", "outdoor": true}
+  ]
+}

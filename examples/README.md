@@ -8,6 +8,7 @@ Small code that runs, one example for each rule of [the rules page](../docs/rule
 | [`python/`](python/) | Python | Stored data with versions, names, frozen values and small checks | `python3 -m unittest discover -s tests -t .` |
 | [`js/`](js/) | JavaScript | A web client, channels, a probe and a check of the public names | `node --test tests/` |
 | [`swift/`](swift/) | Swift | The first client, with each place as its own build unit | `swift test` |
+| [`living/`](living/) | Python | Sprout, a second made-up product with a core, two forms, an outside service and a store, grown one step per commit | `python3 -m unittest discover -s tests -t .` |
 | [`cases/`](cases/) | JSON | One table of cases that the web and the Swift tests both read | |
 | [`growth-trial/`](growth-trial/) | Python and Go | The Go server grown by three steps in two layouts | See [its page](growth-trial/README.md) |
 | [`channels/`](channels/) | Shell and Python | Alpha, beta and stable on a scratch Go module proxy | `bash channels/trial.sh EMPTY_FOLDER` |
