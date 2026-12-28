@@ -151,7 +151,7 @@ Teseu does not choose for you. For each choice below, your project writes what i
 
 A choice in this table needs no adapter of its own. It is a decision to record, and a store engine or a framework still stays inside its edge or its form.
 
-Example: [a record of choices](../examples/go/RECORD.md), and [time and language as values](../examples/js/forms/web/view.js).
+Example: [a record of choices](../examples/go/RECORD.md), [the format, the questions and two filled records](reference/choices.md), and [time and language as values](../examples/js/forms/web/view.js).
 
 ## Promises
 

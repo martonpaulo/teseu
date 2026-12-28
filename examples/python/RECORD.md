@@ -4,11 +4,11 @@ The project's record of this made-up product. The checks in `tool/` read the tab
 
 ## Choices
 
-| Choice | Answer | Why | Cost to change |
-| :--- | :--- | :--- | :--- |
-| Language | Python 3, standard library only | Nothing to install, so the checks run anywhere | Every file |
-| Storage engine | One JSON file in a folder that the command names, version 2 | A person can read and copy it | One new adapter in `edges/`, with its own version number, steps and samples |
-| Build manifest | None, because nobody installs it | A `pyproject.toml` comes with the first published copy, and holds the version number | One new file |
+| Choice | Answer | Why | Date | Cost to change |
+| :--- | :--- | :--- | :--- | :--- |
+| Language | Python 3, standard library only | Nothing to install, so the checks run anywhere | 2026-12-26 | Every file |
+| Storage engine | One JSON file in a folder that the command names, version 2 | A person can read and copy it | 2026-12-26 | One new adapter in `edges/`, with its own version number, steps and samples |
+| Build manifest | None, because nobody installs it | A `pyproject.toml` comes with the first published copy, and holds the version number | 2026-12-26 | One new file |
 
 ## Frozen values
 

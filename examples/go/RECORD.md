@@ -4,11 +4,11 @@ The project's record of this made-up product: a server with two versions of its 
 
 ## Choices
 
-| Choice | Answer | Why | Cost to change |
-| :--- | :--- | :--- | :--- |
-| Language | Go, standard library only | One build tool and no packages to update | Every file |
-| Storage engine | One JSON file, or memory | Enough for one person, and easy to read in a test | One new adapter in `edges/` |
-| Version of the API | In the address: `/v1`, `/v2` | A person can try it in a browser | Every caller |
+| Choice | Answer | Why | Date | Cost to change |
+| :--- | :--- | :--- | :--- | :--- |
+| Language | Go, standard library only | One build tool and no packages to update | 2026-12-26 | Every file |
+| Storage engine | One JSON file, or memory | Enough for one person, and easy to read in a test | 2026-12-26 | One new adapter in `edges/` |
+| Version of the API | In the address: `/v1`, `/v2` | A person can try it in a browser | 2026-12-26 | Every caller |
 
 ## Frozen values
 

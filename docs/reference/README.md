@@ -14,6 +14,7 @@
 | [Versions and channels](versions-and-channels.md) | Alpha, beta and stable on a registry, two stores and a code host |
 | [Versions of an API](api-versions.md) | One server that answers two versions from one core |
 | [A second client](second-client.md) | Where an interface rule lives when a client arrives on another system |
+| [Choices](choices.md) | The record of what a project chose, the questions in the order that costs least, and two filled examples |
 | [A project that already exists](adoption.md) | The way in, cheapest step first |
 
 The code is in [`examples/`](../../examples/). It runs with each language's own tools, and its tests run with no package to install.
