@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Teseu | Software architecture rules for a project that grows</title>
+  <meta name="description" content="Teseu gives you twenty rules so a project can change its name, database, screens and vendors and stay the same project. Free and open source, with real numbers.">
+  <link rel="canonical" href="https://teseu.martonpaulo.com/">
+  <meta name="theme-color" content="#0b1c2a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#14324a" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Teseu">
+  <meta property="og:title" content="Teseu | Software architecture rules for a project that grows">
+  <meta property="og:description" content="Teseu gives you twenty rules so a project can change its name, database, screens and vendors and stay the same project. Free and open source, with real numbers.">
+  <meta property="og:url" content="https://teseu.martonpaulo.com/">
+  <!-- Before the first paint and the stylesheets: the scroll-in motion hides sections only when
+       this ran, and a stored appearance choice applies without a flash (#420). -->
+  <script>(function () { var root = document.documentElement; root.classList.add("js"); try { var theme = localStorage.getItem("theme"); if (theme === "light" || theme === "dark") { root.setAttribute("data-theme", theme); var scheme = document.querySelector('meta[name="color-scheme"]'); if (scheme) scheme.setAttribute("content", theme); } } catch (error) {} })();</script>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/look.css">
+  <link rel="stylesheet" href="/styles/accent.css">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script>(function () { var root = document.documentElement; var show = function () { root.classList.remove("font-wait"); }; if (!document.fonts) return; root.classList.add("font-wait"); setTimeout(show, 800); Promise.all(["100 1em \"Hanken Grotesk\"","100 1em \"Noto Serif\""].map(function (font) { return document.fonts.load(font); })).then(show, show); })();</script>
+  <script src="/scripts/main.js" defer></script>
+  <script src="/scripts/ship.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Teseu",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "url": "https://teseu.martonpaulo.com/",
+    "description": "Teseu gives you twenty rules so a project can change its name, database, screens and vendors and stay the same project. Free and open source, with real numbers.",
+    "license": "https://github.com/martonpaulo/teseu/blob/main/LICENSE",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "@id": "https://martonpaulo.com/#person",
+      "name": "Marton Paulo",
+      "url": "https://martonpaulo.com"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"Teseu","url":"https://teseu.martonpaulo.com/"}
+  </script>
+</head>
+<body class="home has-hero-colors">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/" aria-label="Teseu home">
+        <img src="/assets/app-icon.png" width="36" height="36" alt="">
+        <span>Teseu</span>
+      </a>
+      <nav aria-label="Site pages">
+        <a href="/privacy/">Privacy</a>
+      </nav>
+      <div class="theme-switch" title="Appearance">
+        <svg class="is-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <svg class="is-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+        <svg class="is-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="is-more" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <select aria-label="Appearance" data-theme-switch>
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-head">
+        <h1 id="hero-title">Change every part. Keep the project.</h1>
+        <div class="hero-get">
+          <a class="button primary" href="#start">Start with the rules</a>
+          <p class="hero-note">Free rules for any language, open source</p>
+        </div>
+      </div>
+      <div class="demo" id="demo" role="region" aria-label="The ship of Theseus: replace its planks one by one">
+        <div class="ship" data-planks="ship">
+          <svg class="ship-rig" viewBox="0 0 640 250" aria-hidden="true" focusable="false">
+            <rect x="309" y="10" width="14" height="240" rx="4" fill="#c9b79a"/>
+            <path d="M330 34 L330 222 L500 222 C480 160 426 88 330 34 Z" fill="#efe6d6"/>
+            <path d="M302 60 L302 222 L162 222 C178 172 226 108 302 60 Z" fill="#efe6d6"/>
+          </svg>
+          <div class="hull">
+            <button class="plank" type="button" data-plank disabled aria-pressed="false"><span class="visually-hidden">Replace plank 1</span></button>
+            <button class="plank" type="button" data-plank disabled aria-pressed="false"><span class="visually-hidden">Replace plank 2</span></button>
+            <button class="plank" type="button" data-plank disabled aria-pressed="false"><span class="visually-hidden">Replace plank 3</span></button>
+            <button class="plank" type="button" data-plank disabled aria-pressed="false"><span class="visually-hidden">Replace plank 4</span></button>
+            <button class="plank" type="button" data-plank disabled aria-pressed="false"><span class="visually-hidden">Replace plank 5</span></button>
+            <button class="plank" type="button" data-plank disabled aria-pressed="false"><span class="visually-hidden">Replace plank 6</span></button>
+            <button class="plank" type="button" data-plank disabled aria-pressed="false"><span class="visually-hidden">Replace plank 7</span></button>
+            <button class="plank" type="button" data-plank disabled aria-pressed="false"><span class="visually-hidden">Replace plank 8</span></button>
+          </div>
+          <svg class="ship-sea" viewBox="0 0 640 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 14 C107 0 213 28 320 14 C427 0 533 28 640 14 V40 H0 Z" fill="#1d4866"/></svg>
+          <p class="ship-say" data-say aria-live="polite">Eight old planks. <span data-hint hidden>Press a plank to replace it.</span></p>
+          <button class="ship-again" type="button" data-again hidden>Start again</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="paradox" aria-labelledby="paradox-title">
+      <h2 id="paradox-title">The same ship, with no old plank</h2>
+      <p>Athens kept the ship of Theseus for centuries. As each plank rotted, a new one took its place. In the end no old plank was left, and people still asked: is it the same ship? <a target="_blank" href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Theseus*.html#23.1" rel="noopener">Plutarch, Life of Theseus, 23<span class="visually-hidden"> (opens in a new tab)</span></a> tells it, and the <a target="_blank" href="https://plato.stanford.edu/entries/identity-time/" rel="noopener">Stanford Encyclopedia of Philosophy<span class="visually-hidden"> (opens in a new tab)</span></a> has the debate.</p>
+      <p>A project lives the same story. Its name, its database, its screens and its vendors change, one at a time. Press each part below to replace it.</p>
+      <div class="project" data-planks="project">
+        <ul class="parts" role="list">
+          <li><button class="part" type="button" data-plank data-new="Name: Split" disabled aria-pressed="false">Name: Tally</button></li>
+          <li><button class="part" type="button" data-plank data-new="Database: SQLite" disabled aria-pressed="false">Database: a JSON file</button></li>
+          <li><button class="part" type="button" data-plank data-new="Screen: a phone app" disabled aria-pressed="false">Screen: a web page</button></li>
+          <li><button class="part" type="button" data-plank data-new="Vendor: a rate service" disabled aria-pressed="false">Vendor: a bank's feed</button></li>
+        </ul>
+        <p class="ship-say" data-say aria-live="polite">Four first parts. <span data-hint hidden>Press a part to replace it.</span></p>
+        <button class="ship-again" type="button" data-again hidden>Start again</button>
+      </div>
+      <p>Teseu says it is the same project when the rules of the product, the people's data and the promises made to others carry over. <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md" rel="noopener">Twenty rules<span class="visually-hidden"> (opens in a new tab)</span></a> keep each of those in one known place, so a change replaces one part and leaves the rest.</p>
+    </section>
+
+    <section class="section" id="numbers" aria-labelledby="numbers-title">
+      <h2 id="numbers-title">What changes in a real project</h2>
+      <p>17,849 commits in 31 repositories, from July to December 2026, sorted by the kind of change. Each chart is a table too, so a screen reader reads its values.</p>
+      <div class="charts">
+        <figure class="chart">
+          <table>
+            <caption>How often each kind of change came</caption>
+            <thead><tr><th scope="col">Change</th><th scope="col">Times</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A shared rule copied again into a project</th><td><span class="bar" style="--v:149;--max:149"></span>149</td></tr>
+              <tr><th scope="row">A feature removed</th><td><span class="bar" style="--v:108;--max:149"></span>108</td></tr>
+              <tr><th scope="row">Files moved inside a repository</th><td><span class="bar" style="--v:92;--max:149"></span>92</td></tr>
+              <tr><th scope="row">The border between parts redrawn</th><td><span class="bar" style="--v:79;--max:149"></span>79</td></tr>
+              <tr><th scope="row">A name changed</th><td><span class="bar" style="--v:73;--max:149"></span>73</td></tr>
+              <tr><th scope="row">An outside service or vendor changed</th><td><span class="bar" style="--v:52;--max:149"></span>52</td></tr>
+              <tr><th scope="row">Another form of the product</th><td><span class="bar" style="--v:42;--max:149"></span>42</td></tr>
+              <tr><th scope="row">An address or identifier changed</th><td><span class="bar" style="--v:29;--max:149"></span>29</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart">
+          <table>
+            <caption>Files that the median change touched</caption>
+            <thead><tr><th scope="col">Change</th><th scope="col">Files</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Files moved inside a repository</th><td><span class="bar" style="--v:61;--max:61"></span>61</td></tr>
+              <tr><th scope="row">Another form of the product</th><td><span class="bar" style="--v:34;--max:61"></span>34</td></tr>
+              <tr><th scope="row">The border between parts redrawn</th><td><span class="bar" style="--v:33;--max:61"></span>33</td></tr>
+              <tr><th scope="row">A feature removed</th><td><span class="bar" style="--v:13;--max:61"></span>13</td></tr>
+              <tr><th scope="row">An outside service or vendor changed</th><td><span class="bar" style="--v:6;--max:61"></span>6</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Not counted for names, addresses and copied rules.</figcaption>
+        </figure>
+        <figure class="chart">
+          <table>
+            <caption>Repair commits that followed</caption>
+            <thead><tr><th scope="col">Change</th><th scope="col">Repairs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A name changed</th><td><span class="bar" style="--v:45;--max:45"></span>45</td></tr>
+              <tr><th scope="row">A feature removed</th><td><span class="bar" style="--v:16;--max:45"></span>16</td></tr>
+              <tr><th scope="row">An address or identifier changed</th><td><span class="bar" style="--v:11;--max:45"></span>11</td></tr>
+              <tr><th scope="row">An outside service or vendor changed</th><td><span class="bar" style="--v:5;--max:45"></span>5</td></tr>
+            </tbody>
+          </table>
+          <figcaption>One move alone touched 1,291 files and needed ten repair commits.</figcaption>
+        </figure>
+      </div>
+      <p class="source"><strong>Source:</strong> <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#what-was-read" rel="noopener">What was read<span class="visually-hidden"> (opens in a new tab)</span></a>. <strong>Limits:</strong> the repositories of one person, most of them private. The counts are floors: about 60 % of the changes were found, and 6.5 % of 170 labels read again were wrong. They say what went wrong there, not that Teseu cures it. No hour of work was measured.</p>
+    </section>
+
+    <section class="section" id="growth" aria-labelledby="growth-title">
+      <h2 id="growth-title">Before and after, for the same growth</h2>
+      <p>One product was built twice: <strong>Teseu</strong> follows the rules, <strong>Usual</strong> is the common layout of its language. Both grew by the same steps, one commit each, and every test passed after each one. The last column counts edits to a file that holds a rule of the product, where a mistake costs most.</p>
+      <div class="table-wrap">
+        <table class="compare">
+          <caption>A Go server, three steps</caption>
+          <thead>
+            <tr><th scope="col">Step</th><th scope="col">Files added, edited: Teseu</th><th scope="col">Usual</th><th scope="col">Rule files edited: Teseu, Usual</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Day one: files, lines</th><td>14, 544</td><td>3, 122</td><td></td><td><span class="tag cost">Costs more</span></td></tr>
+            <tr><th scope="row">1. Version 2 of the API</th><td>2, 2</td><td>0, 2</td><td>0, 1</td><td><span class="tag zero">Mixed: more files, no rule edited</span></td></tr>
+            <tr><th scope="row">2. A file store</th><td>2, 1</td><td>2, 1</td><td>0, 1</td><td><span class="tag gain">Gain: no rule edited</span></td></tr>
+            <tr><th scope="row">3. A scheduled job</th><td>6, 0</td><td>2, 1</td><td>0, 1</td><td><span class="tag zero">Mixed: more files, no rule edited</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source"><strong>Source:</strong> <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#runs-of-the-examples" rel="noopener">Runs of the examples<span class="visually-hidden"> (opens in a new tab)</span></a>. <strong>Limits:</strong> the same person wrote the example and the steps, so it is not blind. In Usual every step edited <code>main.go</code>, which holds the rules, the routes and the store together.</p>
+      <div class="table-wrap">
+        <table class="compare">
+          <caption>A server for booking rooms, built blind, four steps</caption>
+          <thead>
+            <tr><th scope="col">Step</th><th scope="col">Files added, edited: Teseu</th><th scope="col">Usual</th><th scope="col">Rule files edited: Teseu, Usual</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Day one: files, lines</th><td>32, 1,774</td><td>10, 643</td><td></td><td><span class="tag cost">Costs more</span></td></tr>
+            <tr><th scope="row">1. A terminal client</th><td>7, 2</td><td>3, 0</td><td>0, 0</td><td><span class="tag cost">Costs more</span></td></tr>
+            <tr><th scope="row">2. Version 2 of the API</th><td>6, 4</td><td>2, 4</td><td>0, 1</td><td><span class="tag gain">Gain: core unchanged</span></td></tr>
+            <tr><th scope="row">3. SQLite and a copy of the file</th><td>7, 2</td><td>2, 2</td><td>0, 0</td><td><span class="tag cost">No gain, more files</span></td></tr>
+            <tr><th scope="row">4. A room out of service</th><td>12, 18</td><td>3, 8</td><td>1, 2</td><td><span class="tag cost">Costs more</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source"><strong>Source:</strong> <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#the-blind-trial" rel="noopener">The blind trial<span class="visually-hidden"> (opens in a new tab)</span></a>. <strong>Limits:</strong> a made-up product; one person wrote day one and the steps, and knew three of the four kinds of step. Step 4, the only one not known before day one, edited 18 files with the rules. No file moved in either layout.</p>
+    </section>
+
+    <section class="section" id="weigh" aria-labelledby="weigh-title">
+      <h2 id="weigh-title">What it gives, what it costs, when to skip it</h2>
+      <div class="weigh">
+        <article class="weigh-col" aria-labelledby="gains-title">
+          <h3 id="gains-title">Gains</h3>
+          <ul>
+            <li>In three growth steps of the Go server, no file of the core was edited. The usual layout edited its rule file in every step.</li>
+            <li>A second client needed no copy of a rule. The usual layout copied the rule of who may cancel into two clients, and both read the wrong time zone.</li>
+            <li>An old build refused data from a newer version, with one sentence. The usual build wrote over it, exited with 0 and lost the data.</li>
+          </ul>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#the-blind-trial" rel="noopener">The blind trial<span class="visually-hidden"> (opens in a new tab)</span></a> and <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#a-builder-who-did-not-know-the-steps" rel="noopener">a builder who did not know the steps<span class="visually-hidden"> (opens in a new tab)</span></a>. Made-up products, built by agents.</p>
+        </article>
+        <article class="weigh-col" aria-labelledby="costs-title">
+          <h3 id="costs-title">Costs</h3>
+          <ul>
+            <li>Day one is about three times larger: 32 files and 1,774 lines, against 10 files and 643 lines.</li>
+            <li>A new rule of the product touched more: 12 files added and 18 edited, against 3 and 8.</li>
+            <li>On a small browser extension the gain was small: 4 and 7 files edited with the rules, where a count of the code says 4 to 6 without them.</li>
+          </ul>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#what-was-tried" rel="noopener">What was tried<span class="visually-hidden"> (opens in a new tab)</span></a> and <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#the-blind-trial" rel="noopener">the blind trial<span class="visually-hidden"> (opens in a new tab)</span></a>. The cost comes on day one; the gain comes with growth.</p>
+        </article>
+        <article class="weigh-col" aria-labelledby="skip-title">
+          <h3 id="skip-title">When not to use it</h3>
+          <ul>
+            <li>A prototype that you will throw away. It pays when it becomes a product.</li>
+            <li>A one-file script that ends soon. A product that is one file on purpose keeps one file.</li>
+            <li>A host that fixes the layout wins. Write down which file it forces, and why.</li>
+          </ul>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#when-a-rule-is-wrong-for-you" rel="noopener">When a rule is wrong for you<span class="visually-hidden"> (opens in a new tab)</span></a>. The skill for Claude says «you do not need this» when that is the answer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+      <h2 id="mistakes-title">Five common mistakes, and the change that exposes each</h2>
+      <ol class="mistakes">
+        <li>
+          <h3>A rule of the product inside a screen</h3>
+          <p><strong>Exposed by a second client.</strong> The rule of who may cancel was copied into a web page and a terminal client. Both copies read the client's time zone and gave the wrong answer.</p>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#the-blind-trial" rel="noopener">The blind trial<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#6-a-rule-lives-where-every-client-reaches-it" rel="noopener">rule 6<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </li>
+        <li>
+          <h3>An adapter shaped like its first vendor</h3>
+          <p><strong>Exposed by a change of vendor.</strong> A bank's feed has only the latest day, so the adapter offered only that. The next service is asked for one day, and the caller changed with it.</p>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#a-builder-who-did-not-know-the-steps" rel="noopener">The second blind trial<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#3-one-adapter-for-each-outside-thing-you-use" rel="noopener">rule 3<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </li>
+        <li>
+          <h3>Stored data with no version</h3>
+          <p><strong>Exposed by an old build that meets new data.</strong> It wrote over the file, exited with 0 and dropped the days of every member.</p>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#a-builder-who-did-not-know-the-steps" rel="noopener">The second blind trial<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#10-stored-data-has-one-owner-and-one-version" rel="noopener">rule 10<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </li>
+        <li>
+          <h3>The name written into the code</h3>
+          <p><strong>Exposed by a rename.</strong> A command printed its usage with the display name in lower case, so a new name would also rename the command. Name changes were followed by 45 repairs.</p>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#outcomes" rel="noopener">Outcomes<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#8-the-name-is-data" rel="noopener">rule 8<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </li>
+        <li>
+          <h3>Moving files to make room</h3>
+          <p><strong>Exposed by the next growth step.</strong> One move touched 1,291 files and needed ten repair commits. In the Go runs and the first blind trial, growth moved no file in either layout.</p>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#what-was-read" rel="noopener">What was read<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#7-growth-adds-and-does-not-move" rel="noopener">rule 7<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <h2 id="start-title">Start</h2>
+      <ol class="start">
+        <li><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md" rel="noopener">Read the twenty rules<span class="visually-hidden"> (opens in a new tab)</span></a>, each with its reason and a short example that runs.</li>
+        <li><a target="_blank" href="https://github.com/martonpaulo/teseu/tree/main/docs/reference" rel="noopener">See them in folders and code<span class="visually-hidden"> (opens in a new tab)</span></a>, in four languages, and how an existing project adopts them.</li>
+        <li>In Claude Code, add the skill. It reads the rules at the version your project pins, and says which ones do not fit.</li>
+      </ol>
+      <p class="command" data-copy><code>/plugin marketplace add martonpaulo/<wbr>teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+      <p class="command" data-copy><code>/plugin install teseu@teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Developed by <a target="_blank" href="https://martonpaulo.com" rel="author noopener">Marton Paulo<span class="visually-hidden"> (opens in a new tab)</span></a>. MIT licensed. Rules of Draft 0.</p>
+      <nav aria-label="Site links">
+        <a target="_blank" href="https://github.com/martonpaulo/teseu/issues/new" rel="noopener">Report a problem<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a target="_blank" href="https://github.com/martonpaulo/teseu" rel="noopener">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

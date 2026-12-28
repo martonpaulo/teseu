@@ -32,7 +32,8 @@ Teseu is the Portuguese name of Theseus. It says how to build so that each plank
 In Claude Code, install [the skill](plugin/). It reads the rules at the version that your project pins, and says which ones do not fit:
 
 ```text
-/plugin install teseu --marketplace martonpaulo/teseu
+/plugin marketplace add martonpaulo/teseu
+/plugin install teseu@teseu
 ```
 
 With another agent, give it the page of rules, or read it before you create the first folder:

@@ -3,7 +3,8 @@
 One skill, `teseu:rules`, that gives Claude [the rules of Teseu](../docs/rules.md) at the moment they matter: a new project, a new form, a new vendor, a rename, a release.
 
 ```text
-/plugin install teseu --marketplace martonpaulo/teseu
+/plugin marketplace add martonpaulo/teseu
+/plugin install teseu@teseu
 ```
 
 - **It reads the rules at the version that your project pins**, from a line `Teseu rules: <tag or commit>` in your record. It holds no copy of them, so it cannot grow old. With no line, it reads the newest page and offers to write the line.

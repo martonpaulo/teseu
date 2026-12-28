@@ -1,0 +1,405 @@
+/* Teseu's own pieces on the shared look: the ship in the hero, the project's parts,
+   the bar charts, the tables of before and after, the three columns and the mistakes.
+   Colors come from the look's tokens; the wood and the new plank are the icon's. */
+
+:root {
+  --wood: #8a5a36;
+  --wood-line: #6f4628;
+  --new-plank: #f2b84b;
+}
+
+/* --- The ship ---------------------------------------------------------------- */
+
+.ship {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.ship-rig {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: -1px;
+}
+
+.hull {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 0 6px;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  background: transparent;
+}
+
+.plank {
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--wood);
+  box-shadow: inset 0 -3px 0 var(--wood-line);
+  cursor: pointer;
+  transition: transform 160ms ease-out;
+}
+
+/* Four strakes of two planks, the joints at different places, as on the icon. */
+.plank:nth-child(1) { grid-column: span 5; }
+.plank:nth-child(2) { grid-column: span 7; }
+.plank:nth-child(3) { grid-column: span 8; }
+.plank:nth-child(4) { grid-column: span 4; }
+.plank:nth-child(5) { grid-column: span 4; }
+.plank:nth-child(6) { grid-column: span 8; }
+.plank:nth-child(7) { grid-column: span 6; }
+.plank:nth-child(8) { grid-column: span 6; }
+
+.plank[aria-pressed="true"] {
+  background: var(--new-plank);
+  box-shadow: inset 0 -3px 0 #c98f22;
+  cursor: default;
+}
+
+.plank:disabled {
+  cursor: default;
+}
+
+.plank:focus-visible {
+  outline: 3px solid var(--hero-focus);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plank:not(:disabled):not([aria-pressed="true"]):hover {
+    transform: translateY(-2px);
+  }
+}
+
+.ship-sea {
+  display: block;
+  width: 100%;
+  height: 2rem;
+  margin-top: -1rem;
+}
+
+.ship-say {
+  min-height: 3.2em;
+  margin: var(--space-s) 0 0;
+  color: var(--hero-text);
+  font-size: 1.125rem;
+  line-height: var(--leading-body);
+  text-align: center;
+}
+
+.ship-again {
+  display: block;
+  min-height: 44px;
+  margin: var(--space-xs) auto 0;
+  padding: 0 var(--space-m);
+  border: 2px solid currentColor;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ship-again:focus-visible,
+.part:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.hero .ship-again:focus-visible {
+  outline-color: var(--hero-focus);
+}
+
+/* --- The project's parts ------------------------------------------------------ */
+
+.project {
+  padding: var(--space-m);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.project .ship-say {
+  color: var(--text);
+  text-align: left;
+}
+
+.project .ship-again {
+  margin-left: 0;
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.part {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-xs) var(--space-s);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--wood);
+  box-shadow: inset 0 -3px 0 var(--wood-line);
+  color: #fffcf6;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.part[aria-pressed="true"] {
+  background: var(--new-plank);
+  box-shadow: inset 0 -3px 0 #c98f22;
+  color: #14324a;
+  cursor: default;
+}
+
+.part:disabled {
+  cursor: default;
+}
+
+/* --- Charts ------------------------------------------------------------------- */
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-l) var(--column-gap);
+}
+
+.chart {
+  margin: 0;
+}
+
+.chart table,
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart caption,
+.compare caption {
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-display, inherit);
+  font-size: var(--text-item);
+  font-weight: 600;
+  line-height: var(--leading-title);
+  text-align: left;
+}
+
+.chart thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.chart tbody th {
+  padding: var(--space-2xs) var(--space-s) var(--space-2xs) 0;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.chart td {
+  width: 45%;
+  padding-block: var(--space-2xs);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.bar {
+  display: inline-block;
+  width: calc(var(--v) / var(--max) * 70%);
+  min-width: 3px;
+  height: 0.9em;
+  margin-right: var(--space-2xs);
+  border-radius: 2px;
+  background: var(--wood);
+  vertical-align: -0.1em;
+}
+
+.chart tbody tr:first-child .bar {
+  background: var(--accent);
+}
+
+.chart figcaption,
+.source {
+  color: var(--secondary);
+  font-size: 0.9375rem;
+  line-height: var(--leading-body);
+}
+
+.chart figcaption {
+  margin-top: var(--space-xs);
+}
+
+/* --- Before and after --------------------------------------------------------- */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.compare th,
+.compare td {
+  padding: var(--space-xs) var(--space-s) var(--space-xs) 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare thead th {
+  color: var(--secondary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.compare tbody th {
+  font-weight: 400;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.1em 0.55em;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tag.cost {
+  background: color-mix(in srgb, var(--wood) 22%, transparent);
+}
+
+.tag.zero {
+  background: var(--surface);
+}
+
+.tag.gain {
+  background: color-mix(in srgb, var(--new-plank) 45%, transparent);
+}
+
+/* On a phone the comparison reads as one card per step. */
+@media (max-width: 640px) {
+  .compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .compare tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-3xs) var(--space-s);
+    padding-block: var(--space-s);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .compare th,
+  .compare td {
+    padding: 0;
+    border: 0;
+  }
+
+  .compare tbody th {
+    grid-column: 1 / -1;
+    font-weight: 600;
+  }
+
+  .compare td::before {
+    display: block;
+    color: var(--secondary);
+    font-size: 0.875rem;
+  }
+
+  .compare td:nth-of-type(1)::before { content: "Added, edited: Teseu"; }
+  .compare td:nth-of-type(2)::before { content: "Usual"; }
+  .compare td:nth-of-type(3)::before { content: "Rule files: Teseu, Usual"; }
+  .compare td:nth-of-type(3):empty { display: none; }
+  .compare td:nth-of-type(4) { grid-column: 1 / -1; }
+}
+
+/* --- Gains, costs, when not ---------------------------------------------------- */
+
+.weigh {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-l) var(--column-gap);
+}
+
+.weigh-col {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-m);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.weigh-col ul,
+.mistakes,
+.start {
+  margin: var(--space-s) 0 0;
+  padding-left: 1.25em;
+  line-height: var(--leading-body);
+}
+
+.weigh-col li + li,
+.start li + li {
+  margin-top: var(--space-xs);
+}
+
+.weigh-col .source {
+  margin-top: auto;
+  padding-top: var(--space-s);
+}
+
+/* --- Mistakes ----------------------------------------------------------------- */
+
+.mistakes {
+  display: grid;
+  gap: var(--space-l);
+  padding-left: 1.5em;
+}
+
+.mistakes li::marker {
+  font-family: var(--font-display, inherit);
+  font-weight: 600;
+}
+
+.mistakes h3 {
+  margin: 0;
+}
+
+.mistakes p {
+  margin-top: var(--space-2xs);
+}
+
+.mistakes p.source {
+  margin-top: var(--space-3xs);
+}
+
+.section > .command + .command {
+  margin-top: var(--space-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plank {
+    transition: none;
+  }
+}
+
+.ship-again[hidden] {
+  display: none;
+}

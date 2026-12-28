@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://teseu.martonpaulo.com/sitemap.xml

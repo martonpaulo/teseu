@@ -1,0 +1,30 @@
+<section class="section" id="mistakes" aria-labelledby="mistakes-title">
+  <h2 id="mistakes-title">Five common mistakes, and the change that exposes each</h2>
+  <ol class="mistakes">
+    <li>
+      <h3>A rule of the product inside a screen</h3>
+      <p><strong>Exposed by a second client.</strong> The rule of who may cancel was copied into a web page and a terminal client. Both copies read the client's time zone and gave the wrong answer.</p>
+      <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#the-blind-trial" rel="noopener">The blind trial</a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#6-a-rule-lives-where-every-client-reaches-it" rel="noopener">rule 6</a></p>
+    </li>
+    <li>
+      <h3>An adapter shaped like its first vendor</h3>
+      <p><strong>Exposed by a change of vendor.</strong> A bank's feed has only the latest day, so the adapter offered only that. The next service is asked for one day, and the caller changed with it.</p>
+      <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#a-builder-who-did-not-know-the-steps" rel="noopener">The second blind trial</a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#3-one-adapter-for-each-outside-thing-you-use" rel="noopener">rule 3</a></p>
+    </li>
+    <li>
+      <h3>Stored data with no version</h3>
+      <p><strong>Exposed by an old build that meets new data.</strong> It wrote over the file, exited with 0 and dropped the days of every member.</p>
+      <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#a-builder-who-did-not-know-the-steps" rel="noopener">The second blind trial</a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#10-stored-data-has-one-owner-and-one-version" rel="noopener">rule 10</a></p>
+    </li>
+    <li>
+      <h3>The name written into the code</h3>
+      <p><strong>Exposed by a rename.</strong> A command printed its usage with the display name in lower case, so a new name would also rename the command. Name changes were followed by 45 repairs.</p>
+      <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#outcomes" rel="noopener">Outcomes</a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#8-the-name-is-data" rel="noopener">rule 8</a></p>
+    </li>
+    <li>
+      <h3>Moving files to make room</h3>
+      <p><strong>Exposed by the next growth step.</strong> One move touched 1,291 files and needed ten repair commits. In the Go runs and the first blind trial, growth moved no file in either layout.</p>
+      <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#what-was-read" rel="noopener">What was read</a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#7-growth-adds-and-does-not-move" rel="noopener">rule 7</a></p>
+    </li>
+  </ol>
+</section>
