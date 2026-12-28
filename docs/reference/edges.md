@@ -40,4 +40,4 @@ Rule 15 asks two questions for each outside thing. The examples show one answer 
 
 ## What an adapter leaves behind
 
-Each adapter lists what it creates outside the code: an account, a key, a file, a scheduled job. [`leftovers.py`](../../examples/python/tool/leftovers.py) reads that list from [the record](../../examples/python/RECORD.md) and fails while one of them is still there. This is [rule 16](../rules.md#16-leaving-is-planned).
+Each adapter lists what it creates outside the code: an account, a key, a file, a scheduled job. [`leftovers.py`](../../examples/python/tool/leftovers.py) reads that list from [the record](../../examples/python/RECORD.md) and fails while one of them is still there. It also searches the project for the feature's name, so it finds a leftover nobody listed: a file, a setting, a stored key, a document, a line of code, or an open issue from a list exported from the tracker. A thing outside the code, such as an account, is printed for a person to confirm. This is [rule 16](../rules.md#16-leaving-is-planned).

@@ -48,6 +48,45 @@ class Tools(unittest.TestCase):
         self.assertEqual(leftovers.run(root, "reminders")[0], 0)
         self.assertEqual(leftovers.run(root, "export")[0], 2)
 
+    def test_leftovers_find_each_kind_by_name(self):
+        # One leftover of each kind that the record does not list, found by the name alone (#13).
+        root = self.record("""\
+            ## Leaves behind
+
+            | Feature | Kind | Thing |
+            | :--- | :--- | :--- |
+            | reminders | job | `lend-remind` at 07:00 |
+            """)
+        planted = {
+            "forms/reminders_form.py": "pass\n",
+            "settings.toml": "[mail]\nreminders = true\n",
+            "samples/json/v3.json": '{"loans": [], "Reminders": []}\n',
+            "docs/guide.md": "Turn the reminders on in the settings.\n",
+            "core/due.py": "SEND = 'reminders'\n",
+        }
+        for name, text in planted.items():
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_text(text)
+        (root / "samples/json/v2.json").write_text('{"note": "reminders were never stored"}\n')
+        tracker = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tracker)
+        issues = tracker / "issues.txt"
+        issues.write_text("#4 Send reminders by mail\n#5 Export the loans\n")
+        status, lines = leftovers.run(root, "reminders", issues=issues)
+        self.assertEqual(status, 1, lines)
+        for found in ["file forms/reminders_form.py is named for it", "setting settings.toml:2", "stored key samples/json/v3.json:1",
+                      "document docs/guide.md:1", "code core/due.py:1", "issue «#4 Send reminders by mail»", "confirm by hand: job"]:
+            self.assertTrue(any(line.startswith(found) for line in lines), (found, lines))
+        self.assertFalse(any("v2.json" in line or "#5" in line or "RECORD.md" in line for line in lines), lines)
+        for name in planted:
+            (root / name).unlink()
+        issues.write_text("#5 Export the loans\n")
+        status, lines = leftovers.run(root, "reminders", issues=issues)
+        self.assertEqual(status, 0, lines)
+        self.assertEqual(leftovers.run(root, "export", ("totals",))[0], 0)
+        (root / "core/totals.py").write_text("TOTALS = 1\n")
+        self.assertEqual(leftovers.run(root, "export", ("totals",))[0], 1)
+
     def test_tools_find_the_record_above_the_program(self):
         # The record is at the root and the program in its own folder; its paths start at the root (#23).
         root = self.record("""\
