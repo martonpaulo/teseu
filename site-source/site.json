@@ -13,7 +13,8 @@
       "name": "Marton Paulo",
       "url": "https://martonpaulo.com",
       "id": "https://martonpaulo.com/#person"
-    }
+    },
+    "socialCard": { "path": "/social-card.jpg", "alt": "Teseu: Change every part. Keep the project. A ship with three new planks. Free rules and a Claude skill, open source." }
   },
   "theme": {
     "mode": "system",

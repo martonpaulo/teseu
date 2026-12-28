@@ -9,6 +9,7 @@
 - Landing page: none yet.
 - License: `MIT`. A file made to be copied into another project is `MIT-0` and says so.
 - Development language: English.
+- Asset folders: `site`, `design`: the published page's files and the social card's scene with its fonts.
 - Product copy: English.
 - Branch policy: `main` only.
 - Commit policy: commit each coherent task after it is complete and validated.
