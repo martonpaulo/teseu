@@ -12,11 +12,12 @@ The project's record of this made-up product. The checks in `tool/` read the tab
 
 ## Frozen values
 
-| Value | Files | Reason |
-| :--- | :--- | :--- |
-| `lend.json` | `edges/json_store.py` | A person's loans are in this file. A new name hides them. |
-| `COMMAND = "lend"` | `forms/command.py` | The command that people type. A rename of the product keeps it. |
-| `"person"` | `edges/json_steps.py`, `samples/json/v1.json` | The field name of version 1 of the stored file. Old files still have it. |
+| What | Value | Files | State | Reason |
+| :--- | :--- | :--- | :--- | :--- |
+| The name of the stored file | `lend.json` | `edges/json_store.py` | live | A person's loans are in this file. A new name hides them. |
+| The command | `COMMAND = "lend"` | `forms/command.py` | live | The command that people type. A rename of the product keeps it. |
+| A field of version 1 of the stored file | `"person"` | `edges/json_steps.py`, `samples/json/v1.json` | kept | Old files still have it. Only the step from version 1 reads it. |
+| The name of the package, once one is published | `lend` | | not assigned yet | Frozen at the first publication, not before. |
 
 ## Growth may edit
 

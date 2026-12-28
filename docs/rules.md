@@ -122,7 +122,7 @@ Some values must stay when the name changes, because a machine or another person
 
 A rename that follows the name everywhere can hide a person's data. In one drill it changed the name of a database, and all 267 tests stayed green.
 
-Example: [`frozen_check.py`](../examples/python/tool/frozen_check.py) and its rename drill.
+Example: [`frozen_check.py`](../examples/python/tool/frozen_check.py) and the rename drill, [`drill.py`](../examples/python/tool/drill.py).
 
 ### 10. Stored data has one owner and one version
 

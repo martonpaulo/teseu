@@ -1,14 +1,21 @@
 """Each frozen value is still in each file that the record names (rule 9).
 
+A row's State is one of: not assigned yet, live, kept until #N closes, kept, retired. Only live and kept
+values are judged; a row with no State column is live.
+
     python3 -m tool.frozen_check [ROOT]
 
 Exit 0: every value is in place. 1: a value is missing. 2: nothing was judged.
 """
 
+import re
 import sys
 from pathlib import Path
 
 from tool.record import code, find_root, place, read, table
+
+HELD = re.compile(r"live|kept|kept until #\d+ closes")
+NOT_HELD = {"not assigned yet", "retired"}
 
 
 def run(start: Path) -> tuple[int, list[str]]:
@@ -18,7 +25,18 @@ def run(start: Path) -> tuple[int, list[str]]:
     rows = table(read(root / "RECORD.md"), "Frozen values")
     out, judged, missing = [], 0, 0
     for row in rows:
-        value = code(row["Value"])[0]
+        value, state = code(row["Value"])[0], row.get("State", "live")
+        if state in NOT_HELD:
+            continue
+        if not HELD.fullmatch(state):
+            judged += 1
+            missing += 1
+            out.append(f"{value} has the state «{state}», which is not one of: not assigned yet, live, kept until #N closes, kept, retired")
+            continue
+        if not code(row["Files"]):
+            judged += 1
+            missing += 1
+            out.append(f"{value} is {state}, and its row names no file that holds it")
         for name in code(row["Files"]):
             judged += 1
             path = place(root, name)

@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from tool import budget, exceptions_check, growth_check, leftovers
+from tool import budget, drill, exceptions_check, growth_check, leftovers
 from tool.frozen_check import run as frozen_check
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,6 +28,72 @@ class Tools(unittest.TestCase):
 
     def test_frozen_check_judging_nothing_is_an_error(self):
         self.assertEqual(frozen_check(self.record("# Empty\n"))[0], 2)
+
+    def test_frozen_check_reads_the_state_of_each_row(self):
+        # Only live and kept values are judged; an unknown state and a held value with no file fail (#11).
+        root = self.record("""\
+            ## Frozen values
+
+            | What | Value | Files | State | Reason |
+            | :--- | :--- | :--- | :--- | :--- |
+            | The stored file | `lend.json` | `store.py` | live | Loans are there. |
+            | An old field | `"person"` | `steps.py` | kept until #4 closes | Old files have it. |
+            | An old address | `/v0/loans` | `api.py` | retired | Nobody calls it. |
+            | The package | `lend` | | not assigned yet | Frozen at the first publication. |
+            """)
+        (root / "store.py").write_text('NAME = "lend.json"\n')
+        (root / "steps.py").write_text('FIELD = "person"\n')
+        self.assertEqual(frozen_check(root), (0, ["frozen_check: judged 2 places, 0 missing"]))
+        (root / "steps.py").write_text('FIELD = "borrower"\n')
+        self.assertEqual(frozen_check(root)[0], 1)
+        (root / "steps.py").write_text('FIELD = "person"\n')
+        record = (root / "RECORD.md").read_text()
+        (root / "RECORD.md").write_text(record.replace("| retired |", "| gone |"))
+        status, lines = frozen_check(root)
+        self.assertEqual(status, 1)
+        self.assertIn("state «gone»", lines[0])
+        (root / "RECORD.md").write_text(record.replace("| not assigned yet |", "| live |"))
+        status, lines = frozen_check(root)
+        self.assertEqual(status, 1)
+        self.assertIn("names no file", lines[0])
+
+    def planted(self, store: str, test: str) -> Path:
+        root = self.record("""\
+            ## Frozen values
+
+            | What | Value | Files | State | Reason |
+            | :--- | :--- | :--- | :--- | :--- |
+            | The stored file | `acme.db` | `store.py` | live | A person's data is there. |
+            """)
+        (root / "product.py").write_text('NAME = "Acme"\n')
+        (root / "store.py").write_text(f'FILE = "{store}"\n')
+        (root / "tests").mkdir()
+        (root / "tests" / "__init__.py").write_text("")
+        (root / "tests" / "test_product.py").write_text(f"import unittest\nimport product\n\nclass T(unittest.TestCase):\n    def test(self):\n        {test}\n")
+        return root
+
+    def test_the_drill_fails_when_a_frozen_value_moves_even_with_green_tests(self):
+        root = self.planted("acme.db", 'self.assertEqual(product.NAME, "Acme")')
+        status, lines = drill.run(root, "Acme", "Bolt")
+        self.assertEqual(status, 1, lines)
+        self.assertTrue(lines[1].startswith("drill: tests pass"), lines)
+        self.assertIn("store.py no longer holds the frozen value acme.db", lines[2])
+        self.assertTrue((root / "store.py").read_text().endswith('"acme.db"\n'), "the drill changed the project, not a copy")
+
+    def test_the_drill_passes_when_the_frozen_values_stay(self):
+        root = self.planted("data.db", 'self.assertEqual(product.NAME, "Acme")')
+        (root / "RECORD.md").write_text((root / "RECORD.md").read_text().replace("acme.db", "data.db"))
+        self.assertEqual(drill.run(root, "Acme", "Bolt")[0], 0)
+        (root / "tests" / "test_product.py").write_text("import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n        self.fail()\n")
+        status, lines = drill.run(root, "Acme", "Bolt")
+        self.assertEqual(status, 1)
+        self.assertTrue(lines[1].startswith("drill: tests fail"), lines)
+
+    @unittest.skipIf(os.environ.get("TESEU_DRILL"), "a drill never starts another")
+    def test_the_drill_on_this_example_finds_the_frozen_values(self):
+        status, lines = drill.run(ROOT, "Lend", "Shelf")
+        self.assertEqual(status, 1, lines)
+        self.assertTrue(any("frozen value lend.json" in line for line in lines), lines)
 
     def test_leftovers_fail_while_something_is_left(self):
         root = self.record("""\

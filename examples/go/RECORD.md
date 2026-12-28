@@ -12,11 +12,11 @@ The project's record of this made-up product: a server with two versions of its 
 
 ## Frozen values
 
-| Value | Files | Reason |
-| :--- | :--- | :--- |
-| `/v1/loans` | `forms/api/v1/v1.go` | Callers of version 1 hold this address until its end date. |
-| `"format": 1` | `forms/command/command.go` | Programs read the JSON output of the command. |
-| `lend` | `forms/command/command.go` | The command that people type. A rename of the product keeps it. |
+| What | Value | Files | State | Reason |
+| :--- | :--- | :--- | :--- | :--- |
+| The address of version 1 of the API | `/v1/loans` | `forms/api/v1/v1.go` | live | Callers of version 1 hold this address until its end date, 1 July 2027. Then it is retired. |
+| The format of the command's JSON output | `"format": 1` | `forms/command/command.go` | live | Programs read the JSON output of the command. |
+| The command | `lend` | `forms/command/command.go` | live | The command that people type. A rename of the product keeps it. |
 
 ## Version 1 of the API
 
