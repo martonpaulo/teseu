@@ -20,7 +20,7 @@ jobs:
           go-version: "1.22"
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26  # node --test reads a folder of tests from here; 22 does not
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
