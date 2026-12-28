@@ -4,8 +4,9 @@ A made-up product that grows in public: it records when each plant was watered a
 
 | Place | Files |
 | :--- | :--- |
-| Core | [`core/plants.py`](core/plants.py) |
+| Core | [`core/plants.py`](core/plants.py), [`core/rain.py`](core/rain.py) |
 | Store and its stand-in | [`edges/json_store.py`](edges/json_store.py), [`edges/memory_store.py`](edges/memory_store.py), one sample of each version in [`samples/json/`](samples/json/) |
+| Outside service and its stand-in | [`edges/forecast.py`](edges/forecast.py), [`edges/forecast_standin.py`](edges/forecast_standin.py) |
 | Forms | The command, [`forms/command.py`](forms/command.py), and the page, [`forms/page.py`](forms/page.py) |
 | Record | [`RECORD.md`](RECORD.md) |
 

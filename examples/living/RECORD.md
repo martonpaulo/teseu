@@ -7,6 +7,7 @@ The record of Sprout, a made-up product that says which plants need water today.
 | Choice | Answer | Why | Date | Cost to change |
 | :--- | :--- | :--- | :--- | :--- |
 | Language | Python 3, standard library only | Nothing to install, so the checks run anywhere | 2026-12-28 | Every file |
+| Outside service | A rain forecast read over HTTP, which answers `rain_within_a_day` | An outdoor plant can wait for rain | 2026-12-28 | One new adapter in `edges/` and its stand-in |
 | Storage engine | One JSON file in a folder that the command names, version 1 | A person can read and copy it | 2026-12-28 | One new adapter in `edges/`, with its own version number and samples |
 
 ## Frozen values
@@ -30,6 +31,7 @@ The record of Sprout, a made-up product that says which plants need water today.
 | core | `python3 -m unittest tests.test_core` | 10 | 100 |
 | store | `python3 -m unittest tests.test_store` | 10 | 100 |
 | forms | `python3 -m unittest tests.test_forms tests.test_page` | 20 | 100 |
+| outside | `python3 -m unittest tests.test_forecast` | 20 | 100 |
 
 The limits are for a cold run, with empty caches.
 
