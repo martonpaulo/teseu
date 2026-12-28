@@ -37,7 +37,7 @@ jobs:
           python3 -m unittest discover -s tests -t .
           python3 -m tool.frozen_check .
           python3 -m tool.budget
-      - name: Each growth step of the living example adds and does not move
+      - name: Each growth step of the living example adds, moves nothing and breaks no new rule
         working-directory: examples/living
         env:
           PYTHONPATH: ../python
@@ -46,4 +46,7 @@ jobs:
           for commit in $(git rev-list --reverse "$first..HEAD" -- .); do
             echo "step $commit"
             git diff --relative --name-status -M "$commit^" "$commit" -- . | python3 -m tool.growth_check RECORD.md
+            git show "$commit^:./RECORD.md" > "$RUNNER_TEMP/before.md"
+            git show "$commit:./RECORD.md" > "$RUNNER_TEMP/after.md"
+            python3 -m tool.exceptions_check "$RUNNER_TEMP/before.md" "$RUNNER_TEMP/after.md"
           done
