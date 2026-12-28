@@ -1,0 +1,49 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.22"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: The repository's gate
+        run: |
+          cd examples/go && go test ./... && go run ./tool/checkcore core
+          cd ../python && python3 -m unittest discover -s tests -t .
+          cd ../js && node --test tests/
+      - name: The living example's tests and checks
+        working-directory: examples/living
+        env:
+          PYTHONPATH: ../python
+        run: |
+          python3 -m unittest discover -s tests -t .
+          python3 -m tool.frozen_check .
+          python3 -m tool.budget
+      - name: Each growth step of the living example adds and does not move
+        working-directory: examples/living
+        env:
+          PYTHONPATH: ../python
+        run: |
+          first=$(git rev-list --reverse HEAD -- . | head -n 1)
+          for commit in $(git rev-list --reverse "$first..HEAD" -- .); do
+            echo "step $commit"
+            git diff --relative --name-status -M "$commit^" "$commit" -- . | python3 -m tool.growth_check RECORD.md
+          done
