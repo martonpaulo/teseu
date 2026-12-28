@@ -2,7 +2,7 @@
 
 Rules for a project that changes every part and stays the same project.
 
-> **State: draft 0.** The rules are written. The tool that checks them, the Claude skill and the site do not exist yet. [The issues](https://github.com/martonpaulo/teseu/issues) say what comes next.
+> **State: draft 0.** The rules and the Claude skill are written. The tool that checks them and the site do not exist yet. [The issues](https://github.com/martonpaulo/teseu/issues) say what comes next.
 
 ## The ship
 
@@ -29,7 +29,13 @@ Teseu is the Portuguese name of Theseus. It says how to build so that each plank
 
 ## Use it today
 
-Give the page of rules to your coding agent, or read it before you create the first folder:
+In Claude Code, install [the skill](plugin/). It reads the rules at the version that your project pins, and says which ones do not fit:
+
+```text
+/plugin install teseu --marketplace martonpaulo/teseu
+```
+
+With another agent, give it the page of rules, or read it before you create the first folder:
 
 ```text
 Read this page:

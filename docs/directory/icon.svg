@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Teseu: the ship of Theseus with one new plank</title>
+  <defs>
+    <clipPath id="hull">
+      <path d="M150 520 H874 C850 668 742 792 578 800 H446 C282 792 174 668 150 520 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="#14324a"/>
+    <rect x="500" y="150" width="24" height="380" rx="6" fill="#c9b79a"/>
+  <path d="M536 190 L536 470 L786 470 C756 380 676 270 536 190 Z" fill="#efe6d6"/>
+  <path d="M488 230 L488 470 L282 470 C306 396 376 304 488 230 Z" fill="#efe6d6"/>
+  <g clip-path="url(#hull)">
+    <rect x="100" y="500" width="824" height="320" fill="#14324a"/>
+    <!-- four strakes of old planks, 64 high with 12 gaps; butt joints at different places -->
+    <g fill="#8a5a36">
+      <rect x="100" y="520" width="330" height="62"/><rect x="442" y="520" width="482" height="62"/>
+      <rect x="100" y="594" width="510" height="62"/>
+      <rect x="100" y="668" width="250" height="62"/><rect x="362" y="668" width="562" height="62"/>
+      <rect x="100" y="742" width="420" height="62"/><rect x="532" y="742" width="392" height="62"/>
+    </g>
+    <!-- the one new plank -->
+    <rect x="622" y="594" width="302" height="62" fill="#f2b84b"/>
+  </g>
+  <path d="M0 770 C170 740 340 800 512 770 C684 740 854 800 1024 770 V1024 H0 Z" fill="#1d4866"/>
+</svg>

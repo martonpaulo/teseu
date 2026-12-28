@@ -1,0 +1,16 @@
+{
+  "name": "teseu",
+  "owner": {
+    "name": "Marton Paulo"
+  },
+  "description": "Rules for a project that changes every part and stays the same project.",
+  "plugins": [
+    {
+      "name": "teseu",
+      "source": "./plugin",
+      "description": "Rules for a project that changes every part and stays the same project. It reads the rules at the version your project pins and says which ones do not fit.",
+      "homepage": "https://github.com/martonpaulo/teseu",
+      "category": "development"
+    }
+  ]
+}

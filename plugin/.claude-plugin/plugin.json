@@ -1,0 +1,23 @@
+{
+  "name": "teseu",
+  "displayName": "Teseu",
+  "description": "Rules for a project that changes every part and stays the same project: three places, growth that moves no file, the name as data, versions as promises. It reads the rules at the version your project pins and says which ones do not fit.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Marton Paulo",
+    "url": "https://martonpaulo.com/"
+  },
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "ports-and-adapters",
+    "refactoring",
+    "versioning",
+    "project-structure"
+  ],
+  "homepage": "https://github.com/martonpaulo/teseu",
+  "repository": "https://github.com/martonpaulo/teseu",
+  "supportUrl": "https://github.com/martonpaulo/teseu/issues",
+  "privacyPolicyUrl": "https://github.com/martonpaulo/teseu/blob/main/PRIVACY.md",
+  "documentationUrl": "https://github.com/martonpaulo/teseu/blob/main/plugin/README.md"
+}
