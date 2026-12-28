@@ -29,7 +29,7 @@ The record of Sprout, a made-up product that says which plants need water today.
 | :--- | :--- | ---: | ---: |
 | core | `python3 -m unittest tests.test_core` | 10 | 100 |
 | store | `python3 -m unittest tests.test_store` | 10 | 100 |
-| forms | `python3 -m unittest tests.test_forms` | 20 | 100 |
+| forms | `python3 -m unittest tests.test_forms tests.test_page` | 20 | 100 |
 
 The limits are for a cold run, with empty caches.
 

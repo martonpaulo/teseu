@@ -6,7 +6,7 @@ A made-up product that grows in public: it records when each plant was watered a
 | :--- | :--- |
 | Core | [`core/plants.py`](core/plants.py) |
 | Store and its stand-in | [`edges/json_store.py`](edges/json_store.py), [`edges/memory_store.py`](edges/memory_store.py), one sample of each version in [`samples/json/`](samples/json/) |
-| Forms | The command, [`forms/command.py`](forms/command.py) |
+| Forms | The command, [`forms/command.py`](forms/command.py), and the page, [`forms/page.py`](forms/page.py) |
 | Record | [`RECORD.md`](RECORD.md) |
 
 Run it from this folder:
@@ -14,6 +14,7 @@ Run it from this folder:
 ```sh
 python3 -m forms.command --folder /tmp/garden add Fern 3
 python3 -m forms.command --folder /tmp/garden thirsty
+python3 -m forms.page --folder /tmp/garden /tmp/garden/today.html
 python3 -m unittest discover -s tests -t .
 ```
 
