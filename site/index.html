@@ -127,7 +127,7 @@
         <p class="ship-say" data-say aria-live="polite">Four first parts. <span data-hint hidden>Press a part to replace it.</span></p>
         <button class="ship-again" type="button" data-again hidden>Start again</button>
       </div>
-      <p>Teseu says it is the same project when the rules of the product, the people's data and the promises made to others carry over. <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md" rel="noopener">Twenty rules<span class="visually-hidden"> (opens in a new tab)</span></a> keep each of those in one known place, so a change replaces one part and leaves the rest.</p>
+      <p>Teseu says it is the same project when the rules of the product, the people's data and the promises made to others carry over. <a href="#start">Twenty rules</a> keep each of those in one known place, so a change replaces one part and leaves the rest.</p>
     </section>
 
     <section class="section" id="numbers" aria-labelledby="numbers-title">
@@ -191,10 +191,10 @@
             <tr><th scope="col">Step</th><th scope="col">Files added, edited: Teseu</th><th scope="col">Usual</th><th scope="col">Rule files edited: Teseu, Usual</th><th scope="col">Result</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Day one: files, lines</th><td>14, 544</td><td>3, 122</td><td></td><td><span class="tag cost">Costs more</span></td></tr>
-            <tr><th scope="row">1. Version 2 of the API</th><td>2, 2</td><td>0, 2</td><td>0, 1</td><td><span class="tag zero">Mixed: more files, no rule edited</span></td></tr>
-            <tr><th scope="row">2. A file store</th><td>2, 1</td><td>2, 1</td><td>0, 1</td><td><span class="tag gain">Gain: no rule edited</span></td></tr>
-            <tr><th scope="row">3. A scheduled job</th><td>6, 0</td><td>2, 1</td><td>0, 1</td><td><span class="tag zero">Mixed: more files, no rule edited</span></td></tr>
+            <tr><th scope="row">Day one: files, lines</th><td data-label="Teseu: files, lines">14, 544</td><td data-label="Usual: files, lines">3, 122</td><td data-label="Rule files: Teseu, Usual"></td><td><span class="tag cost">Costs more</span></td></tr>
+            <tr><th scope="row">1. Version 2 of the API</th><td data-label="Teseu: added, edited">2, 2</td><td data-label="Usual: added, edited">0, 2</td><td data-label="Rule files: Teseu, Usual">0, 1</td><td><span class="tag zero">Mixed: more files, no rule edited</span></td></tr>
+            <tr><th scope="row">2. A file store</th><td data-label="Teseu: added, edited">2, 1</td><td data-label="Usual: added, edited">2, 1</td><td data-label="Rule files: Teseu, Usual">0, 1</td><td><span class="tag gain">Gain: no rule edited</span></td></tr>
+            <tr><th scope="row">3. A scheduled job</th><td data-label="Teseu: added, edited">6, 0</td><td data-label="Usual: added, edited">2, 1</td><td data-label="Rule files: Teseu, Usual">0, 1</td><td><span class="tag zero">Mixed: more files, no rule edited</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -206,11 +206,11 @@
             <tr><th scope="col">Step</th><th scope="col">Files added, edited: Teseu</th><th scope="col">Usual</th><th scope="col">Rule files edited: Teseu, Usual</th><th scope="col">Result</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Day one: files, lines</th><td>32, 1,774</td><td>10, 643</td><td></td><td><span class="tag cost">Costs more</span></td></tr>
-            <tr><th scope="row">1. A terminal client</th><td>7, 2</td><td>3, 0</td><td>0, 0</td><td><span class="tag cost">Costs more</span></td></tr>
-            <tr><th scope="row">2. Version 2 of the API</th><td>6, 4</td><td>2, 4</td><td>0, 1</td><td><span class="tag gain">Gain: core unchanged</span></td></tr>
-            <tr><th scope="row">3. SQLite and a copy of the file</th><td>7, 2</td><td>2, 2</td><td>0, 0</td><td><span class="tag cost">No gain, more files</span></td></tr>
-            <tr><th scope="row">4. A room out of service</th><td>12, 18</td><td>3, 8</td><td>1, 2</td><td><span class="tag cost">Costs more</span></td></tr>
+            <tr><th scope="row">Day one: files, lines</th><td data-label="Teseu: files, lines">32, 1,774</td><td data-label="Usual: files, lines">10, 643</td><td data-label="Rule files: Teseu, Usual"></td><td><span class="tag cost">Costs more</span></td></tr>
+            <tr><th scope="row">1. A terminal client</th><td data-label="Teseu: added, edited">7, 2</td><td data-label="Usual: added, edited">3, 0</td><td data-label="Rule files: Teseu, Usual">0, 0</td><td><span class="tag cost">Costs more</span></td></tr>
+            <tr><th scope="row">2. Version 2 of the API</th><td data-label="Teseu: added, edited">6, 4</td><td data-label="Usual: added, edited">2, 4</td><td data-label="Rule files: Teseu, Usual">0, 1</td><td><span class="tag gain">Gain: core unchanged</span></td></tr>
+            <tr><th scope="row">3. SQLite and a copy of the file</th><td data-label="Teseu: added, edited">7, 2</td><td data-label="Usual: added, edited">2, 2</td><td data-label="Rule files: Teseu, Usual">0, 0</td><td><span class="tag cost">No gain, more files</span></td></tr>
+            <tr><th scope="row">4. A room out of service</th><td data-label="Teseu: added, edited">12, 18</td><td data-label="Usual: added, edited">3, 8</td><td data-label="Rule files: Teseu, Usual">1, 2</td><td><span class="tag cost">Costs more</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -227,14 +227,14 @@
             <li>A second client needed no copy of a rule. The usual layout copied the rule of who may cancel into two clients, and both read the wrong time zone.</li>
             <li>An old build refused data from a newer version, with one sentence. The usual build wrote over it, exited with 0 and lost the data.</li>
           </ul>
-          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#the-blind-trial" rel="noopener">The blind trial<span class="visually-hidden"> (opens in a new tab)</span></a> and <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#a-builder-who-did-not-know-the-steps" rel="noopener">a builder who did not know the steps<span class="visually-hidden"> (opens in a new tab)</span></a>. Made-up products, built by agents.</p>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#runs-of-the-examples" rel="noopener">Runs of the examples<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#the-blind-trial" rel="noopener">the blind trial<span class="visually-hidden"> (opens in a new tab)</span></a> and <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#a-builder-who-did-not-know-the-steps" rel="noopener">a builder who did not know the steps<span class="visually-hidden"> (opens in a new tab)</span></a>. Made-up products; the Go runs are not blind.</p>
         </article>
         <article class="weigh-col" aria-labelledby="costs-title">
           <h3 id="costs-title">Costs</h3>
           <ul>
             <li>Day one is about three times larger: 32 files and 1,774 lines, against 10 files and 643 lines.</li>
             <li>A new rule of the product touched more: 12 files added and 18 edited, against 3 and 8.</li>
-            <li>On a small browser extension the gain was small: 4 and 7 files edited with the rules, where a count of the code says 4 to 6 without them.</li>
+            <li>On a small browser extension there was no clear gain: 4 and 7 files edited with the rules, where a count of the code says 4 to 6 without them.</li>
           </ul>
           <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#what-was-tried" rel="noopener">What was tried<span class="visually-hidden"> (opens in a new tab)</span></a> and <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#the-blind-trial" rel="noopener">the blind trial<span class="visually-hidden"> (opens in a new tab)</span></a>. The cost comes on day one; the gain comes with growth.</p>
         </article>
@@ -255,7 +255,7 @@
       <ol class="mistakes">
         <li>
           <h3>A rule of the product inside a screen</h3>
-          <p><strong>Exposed by a second client.</strong> The rule of who may cancel was copied into a web page and a terminal client. Both copies read the client's time zone and gave the wrong answer.</p>
+          <p><strong>Exposed by a second client.</strong> The rule of who may cancel was copied into a web page and a terminal client. Both copies read the client's time zone, so they give the wrong answer when it differs from the server's.</p>
           <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#the-blind-trial" rel="noopener">The blind trial<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#6-a-rule-lives-where-every-client-reaches-it" rel="noopener">rule 6<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         </li>
         <li>
@@ -271,7 +271,7 @@
         <li>
           <h3>The name written into the code</h3>
           <p><strong>Exposed by a rename.</strong> A command printed its usage with the display name in lower case, so a new name would also rename the command. Name changes were followed by 45 repairs.</p>
-          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#outcomes" rel="noopener">Outcomes<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#8-the-name-is-data" rel="noopener">rule 8<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#outcomes" rel="noopener">Outcomes<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#what-was-read" rel="noopener">what was read<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#8-the-name-is-data" rel="noopener">rule 8<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         </li>
         <li>
           <h3>Moving files to make room</h3>
@@ -279,6 +279,7 @@
           <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#what-was-read" rel="noopener">What was read<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#7-growth-adds-and-does-not-move" rel="noopener">rule 7<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         </li>
       </ol>
+      <p class="source"><strong>Limits:</strong> counts from one person's repositories, floors; trials are made-up products.</p>
     </section>
 
     <section class="section" id="start" aria-labelledby="start-title">

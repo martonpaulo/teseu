@@ -41,7 +41,7 @@ One small browser extension (14 source files, 1,546 lines) took the shape in a s
 | Files that exist only because of the shape, on day one | 11 | 8 |
 | Files touched to adopt the shape late | 52 | 49 |
 
-**The gain was small on a small project.** With the shape, they edited 4 files in the first trial and 7 in the second. On the original layout they would edit 4 to 6, by a count of the code, because nobody built them there. The cost comes on day one, and the gain comes with growth.
+**There was no clear gain on a small project.** With the shape, they edited 4 files in the first trial and 7 in the second. On the original layout they would edit 4 to 6, by a count of the code, because nobody built them there. The cost comes on day one, and the gain comes with growth.
 
 ## Trials of December 2026
 

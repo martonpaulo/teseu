@@ -1,5 +1,5 @@
-// Each [data-planks] group: a plank or part is a button that replaces it once; "Start again"
-// puts the old ones back. Without this script the buttons stay disabled and show the first state.
+// Each [data-planks] group: a plank or part is a toggle that replaces it and, pressed again,
+// puts the old one back; "Start again" puts every old one back. Without this script the buttons stay disabled and show the first state.
 const words = {
   ship: (n, total) =>
     n === 0 ? "Eight old planks." :
@@ -30,9 +30,9 @@ document.querySelectorAll("[data-planks]").forEach((group) => {
   planks.forEach((plank) => {
     plank.disabled = false;
     plank.addEventListener("click", () => {
-      if (plank.getAttribute("aria-pressed") === "true") return;
-      plank.setAttribute("aria-pressed", "true");
-      if (plank.dataset.new) plank.textContent = plank.dataset.new;
+      const isNew = plank.getAttribute("aria-pressed") !== "true";
+      plank.setAttribute("aria-pressed", String(isNew));
+      if (plank.dataset.new) plank.textContent = isNew ? plank.dataset.new : plank.dataset.old;
       show();
     });
   });
