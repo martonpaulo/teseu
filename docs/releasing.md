@@ -13,6 +13,8 @@ One number covers the rules, the examples, the skill and the checker. [The READM
 
 [Release](../.github/workflows/release.yml) then builds `teseu.pyz`, runs it on this repository and publishes it with `teseu.pin` and `teseuw.py`. It refuses a tag that is not on `main` or that does not match the version of the checker.
 
+A tag never moves. If the run fails for a fault of the workflow, fix the workflow on `main`, then start Release by hand with that tag.
+
 ## Alpha and beta
 
 An alpha is `0.2.0a1` and a beta is `0.2.0b1`, in the same places as the stable version. Open one only when a person asked to try it ([rule 13](rules.md#13-a-channel-is-a-promise-not-a-feeling)).
