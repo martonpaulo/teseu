@@ -70,7 +70,28 @@ Then propose the first folders of this project.
 Say which rules do not fit it, and why.
 ```
 
+**To check a project**, copy [`teseuw.py`](checker/runner/teseuw.py) and the `teseu.pin` of [the newest release](https://github.com/martonpaulo/teseu/releases/latest) to its root. Then name its parts in [a base file](docs/reference/checker.md#the-base-file) and run:
+
+```sh
+python3 teseuw.py check
+```
+
+In a GitHub build, [one line](docs/reference/runner.md#in-a-build) does the same.
+
 **Without an agent**, read [the rules](docs/rules.md) before you create the first folder. If the project already exists, start with [the adoption page](docs/reference/adoption.md): no file moves on the first day.
+
+<br />
+
+## 🛠 Commands
+
+| Command | What it does |
+| :--- | :--- |
+| `python3 teseuw.py check` | Check the shape of the project, then run the checks of all parts |
+| `python3 teseuw.py check --since main` | Run only the parts that changed since `main` |
+| `python3 teseuw.py prove` | Plant breaks, and prove that each one is caught |
+| `python3 teseuw.py --update 0.2.0` | Try another version on the project, and pin it if it passes |
+| `python3 teseuw.py report ~/projects` | Name the projects that pin an old version |
+| `bash scripts/gate.sh` | Run every check of this repository |
 
 ---
 
@@ -105,15 +126,15 @@ Teseu is the Portuguese name of Theseus. For software, Teseu answers yes, if thr
 
 ## Versions
 
-What is public is the number and the name of each rule, because people cite them, and the files in [`examples/`](examples/). Teseu follows [its own rule](docs/rules.md#12-a-version-number-says-what-it-promises):
+What is public is the number and the name of each rule, because people cite them, and the files in [`examples/`](examples/). The base file, the commands and the exit codes of the checker are public too. Teseu follows [its own rule](docs/rules.md#12-a-version-number-says-what-it-promises):
 
 | Change | Part of the number that goes up |
 | :--- | :--- |
-| A rule is removed or gets another number | First |
-| A new rule or a new example | Second |
-| Clearer words with the same meaning | Third |
+| A rule is removed or gets another number, or a base file that worked is refused | First |
+| A new rule, a new example or a new command | Second |
+| A fix, or clearer words with the same meaning | Third |
 
-There is one channel, stable. Until the first tag, the rules page says «Draft 0».
+Below 1.0.0 any part of this may change. There is one channel, stable. [`CHANGELOG.md`](CHANGELOG.md) lists the versions, and [the release page](docs/releasing.md) says how one is made.
 
 ---
 

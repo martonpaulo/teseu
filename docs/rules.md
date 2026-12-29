@@ -1,6 +1,6 @@
 # The rules of Teseu
 
-Draft 0. These rules are used and measured. [The checker](reference/checker.md) holds the ones that a program can judge. Each rule has a name, so you can cite it. Each rule links to a short example that runs, and [the reference pages](reference/) show the folders and the code in four languages.
+Version 0.1.0. Below 1.0.0 anything may change, the number of a rule included. These rules are used and measured. [The checker](reference/checker.md) holds the ones that a program can judge. Each rule has a name, so you can cite it. Each rule links to a short example that runs, and [the reference pages](reference/) show the folders and the code in four languages.
 
 Teseu is for a project of any size, by one person or a small team, with people or agents that write the code. It fixes no language, no framework, no host and no vendor.
 

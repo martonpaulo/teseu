@@ -12,6 +12,8 @@ Small code that runs, one example for each rule of [the rules page](../docs/rule
 | [`cases/`](cases/) | JSON | One table of cases that the web and the Swift tests both read | |
 | [`growth-trial/`](growth-trial/) | Python and Go | The Go server grown by three steps in two layouts | See [its page](growth-trial/README.md) |
 | [`channels/`](channels/) | Shell and Python | Alpha, beta and stable on a scratch Go module proxy | `bash channels/trial.sh EMPTY_FOLDER` |
+| [`channels/registries.sh`](channels/registries.sh) | Shell, with podman | Alpha, beta and stable on two scratch registries, for npm and for pip | `bash channels/registries.sh` |
+| [`ci/`](ci/) | YAML | The checker in a build on GitLab | |
 | [`tool-trials/`](tool-trials/) | Shell, with podman | ast-grep, depguard and pytest-testmon tried on these examples, with planted breaks | `bash tool-trials/trial.sh EMPTY_FOLDER` |
 
 These files are made to be copied. They are under [MIT-0](LICENSE): copy them with no notice.
