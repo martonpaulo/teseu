@@ -9,10 +9,11 @@ from pathlib import Path
 from teseu import __version__
 from teseu.core.base import Base, Broken, read_base
 from teseu.core.budget import STOP, remember, verdict
+from teseu.core.fleet import order, report
 from teseu.core.plants import plant
 from teseu.core.select import select
 from teseu.core.shape import Shape, judge
-from teseu.edges import project
+from teseu.edges import fleet, project
 from teseu.edges.runs import History, run
 
 REVIEW = "teseu: not judged here, so review them: rules 3 to 14, 16 and 19"
@@ -35,12 +36,18 @@ def main(words: list[str] | None = None) -> int:
         if name == "check":
             one.add_argument("--since", metavar="REF", help="run only the parts that changed since this Git commit or branch")
             one.add_argument("part", nargs="*", help="run only these parts")
+    many = commands.add_parser("report", help="compare the pins and the shared files of many projects")
+    many.add_argument("folder", nargs="+", type=Path, help="a project, or a folder that holds projects")
+    many.add_argument("--shared", action="append", default=[], metavar="PATTERN", help="a shared file to compare beside teseuw.py; repeat it")
+    many.add_argument("--newest", metavar="VERSION", help="the version that each pin should have (default: the newest pin found)")
     commands.add_parser("schema", help="print the JSON Schema of teseu.toml")
     asked = parser.parse_args(words)
     if asked.command == "schema":
         print(schema(), end="")
         return 0
     try:
+        if asked.command == "report":
+            return compare(asked.folder, asked.shared, asked.newest)
         path = (asked.file or project.find(Path.cwd())).resolve()
         base = read_base(project.load(path), json.loads(schema()))
         names = project.files(path.parent)
@@ -56,6 +63,17 @@ def main(words: list[str] | None = None) -> int:
     except Broken as error:
         print(f"teseu: cannot judge\n{error}", file=sys.stderr)
         return 2
+
+
+def compare(folders: list[Path], shared: list[str], newest: str | None) -> int:
+    try:
+        newest and order(newest)
+    except ValueError as error:
+        raise Broken(str(error)) from error
+    projects = fleet.read(folders, shared)
+    lines, wrong = report(projects, newest)
+    print("\n".join([*lines, f"report: judged {len(projects)} projects and {sum(len(one.shared) for one in projects)} shared files, {wrong} findings"]))
+    return 1 if wrong else 0
 
 
 def tell(shape: Shape) -> int:

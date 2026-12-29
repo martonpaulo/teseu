@@ -65,3 +65,15 @@ class Command(unittest.TestCase):
         self.assertEqual(status, 0, text)
         self.assertIn("planted 7 breaks, missed 0", text)
         self.assertEqual(sorted(self.root.rglob("*")), before)
+
+    def test_report_reads_a_folder_of_projects(self):
+        for name, pin, runner in (("one", "0.1.0", "a"), ("two", "0.2.0", "b")):
+            (self.root / "all" / name).mkdir(parents=True)
+            (self.root / "all" / name / "teseu.pin").write_text(f'version = "{pin}"\n')
+            (self.root / "all" / name / "teseuw.py").write_text(runner)
+        status, text = teseu(self.root, "report", "all")
+        self.assertEqual(status, 1, text)
+        self.assertIn("behind: one pins 0.1.0", text)
+        self.assertIn("teseuw.py has 2 versions", text)
+        self.assertEqual(teseu(self.root, "report", "all/two")[0], 0)
+        self.assertEqual(teseu(self.root, "report", "core")[0], 2)

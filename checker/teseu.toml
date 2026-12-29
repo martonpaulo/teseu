@@ -39,6 +39,27 @@ run = "python3 -m unittest tests.test_command"
 seconds = 60
 memory_mb = 100
 
+[[part]]
+name = "runner"
+place = "form"
+files = ["runner/**"]
+tests = ["tests/test_runner.py"]
+
+[[part.check]]
+run = "python3 -m unittest tests.test_runner"
+seconds = 60
+memory_mb = 100
+
+[[part]]
+name = "tool"
+place = "tool"
+files = ["tool/**"]
+
+[[part.check]]
+run = "python3 -m unittest tests.test_runner.Runner.test_the_build_gives_the_same_bytes_each_time"
+seconds = 10
+memory_mb = 100
+
 [[outside]]
 name = "Git's commands ls-files, diff and merge-base"
 part = "edges"

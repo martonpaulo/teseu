@@ -16,7 +16,7 @@ It is a Python program with no package to install. It needs Python 3.11 or later
 
 ## Try it
 
-From a copy of this repository:
+To use it in a project, copy [the runner and its pin](runner.md). To try it first, run it from a copy of this repository:
 
 ```sh
 cd examples/living
@@ -31,6 +31,7 @@ python3 -m teseu check
 | `teseu check store` | Runs only the checks of the part `store` |
 | `teseu shape` | Judges the shape and runs no check |
 | `teseu prove` | Plants breaks and says if each one was caught |
+| `teseu report ~/projects` | [Compares the pins and the shared files](runner.md#the-report) of many projects |
 | `teseu schema` | Prints the JSON Schema of the base file |
 
 | Exit | Meaning |

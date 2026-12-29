@@ -4,6 +4,7 @@ from pathlib import Path
 
 from teseu.core.base import Broken, Check, matches, read_base
 from teseu.core.budget import remember, verdict
+from teseu.core.fleet import Project, order, report
 from teseu.core.imports import COMPUTED, go, js, python
 from teseu.core.plants import plant
 from teseu.core.schema import problems
@@ -178,3 +179,19 @@ class Plants(unittest.TestCase):
         caught = plant(read_base(data(), SCHEMA), GOOD, set(GOOD))
         self.assertEqual(len(caught), 5)
         self.assertTrue(all(seen for _, seen in caught), caught)
+
+
+class Fleet(unittest.TestCase):
+    def test_versions_are_in_order(self):
+        names = ["0.1.0", "0.2.0a1", "0.2.0a2", "0.2.0b1", "0.2.0rc1", "0.2.0", "0.10.0"]
+        self.assertEqual(sorted(reversed(names), key=order), names)
+        with self.assertRaises(ValueError):
+            order("main")
+
+    def test_it_names_each_project_behind_and_each_file_that_differs(self):
+        fleet = [Project("a", "0.2.0", {"teseuw.py": "11111111x", "x.sh": "3"}), Project("b", "0.1.0", {"teseuw.py": "11111111x", "x.sh": "3"}), Project("c", None, {"teseuw.py": "22222222x"})]
+        lines, wrong = report(fleet)
+        self.assertEqual(lines, ["behind: b pins 0.1.0, and the newest is 0.2.0", "no pin: c", "differs: teseuw.py has 2 versions", "  11111111: a, b", "  22222222: c"])
+        self.assertEqual(wrong, 3)
+        self.assertEqual(report(fleet[:1]), ([], 0))
+        self.assertEqual(report(fleet[:1], "0.3.0")[1], 1)

@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from teseu.core.base import Base, Broken, Part, matches
 from teseu.core.imports import COMPUTED, LANGUAGES, UNREAD, extension, go, js, python
 
+RUNNER = "teseuw.py"  # the checker's own runner at the root, which is no code of the project
 JS_ENDINGS = ("", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx", ".json", "/index.js", "/index.mjs", "/index.ts", "/index.tsx")
 
 
@@ -103,7 +104,7 @@ def owners(base: Base, files: set[str]) -> tuple[dict[str, str], list[Finding]]:
             raise Broken(f"{path}: is in two parts, {' and '.join(holders)}")
         if holders:
             owner[path] = holders[0]
-        elif is_source(path) and not matches(path, base.ignore):
+        elif is_source(path) and path != RUNNER and not matches(path, base.ignore):
             findings.append(Finding(1, path, "is source code in no part"))
     return owner, findings
 

@@ -10,6 +10,7 @@
 | [Names and frozen values](names.md) | The display name as one value, and what must not follow it |
 | [Checks and budgets](checks.md) | A check of imports, a budget, and a check that proves it can fail |
 | [The checker](checker.md) | One file that names the parts, and the command that holds the rules a program can judge |
+| [One version of the checker in many projects](runner.md) | A small runner, the version that it pins, and a report of the projects that are behind |
 | [Forms that are not a screen](forms.md) | A library, a command and a scheduled job |
 | [A server](server.md) | Where sign-in, transactions, queues and limits go |
 | [Versions and channels](versions-and-channels.md) | Alpha, beta and stable on a registry, two stores and a code host |
