@@ -1,6 +1,6 @@
 # The rules of Teseu
 
-Version 0.1.0. Below 1.0.0 anything may change, the number of a rule included. These rules are used and measured. [The checker](reference/checker.md) holds the ones that a program can judge. Each rule has a name, so you can cite it. Each rule links to a short example that runs, and [the reference pages](reference/) show the folders and the code in four languages.
+Version 0.1.0, with the changes that [the changelog](../CHANGELOG.md) lists as not released yet. Below 1.0.0 anything may change, the number of a rule included. These rules are used and measured. [The checker](reference/checker.md) holds the ones that a program can judge. Each rule has a name, so you can cite it. Each rule links to a short example that runs, and [the reference pages](reference/) show the folders and the code in four languages.
 
 Teseu is for a project of any size, by one person or a small team, with people or agents that write the code. It fixes no language, no framework, no host and no vendor.
 
@@ -132,6 +132,7 @@ Example: [`frozen_check.py`](../examples/python/tool/frozen_check.py) and the re
 4. Code that meets a newer version than it knows writes nothing and says so.
 5. Each released version leaves a made-up sample. Every later build opens every sample. Before the first release no version is released, so the format may still change and owes no sample; the version that ships first leaves the first one.
 6. A copy from one engine to another is a form that joins both adapters through the core's interface, so it names no field of either format. Before the new engine is used it proves that it wrote every value, read them back, and found them equal to the old ones. It leaves the old engine as it was, and running it twice changes nothing ([the stored-data page](reference/stored-data.md#a-copy-between-two-engines)).
+7. When two programs can write one store at the same time, the adapter never writes over a change that it did not read. It reads the store again before each change, or it refuses when the store is newer than its last read ([the stored-data page](reference/stored-data.md#two-programs-on-one-store)). In one trial, an open app erased what a second client had just saved.
 
 Example: [`json_steps.py`](../examples/python/edges/json_steps.py) and its [samples](../examples/python/samples/json/), and the copy of [`forms/copy/`](../examples/go/forms/copy/).
 

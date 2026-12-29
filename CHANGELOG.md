@@ -2,6 +2,11 @@
 
 Each version lists what changed for a person who uses Teseu. [The README](README.md#versions) says what each part of the number promises.
 
+## Not released yet
+
+- **Rule 10** says what an adapter does when two programs write one store.
+- **The evidence** has a trial of a Mac app that got a second client.
+
 ## 0.1.0
 
 The first version. Below 1.0.0 anything may change, the number of a rule included.

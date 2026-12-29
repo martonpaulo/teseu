@@ -11,6 +11,7 @@ The numbers are totals from the repositories of one person, most of them private
 - [The blind trial](#the-blind-trial)
 - [Outcomes](#outcomes)
 - [A builder who did not know the steps](#a-builder-who-did-not-know-the-steps)
+- [A second client after a Mac app](#a-second-client-after-a-mac-app)
 - [Three tools before a checker](#three-tools-before-a-checker)
 - [The proposals of 25 December](#the-proposals-of-25-december)
 - [What this does not show](#what-this-does-not-show)
@@ -179,6 +180,49 @@ The builder's notes named 21 points. Three were the files left out of its copy. 
 - **Nothing to adopt: rule 10 held.** The day-one build of A refused to write newer data, and B's lost data without a sign.
 - **Nothing to adopt: the probe of a feed with no version.** The builder ran its probe by hand before a release and recorded the day it read. Rule 15's probe also runs on the first version.
 
+## A second client after a Mac app
+
+Run on 29 December 2026, against version 0.1.0. Three agents of the same model split the work, and none saw this page. Two built day one of Berth, a made-up Mac app that lends the boats of a sailing club, with SwiftUI and one JSON file. The builder of A got the rules page, and the builder of B did not. Neither was told of a second client, but the rules page says that one often comes. A third agent, which had built neither, then added a terminal client for Linux to both.
+
+Each state was built and tested on a hosted Mac with macOS 26.7.3 and Swift 6.3.3. The tests open no window, and nobody used the app by hand.
+
+| | A | B |
+| :--- | ---: | ---: |
+| Day one: files, lines, tests | 41, 2,022, 41 | 23, 1,191, 24 |
+| The second client: added, edited, moved, removed | 5, 4, 0, 0 | 7, 13, 5, 2 |
+| Edited or moved files that hold a rule of the product | 0 | 6 |
+| Test files edited for the new layout | 0 | 5 |
+| After it: files, lines, tests | 46, 2,457, 52 | 28, 1,582, 35 |
+
+Git counts two of B's moved files as removed and added.
+
+**Rules found in the Mac app's own code.** In B this includes the store object that only the views used.
+
+| Where | What it held | Only there? | For the second client |
+| :--- | :--- | :--- | :--- |
+| B, store object | A boat that is out does not go to repair | Yes | Moved to the shared part |
+| B, store object | A loan with any problem is refused | Yes | Moved to the shared part |
+| B, form | A loan starts on a whole minute | Yes | Moved to the shared part |
+| B, form | A keelboat holds at least 2 | Yes | Left as a hint, because the terminal adds no boat |
+| A, texts | The word for each state of a boat | Yes | Copied |
+| A, texts | The shortest and longest loan, its step and 20:00, as a sentence | No | Written again from the limits of the core |
+| Both, form | At least 1 person on board | No | Left as a hint |
+| Both, list | Which button each state offers | No | Left as a hint |
+| B, alert | 10 minutes late cost nothing | No | Left |
+
+- **In A, no rule of the product was only in a screen.** What the second client copied was words.
+- **B had a good start too.** Its builder put most rules in model files with no SwiftUI. The second client still moved them, because the app was one target that Linux cannot build.
+- **A paid for this on day one**, with 18 more files and 831 more lines.
+- **Both clients lost data together, in both layouts.** The Mac app reads the file when it opens and later writes all of it. In a test of A, another program added a boat while the app was open. The app then added one, and the file held only the app's boat. B's code reads and writes the same way. No rule said anything about it.
+
+The projects are kept in a scratch copy. The hosted runs are [day one](https://github.com/martonpaulo/teseu/actions/runs/52499001930) and [the second client](https://github.com/martonpaulo/teseu/actions/runs/52500999723).
+
+### Outcomes of the second client
+
+- **Changed rule.** [Rule 10](rules.md#10-stored-data-has-one-owner-and-one-version) now says what an adapter does when two programs write one store, and [the stored-data page](reference/stored-data.md#two-programs-on-one-store) says how.
+- **Nothing to adopt: the words for a state.** Each client uses the words of its system, as [rule 6](rules.md#6-a-rule-lives-where-every-client-reaches-it) says.
+- **Nothing to adopt: the hints.** They are the fourth kind of [the second-client page](reference/second-client.md#four-kinds-of-interface-rule).
+
 ## Three tools before a checker
 
 Run on 27 December 2026, on one Linux laptop, each tool in a throwaway container at a pinned version: ast-grep 0.39.5, golangci-lint 2.1.6 with only depguard, and pytest 8.4.2 with pytest-testmon 2.1.3. The tools ran on a copy of [the examples](../examples/), with planted breaks. [`tool-trials/`](../examples/tool-trials/) runs them again, and its [output](../examples/tool-trials/output.txt) is the source of this section.
@@ -223,4 +267,4 @@ Run on 27 December 2026, on one Linux laptop, each tool in a throwaway container
 - Three large repositories hold 78 % of the issues that were read.
 - Whoever adopted the shape in the first trials knew which steps would come. In [the blind trial](#the-blind-trial), the same person wrote day one, the steps and both layouts, and knew the kinds of three of the four steps from the issue that asked for them. In [the second](#a-builder-who-did-not-know-the-steps), the builder knew no step, but the grower that wrote the steps also grew both layouts.
 - The trials of compiled languages, servers, APIs and channels are small and made up. No store and no public registry was used, so the rules on them still rest on the sources that they name.
-- No trial moved rules out of the screens of a real first client on macOS.
+- [The Mac app](#a-second-client-after-a-mac-app) that got a second client is made up and small. No real product was used, and the builder with the rules read in them that a second client often comes.

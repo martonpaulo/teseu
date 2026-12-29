@@ -77,3 +77,17 @@ Each released version leaves a made-up file in the engine's own folder, [`sample
 A sample is owed from the first release on. Before it, no person holds the data, so the format may still change in place and the first version that ships leaves `v1`.
 
 A sample holds every field that its version allows, with values that a person could write. It holds no data of a real person.
+
+## Two programs on one store
+
+A second client or a scheduled job can open the store while the first program runs. A program that read a file when it opened, and writes all of it later, erases what the other one saved. Nothing fails, so nobody sees it.
+
+| Store | What the adapter does |
+| :--- | :--- |
+| A file | Takes a lock, reads the file again, applies the one change, writes and frees the lock. The core gives the change as a function, not as the whole new state |
+| A database | Makes the read and the write in one transaction |
+| A service | Sends the version that it read, such as an `ETag`, and the service refuses an old one |
+
+If the adapter cannot do this, it refuses to write when the store changed after its last read. The form then says so in one sentence. The [contract test](edges.md#the-stand-in-and-the-contract-test) opens the store twice, writes from both, and finds both changes.
+
+A store that only one program can open needs none of this.
