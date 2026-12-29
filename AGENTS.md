@@ -4,9 +4,9 @@
 - Code name: `Teseu`
 - Slug: `teseu`
 - Identifier name: `teseu`
-- Benefit-first description: Rules for a project that changes every part and stays the same project.
+- Benefit-first description: Rules that let a project change its name, database, screens and vendors, one part at a time, and stay the same project. For any language.
 - Repository: `martonpaulo/teseu` (public)
-- Landing page: none yet.
+- Landing page: https://teseu.martonpaulo.com/, built from `site-source/` into `site/` by Workbench's `site.mjs`. `product.json` holds the README header and the site's fixed paths.
 - License: `MIT`. A file made to be copied into another project is `MIT-0` and says so.
 - Development language: English.
 - Asset folders: `site`, `design`: the published page's files and the social card's scene with its fonts.

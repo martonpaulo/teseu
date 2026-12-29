@@ -1,0 +1,5 @@
+Contact: mailto:info+teseu@martonpaulo.com
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://teseu.martonpaulo.com/.well-known/security.txt
+Policy: https://github.com/martonpaulo/teseu/blob/main/SECURITY.md

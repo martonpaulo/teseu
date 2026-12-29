@@ -1,0 +1,36 @@
+{
+  "id": "teseu",
+  "form": "public-site",
+  "paths": [
+    "/",
+    "/404.html",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/.well-known/security.txt",
+    "/build.txt"
+  ],
+  "report_bug": "https://github.com/martonpaulo/teseu/issues/new",
+  "model": "internal",
+  "colors": {
+    "action": {
+      "fill": "#14324a",
+      "text": "#ffffff"
+    },
+    "brand": "#14324a"
+  },
+  "sentence": "Rules that let a project change its name, database, screens and vendors, one part at a time, and stay the same project. For any language.",
+  "cover": {
+    "path": "site/social-card.jpg",
+    "alt": "Teseu: Change every part. Keep the project. A ship with three new planks. Free rules and a Claude skill, open source.",
+    "offer": "Free rules and a Claude skill, open source"
+  },
+  "site": "https://teseu.martonpaulo.com/",
+  "states": [
+    {
+      "label": "validate"
+    },
+    {
+      "label": "deploy"
+    }
+  ]
+}
