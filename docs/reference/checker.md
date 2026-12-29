@@ -16,7 +16,7 @@ It is a Python program with no package to install. It needs Python 3.11 or later
 
 ## Try it
 
-To use it in a project, copy [the runner and its pin](runner.md). To try it first, run it from a copy of this repository:
+To use it on one computer, run `pip install teseu`, or `uvx teseu check` with no installation. To give everybody the same version, copy [the runner and its pin](runner.md) to the project. To try it first, run it from a copy of this repository:
 
 ```sh
 cd examples/living

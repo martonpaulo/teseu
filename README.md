@@ -70,7 +70,14 @@ Then propose the first folders of this project.
 Say which rules do not fit it, and why.
 ```
 
-**To check a project**, copy [`teseuw.py`](checker/runner/teseuw.py) and the `teseu.pin` of [the newest release](https://github.com/martonpaulo/teseu/releases/latest) to its root. Then name its parts in [a base file](docs/reference/checker.md#the-base-file) and run:
+**To check a project**, name its parts in [a base file](docs/reference/checker.md#the-base-file). Then install the checker [from PyPI](https://pypi.org/project/teseu/) and run it:
+
+```sh
+pip install teseu
+teseu check
+```
+
+**To keep one version for everybody**, copy [`teseuw.py`](checker/runner/teseuw.py) and the `teseu.pin` of [the newest release](https://github.com/martonpaulo/teseu/releases/latest) to the root of the project, and run:
 
 ```sh
 python3 teseuw.py check

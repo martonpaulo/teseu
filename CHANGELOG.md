@@ -4,6 +4,7 @@ Each version lists what changed for a person who uses Teseu. [The README](README
 
 ## Not released yet
 
+- **The checker is on PyPI**: `pip install teseu`. The version there is 0.1.0.
 - **Rule 10** says what an adapter does when two programs write one store.
 - **The evidence** has a trial of a Mac app that got a second client.
 

@@ -24,14 +24,11 @@ An alpha is `0.2.0a1` and a beta is `0.2.0b1`, in the same places as the stable 
 
 ## The package on PyPI
 
-The package is ready and not published. Each upload needs the owner's yes for that upload.
+The package is [`teseu`](https://pypi.org/project/teseu/). Each upload needs the owner's yes for that upload.
 
-The first time, the owner does these steps:
+PyPI trusts one publisher: the repository `martonpaulo/teseu`, with the workflow `publish.yml` and the environment `pypi`. A change to one of these names needs the same change on PyPI first.
 
-1. Open [the publishers of the account on PyPI](https://pypi.org/manage/account/publishing/).
-2. Add a pending publisher for GitHub: project `teseu`, owner `martonpaulo`, repository `teseu`, workflow `publish.yml`, environment `pypi`.
-
-Then, for each upload, start [Publish](../.github/workflows/publish.yml) on the tag. PyPI gives that run a credential that lives for minutes. No key is stored in the repository.
+For each upload, start [Publish](../.github/workflows/publish.yml) on the tag. PyPI gives that run a credential that lives for minutes. No key is stored in the repository.
 
 ## The GitHub Marketplace
 
