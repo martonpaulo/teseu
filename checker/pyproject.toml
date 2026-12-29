@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "teseu"
+dynamic = ["version"]
+description = "Check the parts of a project: what the core may import, only the touched parts, and a budget for each check."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Marton Paulo" }]
+keywords = ["architecture", "hexagonal-architecture", "import-linter", "ports-and-adapters"]
+classifiers = ["Environment :: Console", "Operating System :: MacOS", "Operating System :: POSIX :: Linux", "Topic :: Software Development :: Quality Assurance"]
+
+[project.scripts]
+teseu = "teseu.forms.command:main"
+
+[project.urls]
+Homepage = "https://teseu.martonpaulo.com/"
+Source = "https://github.com/martonpaulo/teseu"
+Issues = "https://github.com/martonpaulo/teseu/issues"
+
+[tool.hatch.version]
+path = "src/teseu/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/teseu"]

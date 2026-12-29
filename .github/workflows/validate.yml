@@ -27,10 +27,7 @@ jobs:
       - name: The README header matches its record
         run: python3 scripts/header_check.py
       - name: The repository's gate
-        run: |
-          cd examples/go && go test ./... && go run ./tool/checkcore core
-          cd ../python && python3 -m unittest discover -s tests -t .
-          cd ../js && node --test tests/
+        run: bash scripts/gate.sh
       - name: The living example's tests and checks
         working-directory: examples/living
         env:

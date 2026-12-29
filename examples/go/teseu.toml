@@ -1,0 +1,58 @@
+"$schema" = "https://raw.githubusercontent.com/martonpaulo/teseu/main/checker/src/teseu/teseu.schema.json"
+version = 1
+
+[[part]]
+name = "core"
+place = "core"
+files = ["core/*.go"]
+tests = ["core/*_test.go"]
+allow = ["errors", "fmt", "sort", "strings", "time"]
+
+[[part.check]]
+run = "go test ./core/..."
+seconds = 60
+memory_mb = 600
+
+[[part]]
+name = "edges"
+place = "edge"
+files = ["edges/**"]
+tests = ["edges/**/*_test.go"]
+uses = ["core"]
+
+[[part.check]]
+run = "go test ./edges/..."
+seconds = 60
+memory_mb = 600
+
+[[part]]
+name = "forms"
+place = "form"
+files = ["forms/**/*.go"]
+tests = ["forms/**/*_test.go"]
+reads = ["forms/api/testdata/**"]
+uses = ["core"]
+joins = ["forms/api/main.go", "forms/command/main.go", "forms/copy/main.go", "forms/job/main.go"]
+
+[[part.check]]
+run = "go test ./forms/..."
+seconds = 90
+memory_mb = 800
+
+[[part]]
+name = "tool"
+place = "tool"
+files = ["tool/**"]
+
+[[part.check]]
+run = "go test ./tool/..."
+seconds = 60
+memory_mb = 600
+
+[[outside]]
+name = "The files of the operating system"
+part = "edges"
+promised = true
+breaks = "loud"
+version = "Go 1.27.5"
+checked = "2026-12-29"

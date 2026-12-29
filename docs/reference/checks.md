@@ -1,6 +1,6 @@
 # Checks and budgets
 
-This page shows [rule 2](../rules.md#2-a-list-of-what-the-core-may-use), [rule 7](../rules.md#7-growth-adds-and-does-not-move), [rule 17](../rules.md#17-each-part-is-checked-alone-with-a-budget), [rule 18](../rules.md#18-a-check-proves-that-it-can-fail) and [rule 20](../rules.md#20-a-broken-rule-is-written-down) in code. The checks in the examples are small on purpose. They show the behavior, and they are not the checker that Teseu plans to publish.
+This page shows [rule 2](../rules.md#2-a-list-of-what-the-core-may-use), [rule 7](../rules.md#7-growth-adds-and-does-not-move), [rule 17](../rules.md#17-each-part-is-checked-alone-with-a-budget), [rule 18](../rules.md#18-a-check-proves-that-it-can-fail) and [rule 20](../rules.md#20-a-broken-rule-is-written-down) in code. The checks in the examples are small on purpose. They show the behavior in code that you can copy. [The checker](checker.md) does the same work for a whole project, from one file.
 
 ## A list of what the core may use
 
@@ -61,7 +61,7 @@ Say whether a budget is for a cold run, with empty caches, or a warm one. The tw
 
 ## Tools that exist
 
-Three existing tools were tried on these examples before any checker was written: ast-grep, depguard and pytest-testmon. Each holds part of a check, and none proves alone that it judged something. [The evidence](../evidence.md#three-tools-before-a-checker) has the results, and [`tool-trials/`](../../examples/tool-trials/) runs them again.
+Three existing tools were tried on these examples before any checker was written: ast-grep, depguard and pytest-testmon. Each holds part of a check, and none proves alone that it judged something. [The evidence](../evidence.md#three-tools-before-a-checker) has the results, and [`tool-trials/`](../../examples/tool-trials/) runs them again. [The checker](checker.md) counts what each part judged, and runs any of these tools as one of a part's checks.
 
 ## Growth adds and does not move
 

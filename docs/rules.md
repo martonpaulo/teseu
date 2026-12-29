@@ -1,6 +1,6 @@
 # The rules of Teseu
 
-Draft 0. These rules are used and measured, but no tool checks them yet. Each rule has a name, so you can cite it. Each rule links to a short example that runs, and [the reference pages](reference/) show the folders and the code in four languages.
+Draft 0. These rules are used and measured. [The checker](reference/checker.md) holds the ones that a program can judge. Each rule has a name, so you can cite it. Each rule links to a short example that runs, and [the reference pages](reference/) show the folders and the code in four languages.
 
 Teseu is for a project of any size, by one person or a small team, with people or agents that write the code. It fixes no language, no framework, no host and no vendor.
 
@@ -233,9 +233,11 @@ Example: [`leftovers.py`](../examples/python/tool/leftovers.py).
 
 ### 17. Each part is checked alone, with a budget
 
-Each part builds and tests with only what it uses. Its check has a limit of seconds and of memory, written in the project's record, which says whether the limit is for a cold build or a warm one. A check that passes its limit is stopped, and it fails. A change runs the checks of the parts that it touches and of the parts that use them. A file that a test reads, such as a sample of stored data, belongs to the part that reads it. The full run belongs to the main branch.
+Each part builds and tests with only what it uses. Its check has a limit of seconds and of memory in the project's record. The record says whether the limit is for a cold build or a warm one. A check that passes its limit fails, and it is stopped when it runs far past it. One slow run on a busy computer is noise, so a tool may judge the median of the last few runs.
 
-Example: [`budget.py`](../examples/python/tool/budget.py).
+A change runs the checks of the parts that it touches and of the parts that use them. A file that a test reads, such as a sample of stored data, belongs to the part that reads it. The full run belongs to the main branch.
+
+Example: [`budget.py`](../examples/python/tool/budget.py), and [the checker](reference/checker.md) for a whole project.
 
 ### 18. A check proves that it can fail
 

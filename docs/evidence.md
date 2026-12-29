@@ -198,7 +198,7 @@ Run on 27 December 2026, on one Linux laptop, each tool in a throwaway container
 - **Changed rule.** [Rule 18](rules.md#18-a-check-proves-that-it-can-fail) now asks for a count for each rule of a check, not one total.
 - **Changed rule.** [Rule 2](rules.md#2-a-list-of-what-the-core-may-use) now says that an import list does not see every way out, and that the core renames no import.
 - **Changed rule.** [Rule 17](rules.md#17-each-part-is-checked-alone-with-a-budget) now says that a file which a test reads belongs to the part that reads it.
-- **For [#10](https://github.com/martonpaulo/teseu/issues/10).** The checker can call depguard for Go imports and ast-grep for calls, in any of their languages. It keeps its own count of files for each rule, and its own planted breaks. It does not reuse pytest-testmon as the runner of touched parts.
+- **For [#10](https://github.com/martonpaulo/teseu/issues/10).** The checker can call depguard for Go imports and ast-grep for calls, in any of their languages. It keeps its own count of files for each rule, and its own planted breaks. It does not reuse pytest-testmon as the runner of touched parts. [The checker](reference/checker.md) was then written this way.
 
 ## The proposals of 25 December
 

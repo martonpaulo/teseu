@@ -1,0 +1,68 @@
+"$schema" = "https://raw.githubusercontent.com/martonpaulo/teseu/main/checker/src/teseu/teseu.schema.json"
+version = 1
+
+[[part]]
+name = "core"
+place = "core"
+files = ["core/**"]
+tests = ["tests/test_core.py"]
+allow = ["dataclasses", "datetime"]
+
+[[part.check]]
+run = "python3 -m unittest tests.test_core"
+seconds = 10
+memory_mb = 100
+
+[[part]]
+name = "store"
+place = "edge"
+files = ["edges/json_store.py", "edges/memory_store.py"]
+tests = ["tests/test_store.py"]
+reads = ["samples/**"]
+uses = ["core"]
+
+[[part.check]]
+run = "python3 -m unittest tests.test_store"
+seconds = 10
+memory_mb = 100
+
+[[part]]
+name = "outside"
+place = "edge"
+files = ["edges/__init__.py", "edges/forecast.py", "edges/forecast_standin.py"]
+tests = ["tests/test_forecast.py"]
+uses = ["core"]
+
+[[part.check]]
+run = "python3 -m unittest tests.test_forecast"
+seconds = 20
+memory_mb = 100
+
+[[part]]
+name = "forms"
+place = "form"
+files = ["forms/**"]
+tests = ["tests/__init__.py", "tests/test_forms.py", "tests/test_page.py"]
+uses = ["core"]
+joins = ["forms/command.py", "forms/page.py"]
+
+[[part.check]]
+run = "python3 -m unittest tests.test_forms tests.test_page"
+seconds = 20
+memory_mb = 100
+
+[[outside]]
+name = "The files of the operating system"
+part = "store"
+promised = true
+breaks = "loud"
+version = "Python 3.15.3"
+checked = "2026-12-29"
+
+[[outside]]
+name = "The made-up rain forecast, read over HTTP"
+part = "outside"
+promised = true
+breaks = "loud"
+version = "the made-up answer of the example"
+checked = "2026-12-29"

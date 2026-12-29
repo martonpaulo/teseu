@@ -1,0 +1,61 @@
+"$schema" = "https://raw.githubusercontent.com/martonpaulo/teseu/main/checker/src/teseu/teseu.schema.json"
+version = 1
+
+[[part]]
+name = "core"
+place = "core"
+files = ["core/**"]
+tests = ["tests/extend.test.js", "tests/surface.test.js"]
+reads = ["surface.json"]
+
+[[part.check]]
+run = "node --test tests/extend.test.js tests/surface.test.js"
+seconds = 20
+memory_mb = 300
+
+[[part]]
+name = "dates"
+place = "edge"
+files = ["edges/**"]
+tests = ["tests/probe.test.js"]
+uses = ["core"]
+
+[[part.check]]
+run = "node --test tests/probe.test.js"
+seconds = 20
+memory_mb = 300
+
+[[part]]
+name = "web"
+place = "form"
+files = ["forms/web/**"]
+tests = ["tests/view.test.js"]
+uses = ["core"]
+joins = ["forms/web/main.js"]
+
+[[part.check]]
+run = "node --test tests/view.test.js"
+seconds = 20
+memory_mb = 300
+
+[[part]]
+name = "tool"
+place = "tool"
+files = ["tool/**"]
+uses = ["core"]
+
+[[part.check]]
+run = "node --test tests/surface.test.js"
+seconds = 20
+memory_mb = 300
+
+[[outside]]
+name = "The text of Intl.DateTimeFormat"
+part = "dates"
+promised = false
+breaks = "silent"
+version = "Node 26.15.1 with ICU 78.3"
+checked = "2026-12-29"
+reason = "The exact text comes from the ICU data of the runtime"
+probe = "tests/probe.test.js"
+test = "tests/probe.test.js"

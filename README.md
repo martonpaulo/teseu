@@ -24,11 +24,13 @@ Rules that let a project change its name, database, screens and vendors, one par
 | Use it in your project | [Quick Start](#-quick-start) |
 | Read the rules | [`docs/rules.md`](docs/rules.md) |
 | See them in folders and code | [The reference pages](docs/reference/) and [the examples](examples/) |
+| Check your project | [The checker](docs/reference/checker.md) |
 | Know if they work, and what they cost | [The evidence](docs/evidence.md) |
 
 You get:
 
 - **Rules**, each with its reason and a small example that runs.
+- **[A checker](docs/reference/checker.md)** for the rules that a program can judge. It reads Python, Go, JavaScript and TypeScript.
 - **A skill for Claude Code** that applies only the rules that fit your project, and says which ones do not.
 - **Honest numbers**, also where the rules cost more than they gave.
 
@@ -121,7 +123,7 @@ There is one channel, stable. Until the first tag, the rules page says «Draft 0
 
 - The rules cost more files on the first day, and a small project may never get that back.
 - The numbers come from the projects of one person and from small trials. No hour of work was measured.
-- No tool checks every rule yet. Some rules need a person or an agent to review them.
+- The checker holds only some of the rules. It names the others, and a person or an agent reviews them.
 
 <br />
 

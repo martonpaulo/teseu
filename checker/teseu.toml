@@ -1,0 +1,57 @@
+"$schema" = "https://raw.githubusercontent.com/martonpaulo/teseu/main/checker/src/teseu/teseu.schema.json"
+version = 1
+roots = ["src", "."]
+
+[[part]]
+name = "core"
+place = "core"
+files = ["src/teseu/core/**"]
+tests = ["tests/test_core.py"]
+allow = ["ast", "dataclasses", "posixpath", "re", "statistics"]
+
+[[part.check]]
+run = "python3 -m unittest tests.test_core"
+seconds = 10
+memory_mb = 100
+
+[[part]]
+name = "edges"
+place = "edge"
+files = ["src/teseu/edges/**"]
+tests = ["tests/test_edges.py"]
+uses = ["core"]
+
+[[part.check]]
+run = "python3 -m unittest tests.test_edges"
+seconds = 20
+memory_mb = 150
+
+[[part]]
+name = "command"
+place = "form"
+files = ["src/teseu/__init__.py", "src/teseu/__main__.py", "src/teseu/forms/**", "src/teseu/teseu.schema.json"]
+tests = ["tests/__init__.py", "tests/test_command.py"]
+uses = ["core"]
+joins = ["src/teseu/forms/command.py"]
+
+[[part.check]]
+run = "python3 -m unittest tests.test_command"
+seconds = 60
+memory_mb = 100
+
+[[outside]]
+name = "Git's commands ls-files, diff and merge-base"
+part = "edges"
+promised = true
+breaks = "loud"
+version = "2.98.0"
+checked = "2026-12-29"
+
+[[outside]]
+name = "The operating system's processes and their largest memory"
+part = "edges"
+promised = true
+breaks = "silent"
+test = "tests/test_edges.py"
+version = "Linux 7.3 with Python 3.15.3"
+checked = "2026-12-29"

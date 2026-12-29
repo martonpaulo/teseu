@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/martonpaulo/teseu/main/checker/src/teseu/teseu.schema.json",
+  "title": "teseu.toml, the base file of a project",
+  "type": "object",
+  "required": ["version", "part"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "enum": [1], "description": "the version of this form" },
+    "roots": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "the folders where the names of Python modules start; the folder of this file when absent"
+    },
+    "ignore": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "source files that are not the project's own code, such as generated files"
+    },
+    "part": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/part" } },
+    "outside": { "type": "array", "items": { "$ref": "#/$defs/outside" } },
+    "exception": { "type": "array", "items": { "$ref": "#/$defs/exception" } }
+  },
+  "$defs": {
+    "part": {
+      "type": "object",
+      "required": ["name", "place", "files"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "place": { "enum": ["core", "edge", "form", "tool"], "description": "rule 1" },
+        "files": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "tests": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "the part's tests: a change to one runs the part, and its imports are not judged"
+        },
+        "reads": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "files that are not code and that the part or its tests open, such as samples (rule 17)"
+        },
+        "uses": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "the names of the parts that this one may import"
+        },
+        "joins": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "the files that join the parts, which may import every part that is no tool (rule 4)"
+        },
+        "allow": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "the outside names that a core may import, each one exact (rule 2)"
+        },
+        "check": { "type": "array", "items": { "$ref": "#/$defs/check" } }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": ["run", "seconds", "memory_mb"],
+      "additionalProperties": false,
+      "properties": {
+        "run": { "type": "string", "minLength": 1, "description": "the command, run with no shell" },
+        "in": { "type": "string", "minLength": 1, "description": "the folder it runs in; the folder of this file when absent" },
+        "seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "memory_mb": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "outside": {
+      "type": "object",
+      "required": ["name", "part", "promised", "breaks", "version", "checked"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "part": { "type": "string", "minLength": 1, "description": "the edge that names it" },
+        "promised": { "type": "boolean", "description": "does its owner promise what the project uses?" },
+        "breaks": { "enum": ["loud", "silent"], "description": "if it breaks, does something fail?" },
+        "version": { "type": "string", "minLength": 1, "description": "the version that was checked" },
+        "checked": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "reason": { "type": "string", "minLength": 1, "description": "needed when it is not promised" },
+        "probe": { "type": "string", "minLength": 1, "description": "the file of the probe; needed when it is not promised" },
+        "test": { "type": "string", "minLength": 1, "description": "the file of the test that reads back; needed when it breaks silently" }
+      }
+    },
+    "exception": {
+      "type": "object",
+      "required": ["rule", "file", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "rule": { "enum": [1, 2, 15, 17] },
+        "file": { "type": "string", "minLength": 1, "description": "one path, with no pattern" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -15,7 +15,7 @@
 - Commit policy: commit each coherent task after it is complete and validated.
 - Push policy: push validated commits to `origin/main`.
 - Rule questions: on
-- Gate: `cd examples/go && go test ./... && go run ./tool/checkcore core && cd ../python && python3 -m unittest discover -s tests -t . && cd ../js && node --test tests/`
+- Gate: `bash scripts/gate.sh`
 - Commits: Conventional Commits, one subject each. A commit made for an issue ends with `(#<issue number>)`.
 - Versioning: semantic, from the first tagged release. Until then the rules page says «Draft 0».
 - Skills baseline divergence `glossary` at `7ec7c2e2a3149419e828de7166e1aafdb7dc582e`: no `GLOSSARY.md`; the Words table of [`docs/rules.md`](docs/rules.md#words) is the one glossary, with each word's name in the literature, because the words are part of the product. A second table would copy it.
@@ -28,6 +28,7 @@ Before editing under a path, read the file its row names.
 | :--- | :--- |
 | `docs/rules.md`, `docs/evidence.md` | The Rules section below |
 | `docs/reference/` | [`docs/reference/README.md`](docs/reference/README.md) |
+| `checker/` | [`docs/reference/checker.md`](docs/reference/checker.md) |
 | `examples/` | [`examples/README.md`](examples/README.md) |
 
 ## Rules
