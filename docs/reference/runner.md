@@ -28,6 +28,23 @@ This runs all the checks of the project with version 0.2.0 first. If they pass, 
 
 The new SHA-256 is that of the file that this computer received. Compare it with the one on the page of the release before you commit.
 
+## In a build
+
+**On GitHub**, one line runs the checker, and the project needs only its `teseu.toml`:
+
+```yaml
+- uses: actions/checkout@v7
+  with:
+    fetch-depth: 0
+- uses: martonpaulo/teseu@v0.1.0
+  with:
+    since: ${{ github.event.pull_request.base.sha }}
+```
+
+`since` is empty on a push, and then all parts run. The parts need their own languages, so set those up in earlier steps.
+
+**On another host**, run the runner. [`gitlab-ci.yml`](../../examples/ci/gitlab-ci.yml) is an example for GitLab.
+
 ## The report
 
 ```sh

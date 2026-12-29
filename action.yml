@@ -1,0 +1,27 @@
+# GitHub reads an action from this name at the root of the repository, so rule 7's root holds it.
+name: Teseu parts check
+description: "Check the parts of a project from teseu.toml: what the core may import, only the touched parts, and a budget for each check."
+author: Marton Paulo
+branding:
+  icon: layers
+  color: yellow
+inputs:
+  folder:
+    description: The folder that holds teseu.toml.
+    default: "."
+  since:
+    description: "A branch or commit: run only the parts that changed since it. It needs the whole history (fetch-depth: 0). Empty runs all parts."
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        FOLDER: ${{ inputs.folder }}
+        SINCE: ${{ inputs.since }}
+        ACTION: ${{ github.action_path }}
+      # The checker runs from one file, so the project's own checks see nothing of it.
+      run: |
+        python3 "$ACTION/checker/tool/build_pyz.py" "$RUNNER_TEMP/teseu.pyz"
+        cd "$FOLDER"
+        python3 "$RUNNER_TEMP/teseu.pyz" check ${SINCE:+--since "$SINCE"}

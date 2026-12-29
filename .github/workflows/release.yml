@@ -1,0 +1,42 @@
+name: Release
+# A tag makes one release on GitHub, with the checker as one file and the pin that names it.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: The tag is on main and names the version of the checker
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          test "v$(PYTHONPATH=checker/src python3 -c 'import teseu; print(teseu.__version__)')" = "$TAG"
+      - name: Build the file and its pin
+        run: |
+          mkdir out
+          sum=$(python3 checker/tool/build_pyz.py out/teseu.pyz)
+          printf 'version = "%s"\nurl = "https://github.com/%s/releases/download/%s/teseu.pyz"\nsha256 = "%s"\n' "${TAG#v}" "$GITHUB_REPOSITORY" "$TAG" "$sum" > out/teseu.pin
+          cp checker/runner/teseuw.py out/
+          test "$(python3 out/teseu.pyz --version)" = "teseu ${TAG#v}"
+          (cd checker && python3 ../out/teseu.pyz check)
+      - name: Publish the release
+        run: |
+          awk -v want="## ${TAG#v}" 'index($0, "## ") == 1 { on = ($0 == want); next } on' CHANGELOG.md > notes.md
+          test -s notes.md
+          # An alpha or a beta is a pre-release: GitHub then never shows it as the latest one (rule 13).
+          case "$TAG" in *a[0-9]*|*b[0-9]*|*rc[0-9]*) kind=--prerelease ;; *) kind=--latest ;; esac
+          gh release create "$TAG" out/* --verify-tag --title "$TAG" --notes-file notes.md "$kind"

@@ -1,0 +1,13 @@
+# The checker on GitLab: copy this job to .gitlab-ci.yml, with teseuw.py and teseu.pin at the root of the project.
+# A merge request runs only the touched parts. The default branch runs all of them.
+teseu:
+  image: python:3.14
+  variables:
+    GIT_DEPTH: "0"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      variables:
+        SINCE: $CI_MERGE_REQUEST_DIFF_BASE_SHA
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - python3 teseuw.py check ${SINCE:+--since "$SINCE"}

@@ -28,6 +28,11 @@ jobs:
         run: python3 scripts/header_check.py
       - name: The repository's gate
         run: bash scripts/gate.sh
+      - name: The action, as another project uses it
+        uses: ./
+        with:
+          folder: examples/living
+          since: HEAD~1
       - name: The living example's tests and checks
         working-directory: examples/living
         env:
