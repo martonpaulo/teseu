@@ -32,6 +32,15 @@ function playwright() {
   }
   throw new Error("social-card.sh: the playwright package was not found on PATH");
 }
+// On a busy computer Chromium can miss the frame a screenshot waits for and say "Unable to capture
+// screenshot"; a second try draws it, so the page is tried three times before that error stands (#1858).
+async function screenshot(page, options) {
+  for (let attempt = 1; ; attempt++) {
+    try { return await page.screenshot(options); } catch (error) {
+      if (attempt >= 3 || !/Unable to capture screenshot/.test(error.message || "")) throw error;
+    }
+  }
+}
 const scene = process.env.CARD_SCENE, shot = process.env.CARD_SHOT;
 (async () => {
   const browser = await playwright().chromium.launch();
@@ -86,10 +95,10 @@ const scene = process.env.CARD_SCENE, shot = process.env.CARD_SHOT;
       if (t.out) problems.push(`text runs off the card: ${t.label}`);
       if (t.system) problems.push(`text in ${t.family}, a font the scene does not load as a file: ${t.label}`);
     }
-    if (shot) await page.screenshot({ path: shot });
+    if (shot) await screenshot(page, { path: shot });
     // The ground: the same page drawn with every text transparent, read back pixel by pixel.
     await page.addStyleTag({ content: "*{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}" });
-    const ground = (await page.screenshot()).toString("base64");
+    const ground = (await screenshot(page)).toString("base64");
     const ratios = await page.evaluate(async ({ ground, texts }) => {
       const img = new Image();
       img.src = "data:image/png;base64," + ground;
