@@ -11,10 +11,12 @@
   --keel: #5c3a21;
   --new-plank: #f2b84b;
   --new-plank-soft: rgba(242, 184, 75, 0.3);
+  --pale-wood: #dcc39a;
   --spar: #c9b79a;
   --oar: #c79a6b;
-  --sail: #e9dfca;
-  --seam: #dccfb6;
+  --sail: #d8c9a9;
+  --seam: #c2b08c;
+  --sky: #0b1c2a;
   --sun: #f2ece0;
   --sea-1: #1c4a66;
   --sea-2: #163c54;
@@ -25,8 +27,25 @@
   --sheet-surface: #183b56;
   --install-bg: #2e6d93;
   --install-ink: #f2ece0;
-  --papyrus: #e7d2a0;
-  --papyrus-ink: #2a1b10;
+  --sheet-line: color-mix(in srgb, var(--sheet-ink) 52%, var(--sheet-bg));
+  --card: #14324a;
+  --panel: rgba(236, 228, 210, 0.055);
+  --panel-line: rgba(236, 228, 210, 0.16);
+  --panel-lit: rgba(242, 184, 75, 0.1);
+  --papyrus: #f0dfb4;
+  --papyrus-ink: #1f130a;
+}
+
+/* --- How groups are shown ---------------------------------------------------------------------------
+
+   A group of things is shown by space and by one thin line above it, never by a box around each one.
+   Only a table of numbers has a frame (.trial), so a frame on this page always means «numbers».
+   A row of numbers lights up under the pointer, to help the eye follow it; nothing else answers the
+   pointer unless it does something. */
+.trial {
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius-l);
+  background: var(--panel);
 }
 
 /* --- Choices: radio buttons drawn as pills, so every choice works with no script ---------------- */
@@ -34,12 +53,9 @@
 .install,
 .chooser {
   min-width: 0;
+  margin: 0;
   padding: 0;
   border: 0;
-}
-
-.install {
-  margin: 0;
 }
 
 .choice-input {
@@ -81,20 +97,15 @@
 }
 
 #install-check:checked ~ .choices [for="install-check"],
-#install-claude:checked ~ .choices [for="install-claude"] {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
-}
-
+#install-claude:checked ~ .choices [for="install-claude"],
 #change-name:checked ~ .choices [for="change-name"],
 #change-database:checked ~ .choices [for="change-database"],
 #change-screen:checked ~ .choices [for="change-screen"],
 #change-vendor:checked ~ .choices [for="change-vendor"],
 #change-all:checked ~ .choices [for="change-all"] {
-  border-color: var(--new-plank);
-  background: var(--new-plank);
-  color: #14324a;
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
 }
 
 #install-check:focus-visible ~ .choices [for="install-check"],
@@ -126,15 +137,18 @@
   overflow: hidden;
 }
 
-/* The whole first screen stands on one axis, the one of the ship: the title, the lead, the commands, the
-   button, then the scene. The library's wrappers step aside so their children share the grid. */
+/* The first screen, in one column with one left edge: the title, one sentence, then two groups, then
+   the ship, which is the thing to look at and to press. The first group is the choice of how to install
+   and the command of that choice; the second is the button with its line. The space between two groups
+   is twice the space inside one, so nothing looks glued to its neighbor. The library's wrappers step
+   aside so their children share one grid. */
 .home .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "title" "lead" "install" "get" "scene";
-  justify-items: center;
-  gap: var(--space-m);
-  text-align: center;
+  grid-template-areas: "title" "lead" "install" "get" "scene" "say";
+  justify-items: start;
+  gap: var(--space-l);
+  text-align: left;
 }
 
 .home .hero-head,
@@ -148,37 +162,26 @@
   margin: 0;
 }
 
-.home .hero-get {
-  grid-area: get;
-  justify-items: center;
-  width: auto;
-  text-align: center;
-}
-
 .first-lead {
   grid-area: lead;
-  margin: 0;
+  margin: calc(var(--space-s) * -1) 0 0;
   font-size: var(--text-lg);
   line-height: var(--leading-relaxed);
 }
 
-/* The commands are short, so their box is as wide as a command needs and no wider. */
 .install {
   grid-area: install;
   display: grid;
-  gap: var(--space-xs);
-  width: min(100%, 30rem);
-  text-align: left;
+  gap: var(--space-s);
+  width: 100%;
 }
 
-.install .choices {
-  justify-content: center;
-}
-
+/* The commands of a choice stand side by side, each as wide as it needs. */
 .pane {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   align-content: start;
-  gap: var(--space-2xs);
+  gap: var(--space-s);
 }
 
 .install .command,
@@ -187,12 +190,30 @@
 }
 
 .install .command {
+  width: auto;
+  min-width: 21rem;
+  min-height: 3.375rem;
   background: var(--install-bg);
   color: var(--install-ink);
 }
 
 .install .command .command-action {
   color: inherit;
+}
+
+/* The button and its line share one row, with the line on the middle of the button. */
+.home .hero-get {
+  grid-area: get;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-m);
+  width: auto;
+  text-align: left;
+}
+
+.home .hero-note {
+  margin: 0;
 }
 
 .scene {
@@ -206,6 +227,8 @@
 }
 
 .sc-sun { fill: var(--sun); }
+.sc-sky { fill: var(--sky); }
+.sc-sky-flood { flood-color: var(--sky); }
 .sc-sea-1 { fill: var(--sea-1); }
 .sc-sea-2 { fill: var(--sea-2); }
 .sc-sea-3 { fill: var(--sea-3); }
@@ -214,7 +237,6 @@
 .sc-eye { fill: var(--sail); }
 .sc-hull { fill: var(--wood-dark); }
 .sc-plank { fill: var(--wood); }
-.sc-plank.is-new { fill: var(--new-plank); }
 .sc-blade { fill: var(--oar); }
 .sc-port { fill: #3d2615; }
 .sc-pupil { fill: #14324a; }
@@ -235,12 +257,77 @@
 .sc-steer { stroke-width: 7; }
 .sc-fan { stroke: var(--wood-dark); stroke-width: 5; }
 .sc-keel { stroke: var(--keel); stroke-width: 9; }
+.sc-new,
+.sc-sail-gold { fill: var(--new-plank); }
+.sc-sail-blue { fill: var(--install-bg); }
+.sc-pole,
+.sc-head { fill: var(--wood-dark); }
+.sc-nail { fill: var(--keel); }
+.sc-hit { fill: transparent; }
+
+.sc-curl,
+.sc-neck,
+.sc-edge,
+.sc-stripe,
+.sc-joint,
+.sc-grain,
+.sc-ring-dark {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sc-curl { stroke: var(--new-plank); stroke-width: 7; }
+.sc-neck { stroke: var(--wood-dark); stroke-width: 10; }
+.sc-edge { stroke: var(--sail); stroke-width: 4; }
+.sc-stripe { stroke: var(--wood); stroke-width: 22; stroke-linecap: butt; }
+.sc-joint { stroke: var(--keel); stroke-width: 3; }
+.sc-grain { stroke: var(--keel); stroke-width: 1.6; opacity: 0.7; }
+.sc-ring-dark { stroke: var(--wood-dark); stroke-width: 4; }
 .sc-port-free { stroke: var(--sail); stroke-width: 2.5; stroke-dasharray: 3 3; }
 
-/* Motion without end, so the scene has a control that stops it (site/scripts/ship.js): the sea drifts by
-   whole waves, the ship rocks, and every two seconds one plank drops out for a new one. A new plank is
-   gold, then weathers to the brown of the others before its turn comes again. The script marks the page
-   with .js, so a page with no script, which could not stop the motion, stays still. */
+/* A plank or an oar of another design is of another wood, and keeps it: a new part does not turn into
+   the old one. The four are the dark wood of the hull, the gold of a new plank, a pale wood and blue paint. */
+.sc-piece[data-design="1"] .sc-plank,
+.sc-piece[data-design="1"] .sc-blade { fill: var(--new-plank); }
+.sc-piece[data-design="2"] .sc-plank,
+.sc-piece[data-design="2"] .sc-blade { fill: var(--pale-wood); }
+.sc-piece[data-design="3"] .sc-plank,
+.sc-piece[data-design="3"] .sc-blade { fill: var(--install-bg); }
+.sc-piece[data-design="1"] .sc-oar { stroke: var(--new-plank); }
+.sc-piece[data-design="2"] .sc-oar { stroke: var(--pale-wood); }
+.sc-piece[data-design="3"] .sc-oar { stroke: var(--install-bg); }
+
+/* A part that can be replaced shows one of its designs: the one that data-design names. */
+.sc-swap > .d { display: none; }
+
+.sc-swap[data-design="0"] > .d0,
+.sc-swap[data-design="1"] > .d1,
+.sc-swap[data-design="2"] > .d2,
+.sc-swap[data-design="3"] > .d3 {
+  display: inline;
+}
+
+/* The scene, with a script (site/scripts/ship.js): the reader presses a part and it is replaced by
+   another design, and every few seconds one part is replaced by itself. The new part comes down into
+   its place and stays as it is. The sea drifts by
+   whole waves and the ship rocks. This motion has no end, so the scene has a control that stops it, and
+   it stops by itself when the scene leaves the window. The script marks the page with .js, so a page
+   with no script, which could not stop the motion, stays still. */
+.js .sc-swap {
+  cursor: pointer;
+}
+
+/* The ring is for the keyboard. A press with the pointer leaves no frame around the part. */
+.sc-ctl:focus {
+  outline: none;
+}
+
+.sc-ctl:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
 .js .sc-sea-1 { animation: sea-1 5s linear infinite; }
 .js .sc-sea-2 { animation: sea-2 6.5s linear infinite; }
 .js .sc-sea-3 { animation: sea-3 9s linear infinite; }
@@ -253,13 +340,17 @@
   animation: rock 4.5s ease-in-out infinite alternate;
 }
 
-.js .sc-plank {
-  animation: plank 26s linear infinite;
-  animation-delay: calc(var(--turn) * -2s);
+.sc-swap.is-fresh { animation: arrive 450ms ease-out; }
+
+.motion-paused .scene *,
+.scene-away .scene * {
+  animation-play-state: paused;
 }
 
-.motion-paused .scene * {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .js .sc-swap:hover {
+    filter: brightness(1.14);
+  }
 }
 
 @keyframes sea-1 { to { transform: translateX(-75px); } }
@@ -271,25 +362,41 @@
   to { transform: translateY(2px) rotate(0.5deg); }
 }
 
-@keyframes plank {
-  0% { fill: var(--wood); opacity: 1; transform: translateY(0); }
-  1.7% { fill: var(--wood); opacity: 0; transform: translateY(22px); }
-  1.8% { fill: var(--new-plank); opacity: 0; transform: translateY(-22px); }
-  5% { fill: var(--new-plank); opacity: 1; transform: translateY(0); }
-  22% { fill: var(--new-plank); }
-  50%, 100% { fill: var(--wood); }
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(-20px); }
+}
+
+/* The line of words under the ship, and the control that stops the motion, share one row. The sea of
+   the drawing runs down behind them, so they stand on water and never on a part of the ship. */
+.scene {
+  margin-bottom: calc(var(--space-l) * -1);
+}
+
+.scene-say,
+.motion-toggle {
+  grid-area: say;
+  z-index: 1;
+  align-self: center;
+  margin: var(--space-xs) 0 var(--space-s);
+}
+
+.scene-say {
+  justify-self: start;
+  padding-right: 3.75rem;
+  color: var(--sheet-ink);
+  font-size: 0.9375rem;
+}
+
+.scene-say[hidden] {
+  display: none;
 }
 
 .motion-toggle {
-  grid-area: scene;
-  z-index: 1;
   display: grid;
   place-items: center;
-  align-self: end;
   justify-self: end;
   width: 44px;
   height: 44px;
-  margin: 0 0 var(--space-s);
   padding: 0;
   border: 1.5px solid color-mix(in srgb, var(--sheet-ink) 72%, transparent);
   border-radius: 50%;
@@ -386,7 +493,7 @@
 .sh-plank,
 .sh-blade {
   fill: var(--sheet-bg);
-  stroke: var(--sheet-ink);
+  stroke: var(--sheet-line);
   stroke-width: 2.2;
   stroke-linejoin: round;
   transition: fill 200ms ease-out, stroke 200ms ease-out;
@@ -399,7 +506,7 @@
 .sh-shaft,
 .sh-free {
   fill: none;
-  stroke: var(--sheet-ink);
+  stroke: var(--sheet-line);
   stroke-linecap: round;
 }
 
@@ -410,7 +517,7 @@
 .sh-keel { stroke-width: 6; }
 .sh-shaft { stroke-width: 3; transition: stroke 200ms ease-out; }
 .sh-free { stroke: var(--new-plank); stroke-width: 2.2; stroke-dasharray: 3 3; }
-.sh-port { fill: var(--sheet-ink); }
+.sh-port { fill: var(--sheet-line); }
 
 .sh-plate text,
 .sh-mark text {
@@ -418,29 +525,53 @@
 }
 
 .sh-plate text { fill: var(--sheet-ink); }
-.sh-mark circle { fill: var(--sheet-ink); stroke: var(--sheet-bg); stroke-width: 2.5; }
+.sh-mark circle { fill: var(--sheet-ink); stroke: var(--sheet-bg); stroke-width: 2.5; transition: fill 200ms ease-out; }
 .sh-mark text { fill: var(--sheet-bg); }
 .sh-mark-large { display: none; }
 .sh-mark-large text { font-size: 30px; }
 
-/* The part that a choice replaces turns gold. Nothing else on the sheet is gold. */
+/* The drawing is drawn in a quiet line, so the part that a choice replaces stands out: it turns solid
+   gold, and its number on the drawing and in the legend turns gold too. Nothing else on the sheet is gold. */
 #change-name:checked ~ .sheet-body .sh-plate .sh-line,
 #change-screen:checked ~ .sheet-body .sh-sail .sh-line,
 #change-database:checked ~ .sheet-body .oar-database .sh-blade,
 #change-vendor:checked ~ .sheet-body .oar-vendor .sh-blade,
 #change-all:checked ~ .sheet-body .sh-plank {
-  fill: var(--new-plank-soft);
+  fill: var(--new-plank);
   stroke: var(--new-plank);
 }
 
 #change-database:checked ~ .sheet-body .oar-database .sh-shaft,
 #change-vendor:checked ~ .sheet-body .oar-vendor .sh-shaft {
   stroke: var(--new-plank);
-  stroke-width: 7;
+  stroke-width: 9;
 }
 
 #change-name:checked ~ .sheet-body .sh-plate text {
+  fill: #14324a;
+}
+
+#change-screen:checked ~ .sheet-body .sh-sail .sh-thin {
+  stroke: #14324a;
+}
+
+#change-name:checked ~ .sheet-body .sh-mark-4 circle,
+#change-database:checked ~ .sheet-body .sh-mark-2 circle,
+#change-vendor:checked ~ .sheet-body .sh-mark-2 circle,
+#change-screen:checked ~ .sheet-body .sh-mark-3 circle,
+#change-name:checked ~ .sheet-body .legend li:nth-child(4)::before,
+#change-database:checked ~ .sheet-body .legend li:nth-child(2)::before,
+#change-vendor:checked ~ .sheet-body .legend li:nth-child(2)::before,
+#change-screen:checked ~ .sheet-body .legend li:nth-child(3)::before {
   fill: var(--new-plank);
+  background: var(--new-plank);
+}
+
+#change-name:checked ~ .sheet-body .legend li:nth-child(4) strong,
+#change-database:checked ~ .sheet-body .legend li:nth-child(2) strong,
+#change-vendor:checked ~ .sheet-body .legend li:nth-child(2) strong,
+#change-screen:checked ~ .sheet-body .legend li:nth-child(3) strong {
+  color: var(--new-plank);
 }
 
 .result {
@@ -508,6 +639,32 @@
   display: block;
 }
 
+/* A part that a change replaces chooses that change: its line in the legend is the label of the choice,
+   and the whole line can be pressed. The drawing does the same with a script (site/scripts/ship.js). */
+.legend li {
+  position: relative;
+}
+
+.legend label {
+  cursor: pointer;
+}
+
+.legend label::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--space-3xs) * -1);
+}
+
+.js .sheet-art [data-choose] {
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .legend label:hover strong {
+    text-decoration: underline;
+  }
+}
+
 /* --- The story on papyrus ------------------------------------------------------------------------ */
 
 .section > .story {
@@ -527,10 +684,8 @@
   margin: 0;
   padding: clamp(1.25rem, 3.2vw, 2.75rem);
   background-color: var(--papyrus);
-  background-image:
-    repeating-linear-gradient(0deg, rgba(122, 80, 30, 0.11) 0 1px, transparent 1px 5px),
-    repeating-linear-gradient(90deg, rgba(122, 80, 30, 0.08) 0 2px, transparent 2px 9px);
-  box-shadow: inset 0 0 2.75rem rgba(122, 74, 24, 0.3);
+  background-image: repeating-linear-gradient(0deg, rgba(122, 80, 30, 0.05) 0 1px, transparent 1px 7px);
+  box-shadow: inset 0 0 2.75rem rgba(122, 74, 24, 0.22);
   color: var(--papyrus-ink);
   clip-path: polygon(0.73% 1.29%, 4.5% 1.33%, 9.1% 1.25%, 13.6% 0.12%, 18.2% 0.83%, 22.7% 0.59%, 27.3% 0.74%, 31.8% 0.18%, 36.4% 0.27%, 40.9% 0.62%, 45.5% 0.31%, 50.0% 0.64%, 54.5% 0.03%, 59.1% 0.12%, 63.6% 0.99%, 68.2% 0.59%, 72.7% 0.72%, 77.3% 1.03%, 81.8% 0.50%, 86.4% 0.08%, 90.9% 1.10%, 95.5% 0.82%, 99.44% 0.92%, 99.13% 4.5%, 99.67% 9.1%, 99.32% 13.6%, 99.67% 18.2%, 99.49% 22.7%, 99.41% 27.3%, 99.72% 31.8%, 99.92% 36.4%, 99.57% 40.9%, 99.35% 45.5%, 99.47% 50.0%, 99.60% 54.5%, 99.42% 59.1%, 99.84% 63.6%, 99.84% 68.2%, 99.71% 72.7%, 99.27% 77.3%, 99.82% 81.8%, 99.90% 86.4%, 99.91% 90.9%, 99.96% 95.5%, 99.75% 99.20%, 95.5% 98.85%, 90.9% 99.54%, 86.4% 99.48%, 81.8% 99.60%, 77.3% 99.57%, 72.7% 98.91%, 68.2% 99.23%, 63.6% 99.64%, 59.1% 99.85%, 54.5% 98.90%, 50.0% 99.01%, 45.5% 98.84%, 40.9% 99.67%, 36.4% 99.24%, 31.8% 98.71%, 27.3% 99.17%, 22.7% 98.68%, 18.2% 99.77%, 13.6% 98.63%, 9.1% 99.92%, 4.5% 99.42%, 0.73% 99.97%, 0.62% 95.5%, 0.88% 90.9%, 0.72% 86.4%, 0.85% 81.8%, 0.48% 77.3%, 0.89% 72.7%, 0.67% 68.2%, 0.31% 63.6%, 0.88% 59.1%, 0.34% 54.5%, 0.17% 50.0%, 0.07% 45.5%, 0.42% 40.9%, 0.18% 36.4%, 0.84% 31.8%, 0.86% 27.3%, 0.19% 22.7%, 0.09% 18.2%, 0.48% 13.6%, 0.15% 9.1%, 0.49% 4.5%);
 }
@@ -548,12 +703,36 @@
   margin: 0;
 }
 
+/* The passage has three beats: where the ship was kept, what was done to it, and what people asked.
+   The second is the heart of it and is set large; the first opens with a tall letter. */
 .papyrus blockquote p {
   margin: 0;
   font-family: var(--font-display, inherit);
-  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
-  line-height: 1.55;
+  font-size: 1.125rem;
+  line-height: 1.6;
   text-wrap: pretty;
+}
+
+.papyrus blockquote p + p {
+  margin-top: var(--space-s);
+}
+
+.papyrus .quote-open::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 0;
+  color: #7a4b28;
+  font-size: 3.5em;
+  font-weight: 700;
+  line-height: 0.82;
+}
+
+.papyrus .quote-key {
+  display: block;
+  margin-bottom: var(--space-s);
+  font-size: clamp(1.375rem, 2.1vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
 .papyrus figcaption {
@@ -584,12 +763,43 @@
   line-height: var(--leading-relaxed);
 }
 
+/* The three things that stay are three planks of the ship, in its wood. */
+.stays {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: var(--space-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stays li {
+  padding: var(--space-xs) var(--space-s);
+  border-radius: 4px;
+  background: var(--wood);
+  color: #fff8ec;
+  font-size: var(--text-md);
+  font-weight: var(--weight-strong);
+}
+
+.story-text .source {
+  margin-top: var(--space-m);
+}
+
 /* --- What it gives and what it costs -------------------------------------------------------------- */
 
 .ledger {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-l) var(--column-gap);
+  gap: var(--space-l) 0;
+}
+
+.ledger-col:first-child {
+  padding-right: var(--space-xl);
+}
+
+.ledger-col + .ledger-col {
+  padding-left: var(--space-xl);
+  border-left: 1px solid var(--line);
 }
 
 .ledger-col h3 {
@@ -629,16 +839,13 @@
   line-height: var(--leading-relaxed);
 }
 
-.ledger-col ul,
-.skip,
-.mistakes {
+.ledger-col ul {
   margin: var(--space-s) 0 0;
   padding-left: 1.25em;
   line-height: var(--leading-body);
 }
 
-.ledger-col li + li,
-.skip li + li {
+.ledger-col li + li {
   margin-top: var(--space-xs);
 }
 
@@ -646,7 +853,8 @@
   margin-top: var(--space-s);
 }
 
-/* A heading stays close to its own text, and far from what came before it. */
+/* A heading stays close to its own text, and far from what came before it. Each trial is one card:
+   its name, its table and its note. */
 .section > .steps-table {
   margin-top: var(--space-2xl);
 }
@@ -659,16 +867,15 @@
   margin: var(--space-xs) 0 0;
 }
 
-.steps-table > .table-wrap {
-  margin-top: var(--space-l);
+.trial {
+  margin-top: var(--space-m);
+  padding: var(--space-m);
 }
 
-.steps-table > .source {
-  margin: var(--space-s) 0 0;
-}
-
-.steps-table > .source + .table-wrap {
-  margin-top: var(--space-xl);
+.trial .source {
+  margin: 0;
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--line);
 }
 
 /* --- Charts --------------------------------------------------------------------------------------- */
@@ -714,35 +921,53 @@
 
 /* The labels take the width of the longest one, and every chart starts its bars on the same line. */
 .chart .col-label {
-  width: 22rem;
+  width: 25rem;
 }
 
 .chart tbody th {
-  padding: var(--space-2xs) var(--space-s) var(--space-2xs) 0;
+  padding: var(--space-xs) var(--space-l) var(--space-xs) var(--space-xs);
+  border-radius: var(--radius-s) 0 0 var(--radius-s);
   font-weight: 400;
   text-align: left;
   vertical-align: middle;
 }
 
 .chart td {
-  padding-block: var(--space-2xs);
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) 0;
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
   white-space: nowrap;
   vertical-align: middle;
 }
 
-.bar {
-  display: inline-block;
-  width: calc(var(--v) / var(--max) * 90%);
-  min-width: 3px;
-  height: 0.9em;
-  margin-right: var(--space-2xs);
-  border-radius: 2px;
-  background: var(--wood);
-  vertical-align: -0.1em;
+/* The table reaches a little past the left edge, so the lit ground of a row has room around its label
+   while the labels themselves keep the edge of the page. */
+.chart table {
+  width: calc(100% + var(--space-xs));
+  margin-left: calc(var(--space-xs) * -1);
 }
 
-.chart tbody tr:first-child .bar {
-  background: var(--accent);
+.chart caption {
+  padding-left: var(--space-xs);
+}
+
+/* The row under a pointer lights up, so the eye follows it from the label to the number. */
+@media (hover: hover) and (pointer: fine) {
+  .chart tbody th,
+  .chart td,
+  .bar,
+  .compare tbody tr > * {
+    transition: background-color 150ms ease-out;
+  }
+
+  .chart tbody tr:hover th,
+  .chart tbody tr:hover td,
+  .compare tbody tr:hover > * {
+    background: var(--panel-lit);
+  }
+
+  .chart tbody tr:hover .bar {
+    background: var(--new-plank);
+  }
 }
 
 .chart figcaption,
@@ -754,6 +979,7 @@
 
 .chart figcaption {
   margin-top: var(--space-xs);
+  padding-left: var(--space-xs);
 }
 
 /* --- The tables of every step --------------------------------------------------------------------- */
@@ -766,21 +992,43 @@
   table-layout: fixed;
 }
 
-.compare .col-step { width: 30%; }
-.compare .col-count { width: 7%; }
-.compare .col-result { width: 28%; }
+.compare .col-step { width: 31%; }
+.compare .col-count { width: 7.5%; }
+.compare .col-result { width: 24%; }
+
+.compare caption {
+  padding-bottom: var(--space-s);
+  font-size: var(--text-md);
+}
 
 .compare th,
 .compare td {
-  padding: var(--space-xs) var(--space-s) var(--space-xs) 0;
+  padding: var(--space-xs) var(--space-2xs);
   border-bottom: 1px solid var(--line);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.compare tbody tr:last-child > * {
+  border-bottom: 0;
+  padding-bottom: var(--space-s);
+}
+
+.compare thead tr:first-child th:first-child,
+.compare tbody th {
+  padding-left: 0;
   text-align: left;
-  vertical-align: top;
+}
+
+.compare thead tr:first-child th:last-child,
+.compare td:last-child {
+  padding-left: var(--space-m);
+  text-align: left;
 }
 
 .compare thead th {
   color: var(--secondary);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -789,14 +1037,15 @@
   position: relative;
   border-bottom: 0;
   padding-bottom: var(--space-2xs);
+  color: var(--text);
 }
 
 .compare thead tr:first-child th[colspan]::after {
   content: "";
   position: absolute;
-  right: var(--space-m);
+  right: var(--space-xs);
   bottom: 0;
-  left: 0;
+  left: var(--space-xs);
   height: 1px;
   background: var(--secondary);
 }
@@ -806,7 +1055,16 @@
 }
 
 .compare tbody th {
-  font-weight: 400;
+  font-weight: 500;
+}
+
+/* In each pair the first number is Teseu's and is strong, and the second is the usual layout's. */
+.compare tbody td:nth-child(even):not(:last-child) {
+  font-weight: 700;
+}
+
+.compare tbody td:nth-child(odd):not(:last-child) {
+  color: var(--secondary);
 }
 
 .tag {
@@ -832,48 +1090,49 @@
 
 /* --- The rules and the three places ---------------------------------------------------------------- */
 
-/* One row for each group, as in the start: its name on the left, its rules on the right in two columns. */
+/* Four columns, one for each group, each under one thin line. A column lends its three rows to the
+   grid, so every list starts on one line and every link sits at the foot. */
 .groups {
   display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-s) var(--space-l);
 }
 
 .group {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: start;
-  gap: var(--space-s) var(--column-gap);
-  padding-block: var(--space-m);
-  border-top: 1px solid var(--line);
-}
-
-.group:last-child {
-  border-bottom: 1px solid var(--line);
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: var(--space-s);
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--text);
 }
 
 .group h3 {
   margin: 0;
 }
 
-.group-head .source {
-  margin: var(--space-2xs) 0 0;
-}
-
 .group ol {
-  columns: 2;
-  column-gap: var(--space-xl);
   margin: 0;
   padding-left: 1.75em;
   font-size: 1rem;
   line-height: 1.3;
 }
 
-.group li {
-  padding-bottom: var(--space-xs);
-  break-inside: avoid;
+.group li + li {
+  margin-top: var(--space-xs);
+}
+
+.group .source {
+  align-self: end;
+  margin: 0;
 }
 
 .section > .places {
   margin-top: var(--space-2xl);
+}
+
+.section > .paths-own + p {
+  margin-top: var(--space-l);
 }
 
 .places {
@@ -908,27 +1167,82 @@
 
 /* --- Mistakes, and the start ----------------------------------------------------------------------- */
 
+/* One row for each mistake, as in the start: its name on the left, what exposed it on the right. No line
+   of text runs the width of the page. */
 .mistakes {
   display: grid;
-  gap: var(--space-l);
-  padding-left: 1.5em;
+  padding: 0;
+  list-style: none;
+  counter-reset: mistake;
 }
 
-.mistakes li::marker {
-  font-family: var(--font-display, inherit);
-  font-weight: 600;
+.section > .mistakes {
+  margin-top: var(--space-xl);
+}
+
+.mistakes > li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: var(--space-2xs) var(--column-gap);
+  padding-block: var(--space-m);
+  border-top: 1px solid var(--line);
+  counter-increment: mistake;
+}
+
+.mistakes > li:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
 .mistakes h3 {
+  grid-row: span 2;
   margin: 0;
 }
 
-.mistakes p {
-  margin-top: var(--space-2xs);
+.mistakes h3::before {
+  content: counter(mistake) ". ";
 }
 
-.mistakes p.source {
-  margin-top: var(--space-3xs);
+.mistakes p {
+  grid-column: 2;
+  margin: 0;
+}
+
+/* What exposes the mistake is its own line. */
+.mistakes p > strong:first-child {
+  display: block;
+}
+
+.section > .mistakes + .source {
+  margin-top: var(--space-m);
+}
+
+/* When you do not need it: three columns, each under one thin line. */
+.skip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-m) var(--space-l);
+  padding: 0;
+  list-style: none;
+}
+
+.section > .skip {
+  margin-top: var(--space-xl);
+}
+
+.skip > li {
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--text);
+}
+
+.skip strong {
+  display: block;
+  margin-bottom: var(--space-2xs);
+  font-size: var(--text-md);
+}
+
+.section > .skip + .source {
+  margin-top: var(--space-l);
 }
 
 .paths-own {
@@ -944,6 +1258,10 @@
   border-top: 1px solid var(--line);
 }
 
+.path-own:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
 .path-own h3 {
   margin: 0;
 }
@@ -957,13 +1275,31 @@
   gap: var(--space-2xs);
 }
 
+/* --- The first screen on a wide window ---------------------------------------------------------------- */
+
+@media (min-width: 1000px) {
+  .home .hero {
+    padding-top: var(--space-xl);
+  }
+
+  /* Two lines across the page, where the library's size would take three. */
+  .home .hero h1 {
+    font-size: clamp(3rem, 5.4vw, 5rem);
+  }
+
+  .scene {
+    justify-self: center;
+    width: min(100%, 52rem);
+    margin-top: 0;
+  }
+}
+
 /* --- Narrow screens -------------------------------------------------------------------------------- */
 
 @media (max-width: 820px) {
   .sheet-body,
   .story,
   .places,
-  .group,
   .path-own {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -975,11 +1311,9 @@
 }
 
 @media (max-width: 640px) {
-  /* The phone shows the stern, Theseus and the sail larger; the bow sails off the edge. */
+  /* The phone shows the whole ship, so every part can be pressed. */
   .scene {
-    width: 165%;
-    max-width: none;
-    margin-left: -12%;
+    width: 100%;
   }
 
   .ledger {
@@ -1000,6 +1334,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .install .command {
+    width: 100%;
+    min-width: 0;
+  }
+
   .legend {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1014,8 +1353,17 @@
     width: 52%;
   }
 
-  .group ol {
-    columns: 1;
+  .groups,
+  .skip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mistakes > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mistakes p {
+    grid-column: 1;
   }
 
   .bar {
@@ -1050,10 +1398,16 @@
     border-bottom: 1px solid var(--line);
   }
 
+  .trial {
+    padding: var(--space-s);
+  }
+
   .compare th,
-  .compare td {
+  .compare td,
+  .compare td:last-child {
     padding: 0;
     border: 0;
+    text-align: left;
   }
 
   .compare tbody th,
@@ -1078,8 +1432,12 @@
   .js .sc-sea-2,
   .js .sc-sea-3,
   .js .sc-ship,
-  .js .sc-plank {
+  .sc-swap.is-fresh {
     animation: none;
+  }
+
+  .scene-say {
+    padding-right: 0;
   }
 
   .motion-toggle {

@@ -54,9 +54,10 @@ const CHANGES = [
     rule: "7. Growth adds and does not move" },
 ];
 
+/** The six parts of the sheet. A part that a change replaces names that change, so its number and its line choose it. */
 const LEGEND = [
-  ["Core", "the rules of the product"], ["Edges", "one adapter for each outside thing"], ["Form", "a page, an app, a command, an API"],
-  ["Name", "one value"], ["Keel", "what must not change"], ["Sea", "a database, a vendor, a system"],
+  ["Core", "the rules of the product"], ["Edges", "one adapter for each outside thing", "database"], ["Form", "a page, an app, a command, an API", "screen"],
+  ["Name", "one value", "name"], ["Keel", "what must not change"], ["Sea", "a database, a vendor, a system"],
 ];
 
 // --- Small pieces of markup ----------------------------------------------------------------------
@@ -90,8 +91,7 @@ function theseus() {
       <path d="M${x},374h42M${x},388h42" ${round} stroke="${T.leather}" stroke-width="5"/><rect x="${x - 6}" y="406" width="56" height="13" rx="6.5" fill="${T.leather}"/>
     </g>`;
   const start = 101 + top * 0.6 - jaw * 0.4;
-  return `<ellipse cx="180" cy="420" rx="112" ry="8" fill="#14324a" opacity="0.13"/>
-    <rect x="276" y="112" width="27" height="308" rx="5" fill="${T.gold}"/><path d="M284,138V214M295,250V340M284,310V396" ${round} stroke="${T.gold2}" stroke-width="2.5"/>
+  return `<rect x="276" y="112" width="27" height="308" rx="5" fill="${T.gold}"/><path d="M284,138V214M295,250V340M284,310V396" ${round} stroke="${T.gold2}" stroke-width="2.5"/>
     <path d="M90,206Q170,180 250,206L266,356Q170,372 74,356Z" fill="${T.navy2}"/>
     ${leg(116, -3, 138)}
     ${leg(182, 4, 202)}
@@ -136,64 +136,130 @@ const FREE_PORT = 606;
 function waves(y, rise, step, cls, from, to) {
   let d = `M${from},${y}`;
   for (let x = from; x < to; x += step) d += `q${step / 2},${-rise} ${step},0`;
-  return `<path class="${cls}" d="${d}V600H${from}Z"/>`;
+  return `<path class="${cls}" d="${d}V720H${from}Z"/>`;
 }
 
-/** The turn of each of the thirteen planks in the scene: every two seconds the next one is replaced.
- *  The three that the still drawing shows as new hold turns 1 to 3, so the motion starts from that picture. */
-const TURNS = [8, 2, 5, 11, 6, 1, 12, 0, 9, 4, 3, 7, 10];
+function planks(p) {
+  return STRAKES.map((row) => row.joints.slice(0, -1).map((x, i) =>
+    `<rect class="${p}-plank" x="${x + 3}" y="${row.y}" width="${row.joints[i + 1] - x - 6}" height="32" rx="4"/>`).join("")).join("\n      ");
+}
 
-function planks(p, fresh = []) {
+// --- The scene: every part of the ship can be replaced --------------------------------------------
+//
+// A part that can be replaced is a group with class sc-swap and data-design="0". Its designs are its
+// children d0 to d3; site.css shows the one that data-design names, and site/scripts/ship.js moves to the
+// next one when the reader presses the part, or by itself every few seconds. With no script the scene is
+// the still drawing: every part in its first design, and three planks in their second, the gold one.
+
+const SAIL = "M300,92H580C593,150 591,206 572,252H308C289,206 287,150 300,92Z";
+const SAIL_ROUND = "M298,92H582C584,206 520,268 440,268C360,268 296,206 298,92Z";
+const SAIL_POINT = "M298,92H582L446,272Z";
+const SAIL_TORN = "M300,92H580C592,150 590,200 574,244L540,226L506,252L472,228L438,256L404,230L370,254L336,228L306,246C290,200 288,150 300,92Z";
+
+/** One part with its designs. `hit` is an unseen shape that makes a thin part easy to press. */
+const swap = (name, label, designs, hit = "") =>
+  `<g class="sc-swap sc-ctl" data-part="${name}" data-design="0" data-label="${label}">${hit}
+    ${designs.map((d, i) => `<g class="d d${i}">${d}</g>`).join("\n    ")}
+  </g>`;
+
+/** A plank of the hull: the board, and three ways to have been made. */
+function scenePlanks() {
+  const fresh = [2, 6, 11];
   let n = 0;
-  return STRAKES.map((row) => row.joints.slice(0, -1).map((x, i) => {
+  return STRAKES.map((row) => row.joints.slice(0, -1).map((x0, i) => {
     n += 1;
-    const turn = p === "sc" ? ` style="--turn:${TURNS[n - 1]}"` : "";
-    return `<rect class="${p}-plank${fresh.includes(n) ? " is-new" : ""}"${turn} x="${x + 3}" y="${row.y}" width="${row.joints[i + 1] - x - 6}" height="32" rx="4"/>`;
+    const x = x0 + 3, w = row.joints[i + 1] - x0 - 6, y = row.y, mid = x + w / 2;
+    const nails = (xs) => xs.map((nx) => `<circle class="sc-nail" cx="${nx}" cy="${y + 16}" r="2.8"/>`).join("");
+    return `<g class="sc-swap sc-piece" data-part="plank" data-design="${fresh.includes(n) ? 1 : 0}"><rect class="sc-plank" x="${x}" y="${y}" width="${w}" height="32" rx="4"/>` +
+      `<g class="d d1">${nails([x + 12, x + w - 12])}</g>` +
+      `<g class="d d2"><path class="sc-joint" d="M${mid},${y + 2}V${y + 30}"/>${nails([mid - 10, mid + 10])}</g>` +
+      `<g class="d d3"><path class="sc-grain" d="M${x + 10},${y + 11}H${x + w - 10}M${x + 18},${y + 22}H${x + w - 24}"/></g></g>`;
   }).join("")).join("\n      ");
 }
 
+/** An oar from its port: the shaft, and four blades. It is drawn pointing down and turned to its angle.
+ *  The blades are large, and the wave in front of the ship starts below them, so a new blade is seen. */
+function oar(x, y, length, angle, size = 1) {
+  const at = length - 21 * size, s = (v) => +(v * size).toFixed(1);
+  const blades = [
+    `<path class="sc-blade" d="M${s(-5)},${at}L${s(-7)},${at + s(28)}L${s(2)},${at + s(30)}L${s(5)},${at + s(2)}Z"/>`,
+    `<ellipse class="sc-blade" cx="0" cy="${at + s(15)}" rx="${s(10)}" ry="${s(16)}"/>`,
+    `<path class="sc-blade" d="M0,${at - s(6)}L${s(11)},${at + s(14)}L0,${at + s(34)}L${s(-11)},${at + s(14)}Z"/>`,
+    `<rect class="sc-blade" x="${s(-10)}" y="${at}" width="${s(20)}" height="${s(28)}" rx="${s(3)}"/>`,
+  ];
+  return `<g transform="translate(${x} ${y}) rotate(${angle})"><g class="sc-swap sc-piece" data-part="oar" data-design="0">` +
+    `<path class="sc-oar${size > 1.5 ? " sc-steer" : ""}" d="M0,0V${length}"/>${blades.map((b, i) => `<g class="d d${i}">${b}</g>`).join("")}</g></g>`;
+}
+
 /** The scene of the first screen: the galley at sea with three new planks, and Theseus on deck. The sea runs past both edges.
- *  The ship is one group, so site.css can rock it, and each plank carries its turn to be replaced. */
+ *  Three things keep the figures apart: the moon is a small crescent away from the sail, the sail is a linen
+ *  darker than the tunic of Theseus, and Theseus has a thin line of the sky's color around him. */
 function scene() {
-  const oars = OARS.map(({ x }) => `<path class="sc-oar" d="M${x},352L${x - 40},462"/><path class="sc-blade" d="M${x - 35},448L${x - 46},478L${x - 38},480L${x - 29},451Z"/><circle class="sc-port" cx="${x}" cy="352" r="5"/>`).join("\n    ");
-  return `<svg class="scene" viewBox="0 44 900 476" role="img" aria-label="The galley of Theseus at sea, with three new planks in its hull. Theseus stands on deck and holds the next plank.">
-  <defs><clipPath id="scene-hull"><path d="${HULL}"/></clipPath></defs>
-  <circle class="sc-sun" cx="640" cy="150" r="92"/>
+  const oars = OARS.map(({ x }) => `${oar(x, 352, 117, 20, 1.5)}<circle class="sc-port" cx="${x}" cy="352" r="5"/>`).join("\n    ");
+  const seams = `<path class="sc-seam" d="M370,94C362,150 364,204 372,250M440,94V250M510,94C518,150 516,204 508,250"/>`;
+  const sail = swap("sail", "Replace the sail", [
+    `<path class="sc-sail" d="${SAIL}"/>${seams}`,
+    `<path class="sc-sail-blue" d="${SAIL_POINT}"/><path class="sc-edge" d="M298,92H582L446,272Z"/>`,
+    `<path class="sc-sail" d="${SAIL_TORN}"/><g clip-path="url(#scene-torn)"><path class="sc-stripe" d="M330,80v200M385,80v200M440,80v200M495,80v200M550,80v200"/></g>`,
+    `<path class="sc-sail-gold" d="${SAIL_ROUND}"/><circle class="sc-sail" cx="440" cy="166" r="34"/>`,
+  ]);
+  const mast = swap("mast", "Replace the top of the mast", [
+    `<rect class="sc-spar" x="435" y="60" width="10" height="24" rx="3"/>`,
+    `<rect class="sc-pole" x="434" y="48" width="12" height="36" rx="3"/><path class="sc-new" d="M446,50L502,63L446,78Z"/>`,
+    `<rect class="sc-spar" x="435" y="40" width="10" height="44" rx="3"/><path class="sc-pole" d="M416,50H464L457,76H423Z"/><path class="sc-new" d="M416,50H464V56H416Z"/>`,
+    `<rect class="sc-pole" x="434" y="56" width="12" height="28" rx="3"/><path class="sc-new" d="M440,26L452,44L440,62L428,44Z"/><circle class="sc-sail" cx="440" cy="44" r="5"/>`,
+  ], `<rect class="sc-hit" x="408" y="22" width="100" height="62"/>`);
+  const stern = swap("stern", "Replace the stern post", [
+    `<path class="sc-fan" d="M132,158Q120,140 104,138M139,152Q134,132 122,122M148,154Q150,134 144,120"/>`,
+    `<path class="sc-curl" d="M139,160C122,128 140,92 170,98C192,103 192,132 173,133C161,133 157,121 166,115"/>`,
+    `<path class="sc-neck" d="M140,160C124,132 130,102 152,94C166,90 176,98 174,108"/><circle class="sc-head" cx="172" cy="104" r="11"/><path class="sc-new" d="M180,98L204,106L180,112Z"/><circle class="sc-eye" cx="173" cy="101" r="2.6"/>`,
+    `<path class="sc-sail" d="M138,160C118,132 108,104 114,78C132,94 142,124 143,158Z"/><path class="sc-sail-blue" d="M146,158C146,126 158,100 182,90C182,118 168,142 152,160Z"/>`,
+  ], `<rect class="sc-hit" x="96" y="72" width="112" height="92"/>`);
+  const bow = swap("bow", "Replace the bow", [
+    `<ellipse class="sc-eye" cx="778" cy="330" rx="11" ry="7"/><circle class="sc-pupil" cx="780" cy="330" r="3.4"/>`,
+    `<path class="sc-new" d="M842,366L916,385L842,402Z"/><circle class="sc-eye" cx="778" cy="330" r="6"/><circle class="sc-pupil" cx="779" cy="330" r="2.6"/>`,
+    `<circle class="sc-new" cx="778" cy="328" r="22"/><circle class="sc-ring-dark" cx="778" cy="328" r="14"/><circle class="sc-pupil" cx="778" cy="328" r="4.5"/>`,
+    `<path class="sc-sail" d="M786,248C784,212 802,190 836,184C824,204 816,224 808,250Z"/><ellipse class="sc-eye" cx="778" cy="330" rx="11" ry="7"/><circle class="sc-new" cx="780" cy="330" r="3.8"/>`,
+  ], `<circle class="sc-hit" cx="778" cy="330" r="26"/>`);
+  return `<svg class="scene" viewBox="0 44 900 476" role="group" aria-label="The galley of Theseus at sea, with three new planks in its hull. Theseus stands on deck and holds the next plank.">
+  <defs><clipPath id="scene-hull"><path d="${HULL}"/></clipPath><clipPath id="scene-torn"><path d="${SAIL_TORN}"/></clipPath>
+    <filter id="scene-keyline" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="6" result="grown"/><feFlood class="sc-sky-flood"/><feComposite in2="grown" operator="in" result="line"/><feMerge><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <circle class="sc-sun" cx="772" cy="112" r="42"/><circle class="sc-sky" cx="790" cy="100" r="35"/>
   ${waves(410, 9, 75, "sc-sea-1", -1900, 2800)}
+  ${waves(452, 7, 60, "sc-sea-2", -1900, 2800)}
   <g class="sc-ship">
   <path class="sc-rope" d="M440,66L142,172M440,66L788,244"/>
-  <rect class="sc-spar" x="435" y="60" width="10" height="238" rx="3"/>
-  <path class="sc-sail" d="M300,92H580C593,150 591,206 572,252H308C289,206 287,150 300,92Z"/>
-  <path class="sc-seam" d="M370,94C362,150 364,204 372,250M440,94V250M510,94C518,150 516,204 508,250"/>
+  <rect class="sc-spar" x="435" y="84" width="10" height="214" rx="3"/>
+  ${sail}
   <rect class="sc-spar" x="290" y="84" width="300" height="9" rx="4"/>
-  <path class="sc-oar sc-steer" d="M158,282L124,470"/><path class="sc-blade" d="M131,428L112,486L126,490L140,432Z"/>
-  <g transform="translate(140 114) scale(0.445)">
+  ${mast}
+  ${oar(158, 282, 191, 10.25, 2)}
+  <g transform="translate(140 114) scale(0.445)" filter="url(#scene-keyline)">
     ${theseus()}
   </g>
   <path class="sc-hull" d="${HULL}"/>
-  <g clip-path="url(#scene-hull)">
-      ${planks("sc", [6, 2, 11])}
+  <g class="sc-ctl" data-group="plank" data-label="Replace a plank" clip-path="url(#scene-hull)">
+      ${scenePlanks()}
   </g>
   <rect class="sc-hull" x="150" y="287" width="612" height="10" rx="3"/>
-  <path class="sc-fan" d="M132,158Q120,140 104,138M139,152Q134,132 122,122M148,154Q150,134 144,120"/>
-  <ellipse class="sc-eye" cx="778" cy="330" rx="11" ry="7"/><circle class="sc-pupil" cx="780" cy="330" r="3.4"/>
+  ${stern}
+  ${bow}
   <path class="sc-keel" d="${KEEL}"/>
-  <g>
+  <g class="sc-ctl" data-group="oar" data-label="Replace an oar">
     ${oars}
     <circle class="sc-port-free" cx="${FREE_PORT}" cy="352" r="6.5"/>
   </g>
   </g>
-  ${waves(452, 7, 60, "sc-sea-2", -1900, 2800)}
   ${waves(486, 6, 90, "sc-sea-3", -1900, 2800)}
 </svg>`;
 }
 
 /** The sheet: the same galley as a line drawing, with its six parts numbered. No character, and the plate says «name». */
 function sheet() {
-  const oars = OARS.map(({ x, name }) => `<g class="sh-oar${name}"><path class="sh-shaft" d="M${x},352L${x - 40},462"/><path class="sh-blade" d="M${x - 35},448L${x - 46},478L${x - 38},480L${x - 29},451Z"/><circle class="sh-port" cx="${x}" cy="352" r="5"/></g>`).join("\n    ");
+  const oars = OARS.map(({ x, name }) => `<g class="sh-oar${name}"${name ? ` data-choose="${name.replace(" oar-", "")}"` : ""}><path class="sh-shaft" d="M${x},352L${x - 40},462"/><path class="sh-blade" d="M${x - 35},448L${x - 46},478L${x - 38},480L${x - 29},451Z"/><circle class="sh-port" cx="${x}" cy="352" r="5"/></g>`).join("\n    ");
   const marks = [["core", 452, 316], ["edges", 286, 430], ["form", 440, 166], ["name", 694, 272], ["keel", 560, 424], ["sea", 820, 462]];
   const mark = (size) => marks.map(([, x, y], i) =>
-    `<g class="sh-mark sh-mark-${size}"><circle cx="${x}" cy="${y}" r="${size === "small" ? 15 : 27}"/><text x="${x}" y="${y + (size === "small" ? 6 : 11)}" text-anchor="middle">${i + 1}</text></g>`).join("");
+    `<g class="sh-mark sh-mark-${size} sh-mark-${i + 1}"${LEGEND[i][2] ? ` data-choose="${LEGEND[i][2]}"` : ""}><circle cx="${x}" cy="${y}" r="${size === "small" ? 15 : 27}"/><text x="${x}" y="${y + (size === "small" ? 6 : 11)}" text-anchor="middle">${i + 1}</text></g>`).join("");
   const sea = (y, rise, step) => { let d = `M-30,${y}`; for (let x = -30; x < 930; x += step) d += `q${step / 2},${-rise} ${step},0`; return `<path class="sh-sea" d="${d}"/>`; };
   return `<svg class="sheet-art" viewBox="0 40 900 462" role="img" aria-labelledby="sheet-art-title">
   <title id="sheet-art-title">The galley of thirty oars, side view, with six numbered parts: 1 the hold, 2 the oars, 3 the sail, 4 the plate for the name, 5 the keel, 6 the sea.</title>
@@ -201,12 +267,12 @@ function sheet() {
   ${sea(410, 9, 75)}
   <path class="sh-thin" d="M440,66L142,172M440,66L788,244"/>
   <rect class="sh-line" x="435" y="60" width="10" height="238" rx="3"/>
-  <g class="sh-sail"><path class="sh-line" d="M300,92H580C593,150 591,206 572,252H308C289,206 287,150 300,92Z"/>
+  <g class="sh-sail" data-choose="screen"><path class="sh-line" d="M300,92H580C593,150 591,206 572,252H308C289,206 287,150 300,92Z"/>
     <path class="sh-thin" d="M370,94C362,150 364,204 372,250M440,94V250M510,94C518,150 516,204 508,250"/></g>
   <rect class="sh-line" x="290" y="84" width="300" height="9" rx="4"/>
   <path class="sh-shaft" d="M158,282L124,470"/><path class="sh-blade" d="M131,428L112,486L126,490L140,432Z"/>
   <path class="sh-line" d="${HULL}"/>
-  <g clip-path="url(#sheet-hull)">
+  <g clip-path="url(#sheet-hull)" data-choose="all">
       ${planks("sh")}
   </g>
   <path class="sh-edge" d="${HULL}"/>
@@ -215,7 +281,7 @@ function sheet() {
   <ellipse class="sh-line" cx="778" cy="330" rx="11" ry="7"/><circle class="sh-port" cx="780" cy="330" r="3.4"/>
   <rect class="sh-line sh-hold" x="312" y="302" width="280" height="28" rx="6"/>
   <path class="sh-keel" d="${KEEL}"/>
-  <g class="sh-plate"><rect class="sh-line" x="648" y="303" width="92" height="26" rx="4"/><text x="694" y="321" text-anchor="middle">name</text></g>
+  <g class="sh-plate" data-choose="name"><rect class="sh-line" x="648" y="303" width="92" height="26" rx="4"/><text x="694" y="321" text-anchor="middle">name</text></g>
   <g>
     ${oars}
     <circle class="sh-free" cx="${FREE_PORT}" cy="352" r="6.5"/>
@@ -232,7 +298,11 @@ const radios = (group, items) => items.map(({ id }, i) =>
   `<input class="choice-input" type="radio" name="${group}" id="${group}-${id}" value="${id}"${i ? "" : " checked"}>`).join("\n    ");
 const labels = (group, items) => items.map(({ id, label }) => `<label class="choice" for="${group}-${id}">${label}</label>`).join("\n      ");
 
-const INSTALL = [{ id: "check", label: "Checker" }, { id: "claude", label: "Claude Code" }];
+/** The two ways to install, each with its two commands, so the two choices take the same room. */
+const INSTALL = [
+  { id: "check", label: "Checker", commands: COMMANDS.check },
+  { id: "claude", label: "Claude Code", commands: COMMANDS.claude },
+];
 
 const sceneFragment = () => `<div class="first">
   <p class="first-lead">Teseu is twenty rules for the shape of a software project, with a checker and a skill for Claude.</p>
@@ -242,7 +312,7 @@ const sceneFragment = () => `<div class="first">
       ${labels("install", INSTALL)}
     </div>
     <div class="panes">
-      ${INSTALL.map(({ id }) => `<div class="pane pane-${id}">\n        ${COMMANDS[id].map(command).join("\n        ")}\n      </div>`).join("\n      ")}
+      ${INSTALL.map(({ id, commands }) => `<div class="pane pane-${id}">\n        ${commands.map(command).join("\n        ")}\n      </div>`).join("\n      ")}
     </div>
   </fieldset>
 </div>
@@ -252,6 +322,7 @@ ${scene()}
   <svg class="motion-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
   <span class="visually-hidden">Pause the motion</span>
 </button>
+<p class="scene-say" data-scene-say hidden>Press a part of the ship to replace it. <span data-scene-count></span></p>
 `;
 
 const changeFragment = () => `<section class="section sheet" id="change" aria-labelledby="change-title">
@@ -279,7 +350,9 @@ ${sheet().split("\n").map((line) => "        " + line).join("\n")}
         </div>`).join("\n        ")}
       </div>
       <ol class="legend">
-        ${LEGEND.map(([name, text]) => `<li><span><strong>${name}</strong> ${text}</span></li>`).join("\n        ")}
+        ${LEGEND.map(([name, text, choose]) => choose
+          ? `<li><label for="change-${choose}"><strong>${name}</strong> ${text}</label></li>`
+          : `<li><span><strong>${name}</strong> ${text}</span></li>`).join("\n        ")}
       </ol>
       <p class="visually-hidden" aria-live="polite" data-result-say></p>
     </div>

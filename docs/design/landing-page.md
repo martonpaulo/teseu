@@ -9,7 +9,7 @@ The design record of the landing page: the brief, the options and where the work
 - **Ready:** an audit of the live page, and one board with the directions and the character. The board is a page for the owner, kept outside Git.
 - **Decided on 2026-12-30:** the open sea scene opens the page, and the shipyard drawing with the parts of the ship follows it. The character is in the scene only. The ship carries no made-up product name.
 - **Decided on 2026-12-30, the character:** a Greek sailor with a blue cloak. Of six faces that each changed one thing, the owner took the one that is wider at the jaw and cheeks.
-- **Built on 2026-12-30:** the chosen direction, in `site-source/`. After the owner's first look: one dark scheme, the first screen on one axis, motion in the scene, and the fixes under «The built page».
+- **Built on 2026-12-30:** the chosen direction, in `site-source/`. «The built page» has what the owner's looks at it decided.
 - **Next:** the owner sees the built page again, and it is published on his yes.
 
 ## The brief
@@ -60,23 +60,30 @@ Two rounds failed because the face started from a default oval and the beard was
 
 ## The built page
 
-`scripts/landing_art.mjs` holds the drawings and writes three fragments: the first screen, the sheet with the parts, and the start. `site/styles/site.css` gives the drawings their colors in each theme. The choices are radio buttons, so the page works with no script, and every answer shares one box as tall as the longest.
+`scripts/landing_art.mjs` holds the drawings and writes three fragments: the first screen, the sheet with the parts, and the start. `site/styles/site.css` gives the drawings their colors. The choices are radio buttons, so the page works with no script, and every answer shares one box as tall as the longest.
+
+What the owner's looks at the built page decided, on 2026-12-30:
+
+- **One dark scheme**, because the readers are developers. The site library knows only «system» and «light», so `site-source/site.json` says `"mode": "light"` and carries the dark colors as that one palette, and `site/styles/site.css` sets `color-scheme: dark`. [martonpaulo/workbench#3542](https://github.com/martonpaulo/workbench/issues/3542) asks the library for a dark mode of its own; when it has one, this goes back to plain data.
+- **The first screen** is one column with one left edge: the title, one sentence, the choice of how to install with the two commands of that choice, the button with its line, then the ship across the page. It was chosen from three built options: this one, the words beside the ship, and a bar of commands under the sea. The ship is the thing to look at and to press, so it has the stage. The space between two groups is twice the space inside one: a command 16 px from the button read as glued to it.
+- **Every part of the ship can be replaced.** The reader presses a sail, a mast top, a stern post, a bow, a plank or an oar, and it changes to the next of four designs with shapes of their own; every few seconds one part changes by itself. A new part keeps its design and its color, because a part that turned back into the old color read as the same part. A line under the ship says what to do and counts every replacement. This motion has no end, so a control stops it, and it stops when the scene leaves the window. A reader who asked for less motion, or whose browser runs no script, sees the still drawing with three gold planks.
+- **Three things keep the figures of the scene apart:** the moon is a small crescent away from the sail, the sail is a linen darker than the tunic of Theseus, and Theseus has a thin line of the sky's color around him. A full moon behind a cream sail beside a cream tunic read as one mass.
+- **A group is shown by space and one thin line, never by a box around each thing.** A first pass put the same bordered panel around seven groups, which is a sign of a generated page; only a table of numbers has a frame now. A box has no colored line on one side, and nothing glows.
+- **Only a row of numbers lights up under the pointer.** A panel that lit up and did nothing looked like a button.
+- **On the sheet, the drawing is drawn in a quiet line** and the part that a choice replaces is solid gold; its number on the drawing and in the legend turns gold too. A thin gold outline was not seen. A chosen pill has one look on the whole page.
+- **The story:** the three things that stay are three planks in the wood of the ship, and the passage has three beats, the middle one set large. The papyrus has a calm ground: a grid under small text hurt reading. The passage is upright, because the display face ships no italic file.
+- **A large number shares its line with its unit** («0 core files edited»), because a lone «0» read as a value that did not load.
+- **Each trial is one framed table** with its name and its note. Both tables share their columns, numbers sit in the middle of their column, a header over two columns carries a line as wide as the two, and Teseu's number is the strong one of each pair.
+- **The twenty rules are four columns**, each under one thin line, with the names, the lists and the links on shared lines. The five mistakes and the three ways to start are rows: the name on the left, the rest on the right, so no line of text runs the width of the page.
 
 Exceptions to the shared rule for a first screen, until [martonpaulo/workbench#3535](https://github.com/martonpaulo/workbench/issues/3535) decides it:
 
-- The shared hero takes a title, one button and one line. The sentence that says what Teseu is, and the install commands, are in Teseu's own fragment under them.
+- The shared hero takes a title, one button and one line. The sentence that says what Teseu is, and the install commands, are in Teseu's own fragment, and the page's stylesheet places all of them in one grid, with the commands before the button.
 - The hero's button must be a place on the page, so it says «Read the rules» and goes to the twenty rules. It no longer jumps to the end of the page.
-- The first screen stands on one axis, the one of the ship: the title, the sentence, the commands, then the button with its line, all centered. Two columns left the commands alone on the right, in line with nothing, and a left edge fought the centered ship.
 
 Not done, because the standards say otherwise: the header has no link to a section or to the repository. A header holds the site's own pages, and the footer holds the link to the source.
 
-The site has one scheme, a dark one, because its readers are developers. The site library knows only «system» and «light», so `site-source/site.json` says `"mode": "light"` and carries the dark colors as that one palette, and `site/styles/site.css` sets `color-scheme: dark`. [martonpaulo/workbench#3542](https://github.com/martonpaulo/workbench/issues/3542) asks the library for a dark mode of its own; when it has one, this goes back to plain data.
-
-Motion has no end, so the scene has a control that stops it: the sea drifts, the ship rocks, and every two seconds one plank drops out for a new one. A new plank is gold, then weathers to the brown of the others before its turn comes again. A reader who asked for less motion, or whose browser runs no script, sees the still drawing with three new planks.
-
-A large number shares its line with its unit («0 core files edited»), because a lone «0» read as a value that did not load. The passage on papyrus is upright: the display face ships no italic file, and a slanted upright reads badly. Both tables of steps share one set of column widths, a header over two columns carries a line as wide as the two, and every chart starts its bars on one line. Each group of rules is one row, its name on the left and its rules on the right, as in the start.
-
-The header icon is now a rounded tile with clear corners, at the family's padding, so it shows no square on a ground of another color.
+The header icon is a rounded tile with clear corners, at the family's padding, so it shows no square on a ground of another color.
 
 ## Sources
 

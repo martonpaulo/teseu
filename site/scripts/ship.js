@@ -10,14 +10,82 @@ if (say) {
   });
 }
 
-// The sea and the planks move without end, so the scene has a control that stops them. It shows only here,
-// where it can work: with no script the scene stays still.
-const motion = document.querySelector("[data-motion-toggle]");
-if (motion) {
-  motion.hidden = false;
-  motion.addEventListener("click", () => {
-    const paused = motion.getAttribute("aria-pressed") !== "true";
-    motion.setAttribute("aria-pressed", String(paused));
-    document.documentElement.classList.toggle("motion-paused", paused);
+// On the sheet, a part of the drawing or its number chooses the change that replaces it, as its pill does.
+document.querySelectorAll(".sheet-art [data-choose]").forEach((part) => {
+  part.addEventListener("click", () => {
+    const choice = document.getElementById(`change-${part.dataset.choose}`);
+    choice.checked = true;
+    choice.dispatchEvent(new Event("change", { bubbles: true }));
   });
+});
+
+// The scene of the first screen. Every part of the ship can be replaced: the reader presses it, or waits,
+// and every few seconds one part is replaced by itself. The stylesheet shows the design that data-design
+// names and plays the arrival of a part marked is-fresh. This motion has no end, so a control stops it,
+// and it stops by itself when the scene leaves the window or the reader asked for less motion.
+const scene = document.querySelector(".scene");
+if (scene) {
+  const root = document.documentElement;
+  const parts = [...scene.querySelectorAll(".sc-swap")];
+  let replaced = scene.querySelectorAll('.sc-swap:not([data-design="0"])').length;
+  const count = document.querySelector("[data-scene-count]");
+  const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const say = () => {
+    // Every replacement counts, the reader's and the scene's own. Past the number of parts, the old question.
+    if (count) count.textContent = `${replaced} parts replaced so far.${replaced >= parts.length ? " Is it the same ship?" : ""}`;
+  };
+  const replace = (part) => {
+    part.dataset.design = String((Number(part.dataset.design) + 1) % 4);
+    part.classList.remove("is-fresh");
+    part.getBoundingClientRect(); // The browser forgets the last arrival, so this one plays.
+    part.classList.add("is-fresh");
+    replaced += 1;
+    say();
+  };
+
+  // A press with the pointer replaces a part and does not move the keyboard focus to it.
+  scene.addEventListener("mousedown", (event) => event.preventDefault());
+  scene.addEventListener("click", (event) => {
+    const part = event.target.closest(".sc-swap");
+    if (part) replace(part);
+  });
+
+  // Six stops for the keyboard: the sail, the mast, the stern post, the bow, the planks and the oars.
+  scene.querySelectorAll(".sc-ctl").forEach((control) => {
+    const own = control.matches(".sc-swap") ? [control] : [...control.querySelectorAll(".sc-swap")];
+    let next = 0;
+    control.setAttribute("role", "button");
+    control.setAttribute("tabindex", "0");
+    control.setAttribute("aria-label", control.dataset.label);
+    control.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      replace(own[next++ % own.length]);
+    });
+  });
+
+  const words = document.querySelector("[data-scene-say]");
+  if (words) words.hidden = false;
+  say();
+
+  const motion = document.querySelector("[data-motion-toggle]");
+  if (motion) {
+    motion.hidden = false;
+    motion.addEventListener("click", () => {
+      const paused = motion.getAttribute("aria-pressed") !== "true";
+      motion.setAttribute("aria-pressed", String(paused));
+      root.classList.toggle("motion-paused", paused);
+    });
+  }
+
+  let inWindow = true;
+  new IntersectionObserver(([entry]) => {
+    inWindow = entry.isIntersecting;
+    root.classList.toggle("scene-away", !inWindow);
+  }).observe(scene);
+  setInterval(() => {
+    if (inWindow && !document.hidden && !lessMotion.matches && !root.classList.contains("motion-paused")) {
+      replace(parts[Math.floor(Math.random() * parts.length)]);
+    }
+  }, 2400);
 }

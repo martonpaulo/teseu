@@ -109,19 +109,30 @@
             </div>
           </fieldset>
         </div>
-        <svg class="scene" viewBox="0 44 900 476" role="img" aria-label="The galley of Theseus at sea, with three new planks in its hull. Theseus stands on deck and holds the next plank.">
-          <defs><clipPath id="scene-hull"><path d="M132,296H770L778,246Q790,234 801,246L797,318Q813,356 864,380L812,399Q790,405 760,409C600,433 300,433 196,411C150,399 112,356 100,296C92,246 100,196 127,160Q141,146 153,160C134,196 126,250 132,296Z"/></clipPath></defs>
-          <circle class="sc-sun" cx="640" cy="150" r="92"/>
-          <path class="sc-sea-1" d="M-1900,410q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0V600H-1900Z"/>
+        <svg class="scene" viewBox="0 44 900 476" role="group" aria-label="The galley of Theseus at sea, with three new planks in its hull. Theseus stands on deck and holds the next plank.">
+          <defs><clipPath id="scene-hull"><path d="M132,296H770L778,246Q790,234 801,246L797,318Q813,356 864,380L812,399Q790,405 760,409C600,433 300,433 196,411C150,399 112,356 100,296C92,246 100,196 127,160Q141,146 153,160C134,196 126,250 132,296Z"/></clipPath><clipPath id="scene-torn"><path d="M300,92H580C592,150 590,200 574,244L540,226L506,252L472,228L438,256L404,230L370,254L336,228L306,246C290,200 288,150 300,92Z"/></clipPath>
+            <filter id="scene-keyline" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="6" result="grown"/><feFlood class="sc-sky-flood"/><feComposite in2="grown" operator="in" result="line"/><feMerge><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <circle class="sc-sun" cx="772" cy="112" r="42"/><circle class="sc-sky" cx="790" cy="100" r="35"/>
+          <path class="sc-sea-1" d="M-1900,410q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0V720H-1900Z"/>
+          <path class="sc-sea-2" d="M-1900,452q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0V720H-1900Z"/>
           <g class="sc-ship">
           <path class="sc-rope" d="M440,66L142,172M440,66L788,244"/>
-          <rect class="sc-spar" x="435" y="60" width="10" height="238" rx="3"/>
-          <path class="sc-sail" d="M300,92H580C593,150 591,206 572,252H308C289,206 287,150 300,92Z"/>
-          <path class="sc-seam" d="M370,94C362,150 364,204 372,250M440,94V250M510,94C518,150 516,204 508,250"/>
+          <rect class="sc-spar" x="435" y="84" width="10" height="214" rx="3"/>
+          <g class="sc-swap sc-ctl" data-part="sail" data-design="0" data-label="Replace the sail">
+            <g class="d d0"><path class="sc-sail" d="M300,92H580C593,150 591,206 572,252H308C289,206 287,150 300,92Z"/><path class="sc-seam" d="M370,94C362,150 364,204 372,250M440,94V250M510,94C518,150 516,204 508,250"/></g>
+            <g class="d d1"><path class="sc-sail-blue" d="M298,92H582L446,272Z"/><path class="sc-edge" d="M298,92H582L446,272Z"/></g>
+            <g class="d d2"><path class="sc-sail" d="M300,92H580C592,150 590,200 574,244L540,226L506,252L472,228L438,256L404,230L370,254L336,228L306,246C290,200 288,150 300,92Z"/><g clip-path="url(#scene-torn)"><path class="sc-stripe" d="M330,80v200M385,80v200M440,80v200M495,80v200M550,80v200"/></g></g>
+            <g class="d d3"><path class="sc-sail-gold" d="M298,92H582C584,206 520,268 440,268C360,268 296,206 298,92Z"/><circle class="sc-sail" cx="440" cy="166" r="34"/></g>
+          </g>
           <rect class="sc-spar" x="290" y="84" width="300" height="9" rx="4"/>
-          <path class="sc-oar sc-steer" d="M158,282L124,470"/><path class="sc-blade" d="M131,428L112,486L126,490L140,432Z"/>
-          <g transform="translate(140 114) scale(0.445)">
-            <ellipse cx="180" cy="420" rx="112" ry="8" fill="#14324a" opacity="0.13"/>
+          <g class="sc-swap sc-ctl" data-part="mast" data-design="0" data-label="Replace the top of the mast"><rect class="sc-hit" x="408" y="22" width="100" height="62"/>
+            <g class="d d0"><rect class="sc-spar" x="435" y="60" width="10" height="24" rx="3"/></g>
+            <g class="d d1"><rect class="sc-pole" x="434" y="48" width="12" height="36" rx="3"/><path class="sc-new" d="M446,50L502,63L446,78Z"/></g>
+            <g class="d d2"><rect class="sc-spar" x="435" y="40" width="10" height="44" rx="3"/><path class="sc-pole" d="M416,50H464L457,76H423Z"/><path class="sc-new" d="M416,50H464V56H416Z"/></g>
+            <g class="d d3"><rect class="sc-pole" x="434" y="56" width="12" height="28" rx="3"/><path class="sc-new" d="M440,26L452,44L440,62L428,44Z"/><circle class="sc-sail" cx="440" cy="44" r="5"/></g>
+          </g>
+          <g transform="translate(158 282) rotate(10.25)"><g class="sc-swap sc-piece" data-part="oar" data-design="0"><path class="sc-oar sc-steer" d="M0,0V191"/><g class="d d0"><path class="sc-blade" d="M-10,149L-14,205L4,209L10,153Z"/></g><g class="d d1"><ellipse class="sc-blade" cx="0" cy="179" rx="20" ry="32"/></g><g class="d d2"><path class="sc-blade" d="M0,137L22,177L0,217L-22,177Z"/></g><g class="d d3"><rect class="sc-blade" x="-20" y="149" width="40" height="56" rx="6"/></g></g></g>
+          <g transform="translate(140 114) scale(0.445)" filter="url(#scene-keyline)">
             <rect x="276" y="112" width="27" height="308" rx="5" fill="#f2b84b"/><path d="M284,138V214M295,250V340M284,310V396" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#d99a2e" stroke-width="2.5"/>
             <path d="M90,206Q170,180 250,206L266,356Q170,372 74,356Z" fill="#173d57"/>
             <g transform="rotate(-3 138 340)">
@@ -157,35 +168,45 @@
             <path d="M165,105Q170,99 175,105M113,106L106,102M227,106L234,102" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#17171c" stroke-width="3.6"/>
           </g>
           <path class="sc-hull" d="M132,296H770L778,246Q790,234 801,246L797,318Q813,356 864,380L812,399Q790,405 760,409C600,433 300,433 196,411C150,399 112,356 100,296C92,246 100,196 127,160Q141,146 153,160C134,196 126,250 132,296Z"/>
-          <g clip-path="url(#scene-hull)">
-              <rect class="sc-plank" style="--turn:8" x="99" y="300" width="188" height="32" rx="4"/><rect class="sc-plank is-new" style="--turn:2" x="293" y="300" width="322" height="32" rx="4"/><rect class="sc-plank" style="--turn:5" x="621" y="300" width="136" height="32" rx="4"/><rect class="sc-plank" style="--turn:11" x="763" y="300" width="104" height="32" rx="4"/>
-              <rect class="sc-plank" style="--turn:6" x="99" y="336" width="102" height="32" rx="4"/><rect class="sc-plank is-new" style="--turn:1" x="207" y="336" width="174" height="32" rx="4"/><rect class="sc-plank" style="--turn:12" x="387" y="336" width="176" height="32" rx="4"/><rect class="sc-plank" style="--turn:0" x="569" y="336" width="162" height="32" rx="4"/><rect class="sc-plank" style="--turn:9" x="737" y="336" width="130" height="32" rx="4"/>
-              <rect class="sc-plank" style="--turn:4" x="123" y="372" width="204" height="32" rx="4"/><rect class="sc-plank is-new" style="--turn:3" x="333" y="372" width="184" height="32" rx="4"/><rect class="sc-plank" style="--turn:7" x="523" y="372" width="168" height="32" rx="4"/><rect class="sc-plank" style="--turn:10" x="697" y="372" width="170" height="32" rx="4"/>
+          <g class="sc-ctl" data-group="plank" data-label="Replace a plank" clip-path="url(#scene-hull)">
+              <g class="sc-swap sc-piece" data-part="plank" data-design="0"><rect class="sc-plank" x="99" y="300" width="188" height="32" rx="4"/><g class="d d1"><circle class="sc-nail" cx="111" cy="316" r="2.8"/><circle class="sc-nail" cx="275" cy="316" r="2.8"/></g><g class="d d2"><path class="sc-joint" d="M193,302V330"/><circle class="sc-nail" cx="183" cy="316" r="2.8"/><circle class="sc-nail" cx="203" cy="316" r="2.8"/></g><g class="d d3"><path class="sc-grain" d="M109,311H277M117,322H263"/></g></g><g class="sc-swap sc-piece" data-part="plank" data-design="1"><rect class="sc-plank" x="293" y="300" width="322" height="32" rx="4"/><g class="d d1"><circle class="sc-nail" cx="305" cy="316" r="2.8"/><circle class="sc-nail" cx="603" cy="316" r="2.8"/></g><g class="d d2"><path class="sc-joint" d="M454,302V330"/><circle class="sc-nail" cx="444" cy="316" r="2.8"/><circle class="sc-nail" cx="464" cy="316" r="2.8"/></g><g class="d d3"><path class="sc-grain" d="M303,311H605M311,322H591"/></g></g><g class="sc-swap sc-piece" data-part="plank" data-design="0"><rect class="sc-plank" x="621" y="300" width="136" height="32" rx="4"/><g class="d d1"><circle class="sc-nail" cx="633" cy="316" r="2.8"/><circle class="sc-nail" cx="745" cy="316" r="2.8"/></g><g class="d d2"><path class="sc-joint" d="M689,302V330"/><circle class="sc-nail" cx="679" cy="316" r="2.8"/><circle class="sc-nail" cx="699" cy="316" r="2.8"/></g><g class="d d3"><path class="sc-grain" d="M631,311H747M639,322H733"/></g></g><g class="sc-swap sc-piece" data-part="plank" data-design="0"><rect class="sc-plank" x="763" y="300" width="104" height="32" rx="4"/><g class="d d1"><circle class="sc-nail" cx="775" cy="316" r="2.8"/><circle class="sc-nail" cx="855" cy="316" r="2.8"/></g><g class="d d2"><path class="sc-joint" d="M815,302V330"/><circle class="sc-nail" cx="805" cy="316" r="2.8"/><circle class="sc-nail" cx="825" cy="316" r="2.8"/></g><g class="d d3"><path class="sc-grain" d="M773,311H857M781,322H843"/></g></g>
+              <g class="sc-swap sc-piece" data-part="plank" data-design="0"><rect class="sc-plank" x="99" y="336" width="102" height="32" rx="4"/><g class="d d1"><circle class="sc-nail" cx="111" cy="352" r="2.8"/><circle class="sc-nail" cx="189" cy="352" r="2.8"/></g><g class="d d2"><path class="sc-joint" d="M150,338V366"/><circle class="sc-nail" cx="140" cy="352" r="2.8"/><circle class="sc-nail" cx="160" cy="352" r="2.8"/></g><g class="d d3"><path class="sc-grain" d="M109,347H191M117,358H177"/></g></g><g class="sc-swap sc-piece" data-part="plank" data-design="1"><rect class="sc-plank" x="207" y="336" width="174" height="32" rx="4"/><g class="d d1"><circle class="sc-nail" cx="219" cy="352" r="2.8"/><circle class="sc-nail" cx="369" cy="352" r="2.8"/></g><g class="d d2"><path class="sc-joint" d="M294,338V366"/><circle class="sc-nail" cx="284" cy="352" r="2.8"/><circle class="sc-nail" cx="304" cy="352" r="2.8"/></g><g class="d d3"><path class="sc-grain" d="M217,347H371M225,358H357"/></g></g><g class="sc-swap sc-piece" data-part="plank" data-design="0"><rect class="sc-plank" x="387" y="336" width="176" height="32" rx="4"/><g class="d d1"><circle class="sc-nail" cx="399" cy="352" r="2.8"/><circle class="sc-nail" cx="551" cy="352" r="2.8"/></g><g class="d d2"><path class="sc-joint" d="M475,338V366"/><circle class="sc-nail" cx="465" cy="352" r="2.8"/><circle class="sc-nail" cx="485" cy="352" r="2.8"/></g><g class="d d3"><path class="sc-grain" d="M397,347H553M405,358H539"/></g></g><g class="sc-swap sc-piece" data-part="plank" data-design="0"><rect class="sc-plank" x="569" y="336" width="162" height="32" rx="4"/><g class="d d1"><circle class="sc-nail" cx="581" cy="352" r="2.8"/><circle class="sc-nail" cx="719" cy="352" r="2.8"/></g><g class="d d2"><path class="sc-joint" d="M650,338V366"/><circle class="sc-nail" cx="640" cy="352" r="2.8"/><circle class="sc-nail" cx="660" cy="352" r="2.8"/></g><g class="d d3"><path class="sc-grain" d="M579,347H721M587,358H707"/></g></g><g class="sc-swap sc-piece" data-part="plank" data-design="0"><rect class="sc-plank" x="737" y="336" width="130" height="32" rx="4"/><g class="d d1"><circle class="sc-nail" cx="749" cy="352" r="2.8"/><circle class="sc-nail" cx="855" cy="352" r="2.8"/></g><g class="d d2"><path class="sc-joint" d="M802,338V366"/><circle class="sc-nail" cx="792" cy="352" r="2.8"/><circle class="sc-nail" cx="812" cy="352" r="2.8"/></g><g class="d d3"><path class="sc-grain" d="M747,347H857M755,358H843"/></g></g>
+              <g class="sc-swap sc-piece" data-part="plank" data-design="0"><rect class="sc-plank" x="123" y="372" width="204" height="32" rx="4"/><g class="d d1"><circle class="sc-nail" cx="135" cy="388" r="2.8"/><circle class="sc-nail" cx="315" cy="388" r="2.8"/></g><g class="d d2"><path class="sc-joint" d="M225,374V402"/><circle class="sc-nail" cx="215" cy="388" r="2.8"/><circle class="sc-nail" cx="235" cy="388" r="2.8"/></g><g class="d d3"><path class="sc-grain" d="M133,383H317M141,394H303"/></g></g><g class="sc-swap sc-piece" data-part="plank" data-design="1"><rect class="sc-plank" x="333" y="372" width="184" height="32" rx="4"/><g class="d d1"><circle class="sc-nail" cx="345" cy="388" r="2.8"/><circle class="sc-nail" cx="505" cy="388" r="2.8"/></g><g class="d d2"><path class="sc-joint" d="M425,374V402"/><circle class="sc-nail" cx="415" cy="388" r="2.8"/><circle class="sc-nail" cx="435" cy="388" r="2.8"/></g><g class="d d3"><path class="sc-grain" d="M343,383H507M351,394H493"/></g></g><g class="sc-swap sc-piece" data-part="plank" data-design="0"><rect class="sc-plank" x="523" y="372" width="168" height="32" rx="4"/><g class="d d1"><circle class="sc-nail" cx="535" cy="388" r="2.8"/><circle class="sc-nail" cx="679" cy="388" r="2.8"/></g><g class="d d2"><path class="sc-joint" d="M607,374V402"/><circle class="sc-nail" cx="597" cy="388" r="2.8"/><circle class="sc-nail" cx="617" cy="388" r="2.8"/></g><g class="d d3"><path class="sc-grain" d="M533,383H681M541,394H667"/></g></g><g class="sc-swap sc-piece" data-part="plank" data-design="0"><rect class="sc-plank" x="697" y="372" width="170" height="32" rx="4"/><g class="d d1"><circle class="sc-nail" cx="709" cy="388" r="2.8"/><circle class="sc-nail" cx="855" cy="388" r="2.8"/></g><g class="d d2"><path class="sc-joint" d="M782,374V402"/><circle class="sc-nail" cx="772" cy="388" r="2.8"/><circle class="sc-nail" cx="792" cy="388" r="2.8"/></g><g class="d d3"><path class="sc-grain" d="M707,383H857M715,394H843"/></g></g>
           </g>
           <rect class="sc-hull" x="150" y="287" width="612" height="10" rx="3"/>
-          <path class="sc-fan" d="M132,158Q120,140 104,138M139,152Q134,132 122,122M148,154Q150,134 144,120"/>
-          <ellipse class="sc-eye" cx="778" cy="330" rx="11" ry="7"/><circle class="sc-pupil" cx="780" cy="330" r="3.4"/>
+          <g class="sc-swap sc-ctl" data-part="stern" data-design="0" data-label="Replace the stern post"><rect class="sc-hit" x="96" y="72" width="112" height="92"/>
+            <g class="d d0"><path class="sc-fan" d="M132,158Q120,140 104,138M139,152Q134,132 122,122M148,154Q150,134 144,120"/></g>
+            <g class="d d1"><path class="sc-curl" d="M139,160C122,128 140,92 170,98C192,103 192,132 173,133C161,133 157,121 166,115"/></g>
+            <g class="d d2"><path class="sc-neck" d="M140,160C124,132 130,102 152,94C166,90 176,98 174,108"/><circle class="sc-head" cx="172" cy="104" r="11"/><path class="sc-new" d="M180,98L204,106L180,112Z"/><circle class="sc-eye" cx="173" cy="101" r="2.6"/></g>
+            <g class="d d3"><path class="sc-sail" d="M138,160C118,132 108,104 114,78C132,94 142,124 143,158Z"/><path class="sc-sail-blue" d="M146,158C146,126 158,100 182,90C182,118 168,142 152,160Z"/></g>
+          </g>
+          <g class="sc-swap sc-ctl" data-part="bow" data-design="0" data-label="Replace the bow"><circle class="sc-hit" cx="778" cy="330" r="26"/>
+            <g class="d d0"><ellipse class="sc-eye" cx="778" cy="330" rx="11" ry="7"/><circle class="sc-pupil" cx="780" cy="330" r="3.4"/></g>
+            <g class="d d1"><path class="sc-new" d="M842,366L916,385L842,402Z"/><circle class="sc-eye" cx="778" cy="330" r="6"/><circle class="sc-pupil" cx="779" cy="330" r="2.6"/></g>
+            <g class="d d2"><circle class="sc-new" cx="778" cy="328" r="22"/><circle class="sc-ring-dark" cx="778" cy="328" r="14"/><circle class="sc-pupil" cx="778" cy="328" r="4.5"/></g>
+            <g class="d d3"><path class="sc-sail" d="M786,248C784,212 802,190 836,184C824,204 816,224 808,250Z"/><ellipse class="sc-eye" cx="778" cy="330" rx="11" ry="7"/><circle class="sc-new" cx="780" cy="330" r="3.8"/></g>
+          </g>
           <path class="sc-keel" d="M100,296C112,356 150,399 196,411C300,433 600,433 760,409Q790,405 812,399L864,380"/>
-          <g>
-            <path class="sc-oar" d="M206,352L166,462"/><path class="sc-blade" d="M171,448L160,478L168,480L177,451Z"/><circle class="sc-port" cx="206" cy="352" r="5"/>
-            <path class="sc-oar" d="M256,352L216,462"/><path class="sc-blade" d="M221,448L210,478L218,480L227,451Z"/><circle class="sc-port" cx="256" cy="352" r="5"/>
-            <path class="sc-oar" d="M306,352L266,462"/><path class="sc-blade" d="M271,448L260,478L268,480L277,451Z"/><circle class="sc-port" cx="306" cy="352" r="5"/>
-            <path class="sc-oar" d="M356,352L316,462"/><path class="sc-blade" d="M321,448L310,478L318,480L327,451Z"/><circle class="sc-port" cx="356" cy="352" r="5"/>
-            <path class="sc-oar" d="M406,352L366,462"/><path class="sc-blade" d="M371,448L360,478L368,480L377,451Z"/><circle class="sc-port" cx="406" cy="352" r="5"/>
-            <path class="sc-oar" d="M456,352L416,462"/><path class="sc-blade" d="M421,448L410,478L418,480L427,451Z"/><circle class="sc-port" cx="456" cy="352" r="5"/>
-            <path class="sc-oar" d="M506,352L466,462"/><path class="sc-blade" d="M471,448L460,478L468,480L477,451Z"/><circle class="sc-port" cx="506" cy="352" r="5"/>
-            <path class="sc-oar" d="M556,352L516,462"/><path class="sc-blade" d="M521,448L510,478L518,480L527,451Z"/><circle class="sc-port" cx="556" cy="352" r="5"/>
+          <g class="sc-ctl" data-group="oar" data-label="Replace an oar">
+            <g transform="translate(206 352) rotate(20)"><g class="sc-swap sc-piece" data-part="oar" data-design="0"><path class="sc-oar" d="M0,0V117"/><g class="d d0"><path class="sc-blade" d="M-7.5,85.5L-10.5,127.5L3,130.5L7.5,88.5Z"/></g><g class="d d1"><ellipse class="sc-blade" cx="0" cy="108" rx="15" ry="24"/></g><g class="d d2"><path class="sc-blade" d="M0,76.5L16.5,106.5L0,136.5L-16.5,106.5Z"/></g><g class="d d3"><rect class="sc-blade" x="-15" y="85.5" width="30" height="42" rx="4.5"/></g></g></g><circle class="sc-port" cx="206" cy="352" r="5"/>
+            <g transform="translate(256 352) rotate(20)"><g class="sc-swap sc-piece" data-part="oar" data-design="0"><path class="sc-oar" d="M0,0V117"/><g class="d d0"><path class="sc-blade" d="M-7.5,85.5L-10.5,127.5L3,130.5L7.5,88.5Z"/></g><g class="d d1"><ellipse class="sc-blade" cx="0" cy="108" rx="15" ry="24"/></g><g class="d d2"><path class="sc-blade" d="M0,76.5L16.5,106.5L0,136.5L-16.5,106.5Z"/></g><g class="d d3"><rect class="sc-blade" x="-15" y="85.5" width="30" height="42" rx="4.5"/></g></g></g><circle class="sc-port" cx="256" cy="352" r="5"/>
+            <g transform="translate(306 352) rotate(20)"><g class="sc-swap sc-piece" data-part="oar" data-design="0"><path class="sc-oar" d="M0,0V117"/><g class="d d0"><path class="sc-blade" d="M-7.5,85.5L-10.5,127.5L3,130.5L7.5,88.5Z"/></g><g class="d d1"><ellipse class="sc-blade" cx="0" cy="108" rx="15" ry="24"/></g><g class="d d2"><path class="sc-blade" d="M0,76.5L16.5,106.5L0,136.5L-16.5,106.5Z"/></g><g class="d d3"><rect class="sc-blade" x="-15" y="85.5" width="30" height="42" rx="4.5"/></g></g></g><circle class="sc-port" cx="306" cy="352" r="5"/>
+            <g transform="translate(356 352) rotate(20)"><g class="sc-swap sc-piece" data-part="oar" data-design="0"><path class="sc-oar" d="M0,0V117"/><g class="d d0"><path class="sc-blade" d="M-7.5,85.5L-10.5,127.5L3,130.5L7.5,88.5Z"/></g><g class="d d1"><ellipse class="sc-blade" cx="0" cy="108" rx="15" ry="24"/></g><g class="d d2"><path class="sc-blade" d="M0,76.5L16.5,106.5L0,136.5L-16.5,106.5Z"/></g><g class="d d3"><rect class="sc-blade" x="-15" y="85.5" width="30" height="42" rx="4.5"/></g></g></g><circle class="sc-port" cx="356" cy="352" r="5"/>
+            <g transform="translate(406 352) rotate(20)"><g class="sc-swap sc-piece" data-part="oar" data-design="0"><path class="sc-oar" d="M0,0V117"/><g class="d d0"><path class="sc-blade" d="M-7.5,85.5L-10.5,127.5L3,130.5L7.5,88.5Z"/></g><g class="d d1"><ellipse class="sc-blade" cx="0" cy="108" rx="15" ry="24"/></g><g class="d d2"><path class="sc-blade" d="M0,76.5L16.5,106.5L0,136.5L-16.5,106.5Z"/></g><g class="d d3"><rect class="sc-blade" x="-15" y="85.5" width="30" height="42" rx="4.5"/></g></g></g><circle class="sc-port" cx="406" cy="352" r="5"/>
+            <g transform="translate(456 352) rotate(20)"><g class="sc-swap sc-piece" data-part="oar" data-design="0"><path class="sc-oar" d="M0,0V117"/><g class="d d0"><path class="sc-blade" d="M-7.5,85.5L-10.5,127.5L3,130.5L7.5,88.5Z"/></g><g class="d d1"><ellipse class="sc-blade" cx="0" cy="108" rx="15" ry="24"/></g><g class="d d2"><path class="sc-blade" d="M0,76.5L16.5,106.5L0,136.5L-16.5,106.5Z"/></g><g class="d d3"><rect class="sc-blade" x="-15" y="85.5" width="30" height="42" rx="4.5"/></g></g></g><circle class="sc-port" cx="456" cy="352" r="5"/>
+            <g transform="translate(506 352) rotate(20)"><g class="sc-swap sc-piece" data-part="oar" data-design="0"><path class="sc-oar" d="M0,0V117"/><g class="d d0"><path class="sc-blade" d="M-7.5,85.5L-10.5,127.5L3,130.5L7.5,88.5Z"/></g><g class="d d1"><ellipse class="sc-blade" cx="0" cy="108" rx="15" ry="24"/></g><g class="d d2"><path class="sc-blade" d="M0,76.5L16.5,106.5L0,136.5L-16.5,106.5Z"/></g><g class="d d3"><rect class="sc-blade" x="-15" y="85.5" width="30" height="42" rx="4.5"/></g></g></g><circle class="sc-port" cx="506" cy="352" r="5"/>
+            <g transform="translate(556 352) rotate(20)"><g class="sc-swap sc-piece" data-part="oar" data-design="0"><path class="sc-oar" d="M0,0V117"/><g class="d d0"><path class="sc-blade" d="M-7.5,85.5L-10.5,127.5L3,130.5L7.5,88.5Z"/></g><g class="d d1"><ellipse class="sc-blade" cx="0" cy="108" rx="15" ry="24"/></g><g class="d d2"><path class="sc-blade" d="M0,76.5L16.5,106.5L0,136.5L-16.5,106.5Z"/></g><g class="d d3"><rect class="sc-blade" x="-15" y="85.5" width="30" height="42" rx="4.5"/></g></g></g><circle class="sc-port" cx="556" cy="352" r="5"/>
             <circle class="sc-port-free" cx="606" cy="352" r="6.5"/>
           </g>
           </g>
-          <path class="sc-sea-2" d="M-1900,452q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0V600H-1900Z"/>
-          <path class="sc-sea-3" d="M-1900,486q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0V600H-1900Z"/>
+          <path class="sc-sea-3" d="M-1900,486q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0V720H-1900Z"/>
         </svg>
         <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" hidden>
           <svg class="motion-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg>
           <svg class="motion-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
           <span class="visually-hidden">Pause the motion</span>
         </button>
+        <p class="scene-say" data-scene-say hidden>Press a part of the ship to replace it. <span data-scene-count></span></p>
       </div>
     </section>
 
@@ -213,12 +234,12 @@
               <path class="sh-sea" d="M-30,410q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0"/>
               <path class="sh-thin" d="M440,66L142,172M440,66L788,244"/>
               <rect class="sh-line" x="435" y="60" width="10" height="238" rx="3"/>
-              <g class="sh-sail"><path class="sh-line" d="M300,92H580C593,150 591,206 572,252H308C289,206 287,150 300,92Z"/>
+              <g class="sh-sail" data-choose="screen"><path class="sh-line" d="M300,92H580C593,150 591,206 572,252H308C289,206 287,150 300,92Z"/>
                 <path class="sh-thin" d="M370,94C362,150 364,204 372,250M440,94V250M510,94C518,150 516,204 508,250"/></g>
               <rect class="sh-line" x="290" y="84" width="300" height="9" rx="4"/>
               <path class="sh-shaft" d="M158,282L124,470"/><path class="sh-blade" d="M131,428L112,486L126,490L140,432Z"/>
               <path class="sh-line" d="M132,296H770L778,246Q790,234 801,246L797,318Q813,356 864,380L812,399Q790,405 760,409C600,433 300,433 196,411C150,399 112,356 100,296C92,246 100,196 127,160Q141,146 153,160C134,196 126,250 132,296Z"/>
-              <g clip-path="url(#sheet-hull)">
+              <g clip-path="url(#sheet-hull)" data-choose="all">
                   <rect class="sh-plank" x="99" y="300" width="188" height="32" rx="4"/><rect class="sh-plank" x="293" y="300" width="322" height="32" rx="4"/><rect class="sh-plank" x="621" y="300" width="136" height="32" rx="4"/><rect class="sh-plank" x="763" y="300" width="104" height="32" rx="4"/>
                   <rect class="sh-plank" x="99" y="336" width="102" height="32" rx="4"/><rect class="sh-plank" x="207" y="336" width="174" height="32" rx="4"/><rect class="sh-plank" x="387" y="336" width="176" height="32" rx="4"/><rect class="sh-plank" x="569" y="336" width="162" height="32" rx="4"/><rect class="sh-plank" x="737" y="336" width="130" height="32" rx="4"/>
                   <rect class="sh-plank" x="123" y="372" width="204" height="32" rx="4"/><rect class="sh-plank" x="333" y="372" width="184" height="32" rx="4"/><rect class="sh-plank" x="523" y="372" width="168" height="32" rx="4"/><rect class="sh-plank" x="697" y="372" width="170" height="32" rx="4"/>
@@ -229,20 +250,20 @@
               <ellipse class="sh-line" cx="778" cy="330" rx="11" ry="7"/><circle class="sh-port" cx="780" cy="330" r="3.4"/>
               <rect class="sh-line sh-hold" x="312" y="302" width="280" height="28" rx="6"/>
               <path class="sh-keel" d="M100,296C112,356 150,399 196,411C300,433 600,433 760,409Q790,405 812,399L864,380"/>
-              <g class="sh-plate"><rect class="sh-line" x="648" y="303" width="92" height="26" rx="4"/><text x="694" y="321" text-anchor="middle">name</text></g>
+              <g class="sh-plate" data-choose="name"><rect class="sh-line" x="648" y="303" width="92" height="26" rx="4"/><text x="694" y="321" text-anchor="middle">name</text></g>
               <g>
                 <g class="sh-oar"><path class="sh-shaft" d="M206,352L166,462"/><path class="sh-blade" d="M171,448L160,478L168,480L177,451Z"/><circle class="sh-port" cx="206" cy="352" r="5"/></g>
                 <g class="sh-oar"><path class="sh-shaft" d="M256,352L216,462"/><path class="sh-blade" d="M221,448L210,478L218,480L227,451Z"/><circle class="sh-port" cx="256" cy="352" r="5"/></g>
-                <g class="sh-oar oar-database"><path class="sh-shaft" d="M306,352L266,462"/><path class="sh-blade" d="M271,448L260,478L268,480L277,451Z"/><circle class="sh-port" cx="306" cy="352" r="5"/></g>
+                <g class="sh-oar oar-database" data-choose="database"><path class="sh-shaft" d="M306,352L266,462"/><path class="sh-blade" d="M271,448L260,478L268,480L277,451Z"/><circle class="sh-port" cx="306" cy="352" r="5"/></g>
                 <g class="sh-oar"><path class="sh-shaft" d="M356,352L316,462"/><path class="sh-blade" d="M321,448L310,478L318,480L327,451Z"/><circle class="sh-port" cx="356" cy="352" r="5"/></g>
                 <g class="sh-oar"><path class="sh-shaft" d="M406,352L366,462"/><path class="sh-blade" d="M371,448L360,478L368,480L377,451Z"/><circle class="sh-port" cx="406" cy="352" r="5"/></g>
-                <g class="sh-oar oar-vendor"><path class="sh-shaft" d="M456,352L416,462"/><path class="sh-blade" d="M421,448L410,478L418,480L427,451Z"/><circle class="sh-port" cx="456" cy="352" r="5"/></g>
+                <g class="sh-oar oar-vendor" data-choose="vendor"><path class="sh-shaft" d="M456,352L416,462"/><path class="sh-blade" d="M421,448L410,478L418,480L427,451Z"/><circle class="sh-port" cx="456" cy="352" r="5"/></g>
                 <g class="sh-oar"><path class="sh-shaft" d="M506,352L466,462"/><path class="sh-blade" d="M471,448L460,478L468,480L477,451Z"/><circle class="sh-port" cx="506" cy="352" r="5"/></g>
                 <g class="sh-oar"><path class="sh-shaft" d="M556,352L516,462"/><path class="sh-blade" d="M521,448L510,478L518,480L527,451Z"/><circle class="sh-port" cx="556" cy="352" r="5"/></g>
                 <circle class="sh-free" cx="606" cy="352" r="6.5"/>
               </g>
               <path class="sh-sea" d="M-30,452q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0"/><path class="sh-sea" d="M-30,486q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0"/>
-              <g class="sh-mark sh-mark-small"><circle cx="452" cy="316" r="15"/><text x="452" y="322" text-anchor="middle">1</text></g><g class="sh-mark sh-mark-small"><circle cx="286" cy="430" r="15"/><text x="286" y="436" text-anchor="middle">2</text></g><g class="sh-mark sh-mark-small"><circle cx="440" cy="166" r="15"/><text x="440" y="172" text-anchor="middle">3</text></g><g class="sh-mark sh-mark-small"><circle cx="694" cy="272" r="15"/><text x="694" y="278" text-anchor="middle">4</text></g><g class="sh-mark sh-mark-small"><circle cx="560" cy="424" r="15"/><text x="560" y="430" text-anchor="middle">5</text></g><g class="sh-mark sh-mark-small"><circle cx="820" cy="462" r="15"/><text x="820" y="468" text-anchor="middle">6</text></g><g class="sh-mark sh-mark-large"><circle cx="452" cy="316" r="27"/><text x="452" y="327" text-anchor="middle">1</text></g><g class="sh-mark sh-mark-large"><circle cx="286" cy="430" r="27"/><text x="286" y="441" text-anchor="middle">2</text></g><g class="sh-mark sh-mark-large"><circle cx="440" cy="166" r="27"/><text x="440" y="177" text-anchor="middle">3</text></g><g class="sh-mark sh-mark-large"><circle cx="694" cy="272" r="27"/><text x="694" y="283" text-anchor="middle">4</text></g><g class="sh-mark sh-mark-large"><circle cx="560" cy="424" r="27"/><text x="560" y="435" text-anchor="middle">5</text></g><g class="sh-mark sh-mark-large"><circle cx="820" cy="462" r="27"/><text x="820" y="473" text-anchor="middle">6</text></g>
+              <g class="sh-mark sh-mark-small sh-mark-1"><circle cx="452" cy="316" r="15"/><text x="452" y="322" text-anchor="middle">1</text></g><g class="sh-mark sh-mark-small sh-mark-2" data-choose="database"><circle cx="286" cy="430" r="15"/><text x="286" y="436" text-anchor="middle">2</text></g><g class="sh-mark sh-mark-small sh-mark-3" data-choose="screen"><circle cx="440" cy="166" r="15"/><text x="440" y="172" text-anchor="middle">3</text></g><g class="sh-mark sh-mark-small sh-mark-4" data-choose="name"><circle cx="694" cy="272" r="15"/><text x="694" y="278" text-anchor="middle">4</text></g><g class="sh-mark sh-mark-small sh-mark-5"><circle cx="560" cy="424" r="15"/><text x="560" y="430" text-anchor="middle">5</text></g><g class="sh-mark sh-mark-small sh-mark-6"><circle cx="820" cy="462" r="15"/><text x="820" y="468" text-anchor="middle">6</text></g><g class="sh-mark sh-mark-large sh-mark-1"><circle cx="452" cy="316" r="27"/><text x="452" y="327" text-anchor="middle">1</text></g><g class="sh-mark sh-mark-large sh-mark-2" data-choose="database"><circle cx="286" cy="430" r="27"/><text x="286" y="441" text-anchor="middle">2</text></g><g class="sh-mark sh-mark-large sh-mark-3" data-choose="screen"><circle cx="440" cy="166" r="27"/><text x="440" y="177" text-anchor="middle">3</text></g><g class="sh-mark sh-mark-large sh-mark-4" data-choose="name"><circle cx="694" cy="272" r="27"/><text x="694" y="283" text-anchor="middle">4</text></g><g class="sh-mark sh-mark-large sh-mark-5"><circle cx="560" cy="424" r="27"/><text x="560" y="435" text-anchor="middle">5</text></g><g class="sh-mark sh-mark-large sh-mark-6"><circle cx="820" cy="462" r="27"/><text x="820" y="473" text-anchor="middle">6</text></g>
             </svg>
             <figcaption>The galley of thirty oars, side view.</figcaption>
           </figure>
@@ -295,9 +316,9 @@
           </div>
           <ol class="legend">
             <li><span><strong>Core</strong> the rules of the product</span></li>
-            <li><span><strong>Edges</strong> one adapter for each outside thing</span></li>
-            <li><span><strong>Form</strong> a page, an app, a command, an API</span></li>
-            <li><span><strong>Name</strong> one value</span></li>
+            <li><label for="change-database"><strong>Edges</strong> one adapter for each outside thing</label></li>
+            <li><label for="change-screen"><strong>Form</strong> a page, an app, a command, an API</label></li>
+            <li><label for="change-name"><strong>Name</strong> one value</label></li>
             <li><span><strong>Keel</strong> what must not change</span></li>
             <li><span><strong>Sea</strong> a database, a vendor, a system</span></li>
           </ol>
@@ -310,13 +331,18 @@
       <div class="story">
         <div class="story-text">
           <h2 id="paradox-title">Is it the same ship?</h2>
-          <p class="story-answer">Teseu answers yes, when three things stay: the rules of the product, the data of its people and the promises made to others.</p>
-          <p>A project lives the same story. Its name, its database, its screens and its vendors change, one at a time. The rules give each of them one known place, so a change replaces one part and leaves the rest.</p>
-          <p>Teseu is the Portuguese name of Theseus. Philosophers still discuss his ship, and the <a target="_blank" href="https://plato.stanford.edu/entries/identity-time/" rel="noopener">Stanford Encyclopedia of Philosophy<span class="visually-hidden"> (opens in a new tab)</span></a> has the debate.</p>
+          <p class="story-answer">Teseu answers yes, when three things stay:</p>
+          <ol class="stays">
+            <li>The rules of the product</li>
+            <li>The data of its people</li>
+            <li>The promises made to others</li>
+          </ol>
+          <p class="source">Teseu is the Portuguese name of Theseus. Philosophers still discuss his ship: the <a target="_blank" href="https://plato.stanford.edu/entries/identity-time/" rel="noopener">Stanford Encyclopedia of Philosophy<span class="visually-hidden"> (opens in a new tab)</span></a> has the debate.</p>
         </div>
         <figure class="papyrus">
           <blockquote>
-            <p>The ship on which Theseus sailed with the youths and returned in safety, the thirty-oared galley, was preserved by the Athenians down to the time of Demetrius Phalereus. They took away the old timbers from time to time, and put new and sound ones in their places, so that the vessel became a standing illustration for the philosophers in the mooted question of growth, some declaring that it remained the same, others that it was not the same vessel.</p>
+            <p class="quote-open">The ship on which Theseus sailed with the youths and returned in safety, the thirty-oared galley, was preserved by the Athenians down to the time of Demetrius Phalereus.</p>
+            <p><span class="quote-key">They took away the old timbers from time to time, and put new and sound ones in their places,</span> so that the vessel became a standing illustration for the philosophers in the mooted question of growth, <span class="quote-ask">some declaring that it remained the same, others that it was not the same vessel.</span></p>
           </blockquote>
           <figcaption><a target="_blank" href="https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0067%3Achapter%3D23%3Asection%3D1" rel="noopener">Plutarch, Life of Theseus, 23<span class="visually-hidden"> (opens in a new tab)</span></a>. Translated by Bernadotte Perrin, 1914.</figcaption>
         </figure>
@@ -351,6 +377,7 @@
       <div class="steps-table">
         <h3>Every step of the two trials</h3>
         <p>A rule file holds a rule of the product, where a mistake costs most.</p>
+        <div class="trial">
         <div class="table-wrap">
           <table class="compare">
             <caption>A Go server, three steps</caption>
@@ -367,6 +394,8 @@
           </table>
         </div>
         <p class="source">On day one Teseu had 14 files and 544 lines, and Usual had 3 files and 122 lines. <strong>Source:</strong> runs of the examples, linked above. <strong>Limits:</strong> the same person wrote the example and the steps, so it is not blind. In Usual every step edited <code>main.go</code>, which holds the rules, the routes and the store together.</p>
+        </div>
+        <div class="trial">
         <div class="table-wrap">
           <table class="compare">
             <caption>A server for booking rooms, built blind, four steps</caption>
@@ -384,6 +413,7 @@
           </table>
         </div>
         <p class="source">On day one Teseu had 32 files and 1,774 lines, and Usual had 10 files and 643 lines. <strong>Source:</strong> the blind trial, linked above. <strong>Limits:</strong> a made-up product; one person wrote day one and the steps, and knew three of the four kinds of step. Step 4, the only one not known before day one, edited 18 files with the rules. No file moved in either layout.</p>
+        </div>
       </div>
     </section>
 
@@ -446,10 +476,7 @@
       <p>Each rule has a name, a reason and a short example that runs. Each group opens its part of the rules page.</p>
       <div class="groups">
         <article class="group">
-          <div class="group-head">
-            <h3>The shape</h3>
-            <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#the-shape" rel="noopener">Read rules 1 to 7<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-          </div>
+          <h3>The shape</h3>
           <ol start="1">
             <li>Three places</li>
             <li>A list of what the core may use</li>
@@ -459,24 +486,20 @@
             <li>A rule lives where every client reaches it</li>
             <li>Growth adds and does not move</li>
           </ol>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#the-shape" rel="noopener">Read rules 1 to 7<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         </article>
         <article class="group">
-          <div class="group-head">
-            <h3>What changes, and what must not</h3>
-            <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#what-changes-and-what-must-not" rel="noopener">Read rules 8 to 11<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-          </div>
+          <h3>What changes, and what must not</h3>
           <ol start="8">
             <li>The name is data</li>
             <li>Frozen values are written down</li>
             <li>Stored data has one owner and one version</li>
             <li>Choices are recorded, not assumed</li>
           </ol>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#what-changes-and-what-must-not" rel="noopener">Read rules 8 to 11<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         </article>
         <article class="group">
-          <div class="group-head">
-            <h3>Promises</h3>
-            <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#promises" rel="noopener">Read rules 12 to 16<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-          </div>
+          <h3>Promises</h3>
           <ol start="12">
             <li>A version number says what it promises</li>
             <li>A channel is a promise, not a feeling</li>
@@ -484,18 +507,17 @@
             <li>Know what others promise you</li>
             <li>Leaving is planned</li>
           </ol>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#promises" rel="noopener">Read rules 12 to 16<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         </article>
         <article class="group">
-          <div class="group-head">
-            <h3>Proof</h3>
-            <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#proof" rel="noopener">Read rules 17 to 20<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-          </div>
+          <h3>Proof</h3>
           <ol start="17">
             <li>Each part is checked alone, with a budget</li>
             <li>A check proves that it can fail</li>
             <li>A decision is a pure function</li>
             <li>A broken rule is written down</li>
           </ol>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#proof" rel="noopener">Read rules 17 to 20<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         </article>
       </div>
       <div class="places">
@@ -518,7 +540,7 @@
     </section>
 
     <section class="section" id="mistakes" aria-labelledby="mistakes-title">
-      <h2 id="mistakes-title">Five common mistakes, and the change that exposes each</h2>
+      <h2 id="mistakes-title">Five mistakes that a change exposes</h2>
       <ol class="mistakes">
         <li>
           <h3>A rule of the product inside a screen</h3>
@@ -552,9 +574,9 @@
     <section class="section" id="skip" aria-labelledby="skip-title">
       <h2 id="skip-title">When you do not need it</h2>
       <ul class="skip">
-        <li>A prototype that you will throw away. It pays when it becomes a product.</li>
-        <li>A one-file script that ends soon. A product that is one file on purpose keeps one file.</li>
-        <li>A host that fixes the layout wins. Write down which file it forces, and why.</li>
+        <li><strong>A prototype that you will throw away.</strong> It pays when it becomes a product.</li>
+        <li><strong>A one-file script that ends soon.</strong> A product that is one file on purpose keeps one file.</li>
+        <li><strong>A host that fixes the layout wins.</strong> Write down which file it forces, and why.</li>
       </ul>
       <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#when-a-rule-is-wrong-for-you" rel="noopener">When a rule is wrong for you<span class="visually-hidden"> (opens in a new tab)</span></a> has the other cases. The skill for Claude says «you do not need this» when that is the answer.</p>
     </section>
