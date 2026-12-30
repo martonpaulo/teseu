@@ -139,20 +139,24 @@ function waves(y, rise, step, cls, from, to) {
   return `<path class="${cls}" d="${d}V600H${from}Z"/>`;
 }
 
+/** The turn of each of the thirteen planks in the scene: every two seconds the next one is replaced.
+ *  The three that the still drawing shows as new hold turns 1 to 3, so the motion starts from that picture. */
+const TURNS = [8, 2, 5, 11, 6, 1, 12, 0, 9, 4, 3, 7, 10];
+
 function planks(p, fresh = []) {
   let n = 0;
   return STRAKES.map((row) => row.joints.slice(0, -1).map((x, i) => {
     n += 1;
-    const order = fresh.indexOf(n);
-    return `<rect class="${p}-plank${order < 0 ? "" : ` is-new" style="--order:${order}`}" x="${x + 3}" y="${row.y}" width="${row.joints[i + 1] - x - 6}" height="32" rx="4"/>`;
+    const turn = p === "sc" ? ` style="--turn:${TURNS[n - 1]}"` : "";
+    return `<rect class="${p}-plank${fresh.includes(n) ? " is-new" : ""}"${turn} x="${x + 3}" y="${row.y}" width="${row.joints[i + 1] - x - 6}" height="32" rx="4"/>`;
   }).join("")).join("\n      ");
 }
 
 /** The scene of the first screen: the galley at sea with three new planks, and Theseus on deck. The sea runs past both edges.
- *  The ship is one group, so site.css can rock it; the order of the new planks is the order in which they arrive. */
+ *  The ship is one group, so site.css can rock it, and each plank carries its turn to be replaced. */
 function scene() {
   const oars = OARS.map(({ x }) => `<path class="sc-oar" d="M${x},352L${x - 40},462"/><path class="sc-blade" d="M${x - 35},448L${x - 46},478L${x - 38},480L${x - 29},451Z"/><circle class="sc-port" cx="${x}" cy="352" r="5"/>`).join("\n    ");
-  return `<svg class="scene" viewBox="0 0 900 520" role="img" aria-label="The galley of Theseus at sea, with three new planks in its hull. Theseus stands on deck and holds the next plank.">
+  return `<svg class="scene" viewBox="0 44 900 476" role="img" aria-label="The galley of Theseus at sea, with three new planks in its hull. Theseus stands on deck and holds the next plank.">
   <defs><clipPath id="scene-hull"><path d="${HULL}"/></clipPath></defs>
   <circle class="sc-sun" cx="640" cy="150" r="92"/>
   ${waves(410, 9, 75, "sc-sea-1", -1900, 2800)}
@@ -243,6 +247,11 @@ const sceneFragment = () => `<div class="first">
   </fieldset>
 </div>
 ${scene()}
+<button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" hidden>
+  <svg class="motion-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg>
+  <svg class="motion-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+  <span class="visually-hidden">Pause the motion</span>
+</button>
 `;
 
 const changeFragment = () => `<section class="section sheet" id="change" aria-labelledby="change-title">

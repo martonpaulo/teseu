@@ -9,3 +9,15 @@ if (say) {
     });
   });
 }
+
+// The sea and the planks move without end, so the scene has a control that stops them. It shows only here,
+// where it can work: with no script the scene stays still.
+const motion = document.querySelector("[data-motion-toggle]");
+if (motion) {
+  motion.hidden = false;
+  motion.addEventListener("click", () => {
+    const paused = motion.getAttribute("aria-pressed") !== "true";
+    motion.setAttribute("aria-pressed", String(paused));
+    document.documentElement.classList.toggle("motion-paused", paused);
+  });
+}

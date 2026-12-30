@@ -126,15 +126,15 @@
   overflow: hidden;
 }
 
-/* One column for the whole first screen, so every piece shares the left edge and the width of the page:
-   the title, the lead, the commands, the button, then the scene. The library's wrappers step aside so
-   their children share the grid. */
+/* The whole first screen stands on one axis, the one of the ship: the title, the lead, the commands, the
+   button, then the scene. The library's wrappers step aside so their children share the grid. */
 .home .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "title" "lead" "install" "get" "scene";
+  justify-items: center;
   gap: var(--space-m);
-  text-align: left;
+  text-align: center;
 }
 
 .home .hero-head,
@@ -148,19 +148,11 @@
   margin: 0;
 }
 
-/* The button and its line share one row. */
 .home .hero-get {
   grid-area: get;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-xs) var(--space-m);
+  justify-items: center;
   width: auto;
-  text-align: left;
-}
-
-.home .hero-note {
-  margin: 0;
+  text-align: center;
 }
 
 .first-lead {
@@ -170,18 +162,23 @@
   line-height: var(--leading-relaxed);
 }
 
+/* The commands are short, so their box is as wide as a command needs and no wider. */
 .install {
   grid-area: install;
   display: grid;
   gap: var(--space-xs);
+  width: min(100%, 30rem);
+  text-align: left;
 }
 
-/* The two commands of a choice stand side by side and fill the page's width. */
+.install .choices {
+  justify-content: center;
+}
+
 .pane {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
-  gap: var(--space-2xs) var(--space-s);
+  gap: var(--space-2xs);
 }
 
 .install .command,
@@ -204,7 +201,7 @@
   width: 100%;
   max-width: 60rem;
   height: auto;
-  margin: var(--space-l) auto 0;
+  margin: var(--space-s) auto 0;
   overflow: visible;
 }
 
@@ -240,40 +237,89 @@
 .sc-keel { stroke: var(--keel); stroke-width: 9; }
 .sc-port-free { stroke: var(--sail); stroke-width: 2.5; stroke-dasharray: 3 3; }
 
-/* Motion, once on load and under five seconds, so it needs no pause control: the sea drifts by whole waves
-   and slows to a stop, the ship rocks and settles, and three old planks drop out for three new ones.
-   The last frame is the drawing with no motion, which is what a reader who asked for less motion gets. */
-.sc-sea-1 { animation: sea-1 4.8s cubic-bezier(0.3, 0.5, 0.35, 1) both; }
-.sc-sea-2 { animation: sea-2 4.8s cubic-bezier(0.3, 0.5, 0.35, 1) both; }
-.sc-sea-3 { animation: sea-3 4.8s cubic-bezier(0.3, 0.5, 0.35, 1) both; }
+/* Motion without end, so the scene has a control that stops it (site/scripts/ship.js): the sea drifts by
+   whole waves, the ship rocks, and every two seconds one plank drops out for a new one. A new plank is
+   gold, then weathers to the brown of the others before its turn comes again. The script marks the page
+   with .js, so a page with no script, which could not stop the motion, stays still. */
+.js .sc-sea-1 { animation: sea-1 5s linear infinite; }
+.js .sc-sea-2 { animation: sea-2 6.5s linear infinite; }
+.js .sc-sea-3 { animation: sea-3 9s linear infinite; }
 
 .sc-ship {
   transform-origin: 450px 404px;
-  animation: rock 4.8s ease-in-out both;
 }
 
-.sc-plank.is-new {
-  animation: new-plank 1.3s ease-in-out both;
-  animation-delay: calc(0.5s + var(--order) * 1.25s);
+.js .sc-ship {
+  animation: rock 4.5s ease-in-out infinite alternate;
 }
 
-@keyframes sea-1 { from { transform: translateX(150px); } to { transform: none; } }
-@keyframes sea-2 { from { transform: translateX(-180px); } to { transform: none; } }
-@keyframes sea-3 { from { transform: translateX(180px); } to { transform: none; } }
+.js .sc-plank {
+  animation: plank 26s linear infinite;
+  animation-delay: calc(var(--turn) * -2s);
+}
+
+.motion-paused .scene * {
+  animation-play-state: paused;
+}
+
+@keyframes sea-1 { to { transform: translateX(-75px); } }
+@keyframes sea-2 { to { transform: translateX(60px); } }
+@keyframes sea-3 { to { transform: translateX(-90px); } }
 
 @keyframes rock {
-  0% { transform: translateY(0) rotate(0deg); }
-  20% { transform: translateY(-5px) rotate(-0.7deg); }
-  45% { transform: translateY(2px) rotate(0.5deg); }
-  70% { transform: translateY(-2px) rotate(-0.3deg); }
-  100% { transform: translateY(0) rotate(0deg); }
+  from { transform: translateY(-3px) rotate(-0.6deg); }
+  to { transform: translateY(2px) rotate(0.5deg); }
 }
 
-@keyframes new-plank {
+@keyframes plank {
   0% { fill: var(--wood); opacity: 1; transform: translateY(0); }
-  32% { fill: var(--wood); opacity: 0; transform: translateY(22px); }
-  33% { fill: var(--new-plank); opacity: 0; transform: translateY(-22px); }
-  100% { fill: var(--new-plank); opacity: 1; transform: translateY(0); }
+  1.7% { fill: var(--wood); opacity: 0; transform: translateY(22px); }
+  1.8% { fill: var(--new-plank); opacity: 0; transform: translateY(-22px); }
+  5% { fill: var(--new-plank); opacity: 1; transform: translateY(0); }
+  22% { fill: var(--new-plank); }
+  50%, 100% { fill: var(--wood); }
+}
+
+.motion-toggle {
+  grid-area: scene;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  align-self: end;
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 var(--space-s);
+  padding: 0;
+  border: 1.5px solid color-mix(in srgb, var(--sheet-ink) 72%, transparent);
+  border-radius: 50%;
+  background: var(--sea-3);
+  color: var(--sheet-ink);
+  cursor: pointer;
+}
+
+.motion-toggle[hidden] {
+  display: none;
+}
+
+.motion-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.motion-toggle .motion-play,
+.motion-toggle[aria-pressed="true"] .motion-pause {
+  display: none;
+}
+
+.motion-toggle[aria-pressed="true"] .motion-play {
+  display: block;
+  fill: currentColor;
 }
 
 /* --- The sheet: what do you want to change? ------------------------------------------------------ */
@@ -738,9 +784,25 @@
   font-weight: 600;
 }
 
+/* A header over two columns carries a line as wide as the two, which stops before the next pair. */
 .compare thead tr:first-child th[colspan] {
+  position: relative;
   border-bottom: 0;
-  padding-bottom: 0;
+  padding-bottom: var(--space-2xs);
+}
+
+.compare thead tr:first-child th[colspan]::after {
+  content: "";
+  position: absolute;
+  right: var(--space-m);
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--secondary);
+}
+
+.compare thead tr:last-child th {
+  padding-top: var(--space-2xs);
 }
 
 .compare tbody th {
@@ -770,33 +832,44 @@
 
 /* --- The rules and the three places ---------------------------------------------------------------- */
 
+/* One row for each group, as in the start: its name on the left, its rules on the right in two columns. */
 .groups {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-s) var(--space-l);
 }
 
-/* A group lends its two rows to the grid, so a title of two lines does not push its own list down alone. */
 .group {
   display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: var(--space-s) var(--column-gap);
+  padding-block: var(--space-m);
+  border-top: 1px solid var(--line);
+}
+
+.group:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
 .group h3 {
-  align-self: end;
   margin: 0;
 }
 
+.group-head .source {
+  margin: var(--space-2xs) 0 0;
+}
+
 .group ol {
+  columns: 2;
+  column-gap: var(--space-xl);
   margin: 0;
   padding-left: 1.75em;
   font-size: 1rem;
   line-height: 1.3;
 }
 
-.group li + li {
-  margin-top: var(--space-xs);
+.group li {
+  padding-bottom: var(--space-xs);
+  break-inside: avoid;
 }
 
 .section > .places {
@@ -886,23 +959,15 @@
 
 /* --- Narrow screens -------------------------------------------------------------------------------- */
 
-@media (max-width: 1024px) {
-  .groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 820px) {
   .sheet-body,
   .story,
   .places,
+  .group,
   .path-own {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pane {
-    grid-template-columns: minmax(0, 1fr);
-  }
 
   .sheet-body {
     grid-template-areas: "art" "result" "legend";
@@ -949,12 +1014,8 @@
     width: 52%;
   }
 
-  .groups {
-    row-gap: var(--space-xs);
-  }
-
-  .group + .group {
-    margin-top: var(--space-m);
+  .group ol {
+    columns: 1;
   }
 
   .bar {
@@ -1012,19 +1073,17 @@
   }
 }
 
-@media (max-width: 520px) {
-  .groups {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .sc-sea-1,
-  .sc-sea-2,
-  .sc-sea-3,
-  .sc-ship,
-  .sc-plank.is-new {
+  .js .sc-sea-1,
+  .js .sc-sea-2,
+  .js .sc-sea-3,
+  .js .sc-ship,
+  .js .sc-plank {
     animation: none;
+  }
+
+  .motion-toggle {
+    display: none;
   }
 
   .sh-line,
