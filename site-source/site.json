@@ -31,14 +31,14 @@
           "buttonText": "#fffcf6",
           "focus": "#7a4b28",
           "hero": {
-            "page": "#14324a",
-            "surface": "#1d4866",
-            "text": "#f6f1e7",
-            "muted": "#d9cdb8",
-            "accent": "#f2b84b",
-            "button": "#f2b84b",
-            "buttonText": "#14324a",
-            "focus": "#f2b84b"
+            "page": "#d9e6e8",
+            "surface": "#c4d8dc",
+            "text": "#14324a",
+            "muted": "#3a5266",
+            "accent": "#7a4b28",
+            "button": "#14324a",
+            "buttonText": "#fffcf6",
+            "focus": "#7a4b28"
           }
         },
         "dark": {
@@ -129,32 +129,40 @@
         {
           "type": "hero",
           "title": "Change every part. Keep the project.",
-          "note": "Free rules for any language, open source",
+          "note": "Free and open source, for any programming language",
           "stats": false,
-          "button": "Start with the rules",
-          "buttonHref": "#start",
-          "demo": "ship",
-          "demoLabel": "The ship of Theseus: replace its planks one by one"
+          "button": "Read the rules",
+          "buttonHref": "#rules",
+          "demo": "scene",
+          "demoLabel": "Install Teseu"
         },
         {
           "type": "fragment",
-          "name": "paradox"
+          "name": "change"
         },
         {
           "type": "fragment",
-          "name": "changes"
+          "name": "story"
         },
         {
           "type": "fragment",
-          "name": "growth"
+          "name": "evidence"
         },
         {
           "type": "fragment",
-          "name": "weigh"
+          "name": "numbers"
+        },
+        {
+          "type": "fragment",
+          "name": "rules"
         },
         {
           "type": "fragment",
           "name": "mistakes"
+        },
+        {
+          "type": "fragment",
+          "name": "skip"
         },
         {
           "type": "fragment",

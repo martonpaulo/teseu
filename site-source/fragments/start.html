@@ -1,11 +1,35 @@
 <section class="section" id="start" aria-labelledby="start-title">
   <h2 id="start-title">Start</h2>
-  <ol class="start">
-    <li><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md" rel="noopener">Read the twenty rules</a>, each with its reason and a short example that runs.</li>
-    <li><a target="_blank" href="https://github.com/martonpaulo/teseu/tree/main/docs/reference" rel="noopener">See them in folders and code</a>, in four languages, and how an existing project adopts them.</li>
-    <li><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/reference/runner.md" rel="noopener">Check your project</a> from one file: what the core may import, only the parts that a change touches, and a budget for each check. Install the checker with <code>pip install teseu</code>.</li>
-    <li>In Claude Code, add the skill. It reads the rules at the version your project pins, and says which ones do not fit.</li>
-  </ol>
-  <p class="command" data-copy><code>/plugin marketplace add martonpaulo/<wbr>teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
-  <p class="command" data-copy><code>/plugin install teseu@teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+  <div class="paths-own">
+    <div class="path-own">
+      <div>
+        <h3>With Claude Code</h3>
+        <p>Install the skill. Then describe your project, or the change that you want to make. The skill reads the rules at the version that your project pins, and says which ones do not fit.</p>
+      </div>
+      <div class="path-commands">
+        <p class="command" data-copy><code>/plugin marketplace add martonpaulo/<wbr>teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+        <p class="command" data-copy><code>/plugin install teseu@<wbr>teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+      </div>
+    </div>
+    <div class="path-own">
+      <div>
+        <h3>With another agent</h3>
+        <p>Give it this text. It reads the same rules.</p>
+      </div>
+      <div class="path-commands">
+        <p class="command" data-copy><code>Read this page: https://raw.<wbr>githubusercontent.<wbr>com/<wbr>martonpaulo/<wbr>teseu/<wbr>main/<wbr>docs/<wbr>rules.<wbr>md Then propose the first folders of this project. Say which rules do not fit it, and why.</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+      </div>
+    </div>
+    <div class="path-own">
+      <div>
+        <h3>Check a project</h3>
+        <p>Name its parts in <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/reference/checker.md#the-base-file" rel="noopener">a base file</a>. Then install the checker and run it. It reads Python, Go, JavaScript and TypeScript.</p>
+      </div>
+      <div class="path-commands">
+        <p class="command" data-copy><code>pip install teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+        <p class="command" data-copy><code>teseu check</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+      </div>
+    </div>
+  </div>
+  <p>Without an agent, read <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md" rel="noopener">the twenty rules</a> before you create the first folder. If the project already exists, start with <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/reference/adoption.md" rel="noopener">the adoption page</a>: no file moves on the first day.</p>
 </section>

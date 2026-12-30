@@ -1,0 +1,61 @@
+<section class="section" id="evidence" aria-labelledby="evidence-title">
+  <h2 id="evidence-title">What it gives and what it costs</h2>
+  <p>One product was built twice. <strong>Teseu</strong> follows the rules, and <strong>Usual</strong> is the common layout of its language. Both grew by the same steps, one commit each, and every test passed after each one.</p>
+  <div class="ledger">
+    <article class="ledger-col" aria-labelledby="gains-title">
+      <h3 id="gains-title">What it gives</h3>
+      <p class="ledger-big">0</p>
+      <p class="ledger-first">files of the core edited in three growth steps of a Go server. The usual layout edited its rule file in every step.</p>
+      <ul>
+        <li>A second client needed no copy of a rule. The usual layout copied the rule of who may cancel into two clients, and both read the wrong time zone.</li>
+        <li>An old build refused data from a newer version, with one sentence. The usual build wrote over it, exited with 0 and lost the data.</li>
+      </ul>
+      <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#runs-of-the-examples" rel="noopener">Runs of the examples</a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#the-blind-trial" rel="noopener">the blind trial</a> and <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#a-builder-who-did-not-know-the-steps" rel="noopener">a builder who did not know the steps</a>. Made-up products; the Go runs are not blind.</p>
+    </article>
+    <article class="ledger-col" aria-labelledby="costs-title">
+      <h3 id="costs-title">What it costs</h3>
+      <p class="ledger-big">3×</p>
+      <p class="ledger-first">the size on day one, about: 32 files and 1,774 lines, against 10 files and 643 lines.</p>
+      <ul>
+        <li>A new rule of the product touched more: 12 files added and 18 edited, against 3 and 8.</li>
+        <li>On a small browser extension there was no clear gain: 4 and 7 files edited with the rules, where a count of the code says 4 to 6 without them.</li>
+      </ul>
+      <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#what-was-tried" rel="noopener">What was tried</a>. The cost comes on day one; the gain comes with growth.</p>
+    </article>
+  </div>
+  <div class="steps-table">
+    <h3>Every step of the two trials</h3>
+    <p>A rule file holds a rule of the product, where a mistake costs most.</p>
+    <div class="table-wrap">
+      <table class="compare">
+        <caption>A Go server, three steps</caption>
+        <thead>
+          <tr><th scope="col" rowspan="2">Step</th><th scope="colgroup" colspan="2">Files added</th><th scope="colgroup" colspan="2">Files edited</th><th scope="colgroup" colspan="2">Rule files edited</th><th scope="col" rowspan="2">Result</th></tr>
+          <tr><th scope="col">Teseu</th><th scope="col">Usual</th><th scope="col">Teseu</th><th scope="col">Usual</th><th scope="col">Teseu</th><th scope="col">Usual</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1. Version 2 of the API</th><td data-label="Added, Teseu">2</td><td data-label="Added, Usual">0</td><td data-label="Edited, Teseu">2</td><td data-label="Edited, Usual">2</td><td data-label="Rule files, Teseu">0</td><td data-label="Rule files, Usual">1</td><td><span class="tag zero">Mixed: more files, no rule edited</span></td></tr>
+          <tr><th scope="row">2. A file store</th><td data-label="Added, Teseu">2</td><td data-label="Added, Usual">2</td><td data-label="Edited, Teseu">1</td><td data-label="Edited, Usual">1</td><td data-label="Rule files, Teseu">0</td><td data-label="Rule files, Usual">1</td><td><span class="tag gain">Gain: no rule edited</span></td></tr>
+          <tr><th scope="row">3. A scheduled job</th><td data-label="Added, Teseu">6</td><td data-label="Added, Usual">2</td><td data-label="Edited, Teseu">0</td><td data-label="Edited, Usual">1</td><td data-label="Rule files, Teseu">0</td><td data-label="Rule files, Usual">1</td><td><span class="tag zero">Mixed: more files, no rule edited</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">On day one Teseu had 14 files and 544 lines, and Usual had 3 files and 122 lines. <strong>Source:</strong> runs of the examples, linked above. <strong>Limits:</strong> the same person wrote the example and the steps, so it is not blind. In Usual every step edited <code>main.go</code>, which holds the rules, the routes and the store together.</p>
+    <div class="table-wrap">
+      <table class="compare">
+        <caption>A server for booking rooms, built blind, four steps</caption>
+        <thead>
+          <tr><th scope="col" rowspan="2">Step</th><th scope="colgroup" colspan="2">Files added</th><th scope="colgroup" colspan="2">Files edited</th><th scope="colgroup" colspan="2">Rule files edited</th><th scope="col" rowspan="2">Result</th></tr>
+          <tr><th scope="col">Teseu</th><th scope="col">Usual</th><th scope="col">Teseu</th><th scope="col">Usual</th><th scope="col">Teseu</th><th scope="col">Usual</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1. A terminal client</th><td data-label="Added, Teseu">7</td><td data-label="Added, Usual">3</td><td data-label="Edited, Teseu">2</td><td data-label="Edited, Usual">0</td><td data-label="Rule files, Teseu">0</td><td data-label="Rule files, Usual">0</td><td><span class="tag cost">Costs more</span></td></tr>
+          <tr><th scope="row">2. Version 2 of the API</th><td data-label="Added, Teseu">6</td><td data-label="Added, Usual">2</td><td data-label="Edited, Teseu">4</td><td data-label="Edited, Usual">4</td><td data-label="Rule files, Teseu">0</td><td data-label="Rule files, Usual">1</td><td><span class="tag gain">Gain: core unchanged</span></td></tr>
+          <tr><th scope="row">3. SQLite and a copy of the file</th><td data-label="Added, Teseu">7</td><td data-label="Added, Usual">2</td><td data-label="Edited, Teseu">2</td><td data-label="Edited, Usual">2</td><td data-label="Rule files, Teseu">0</td><td data-label="Rule files, Usual">0</td><td><span class="tag cost">No gain, more files</span></td></tr>
+          <tr><th scope="row">4. A room out of service</th><td data-label="Added, Teseu">12</td><td data-label="Added, Usual">3</td><td data-label="Edited, Teseu">18</td><td data-label="Edited, Usual">8</td><td data-label="Rule files, Teseu">1</td><td data-label="Rule files, Usual">2</td><td><span class="tag cost">Costs more</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">On day one Teseu had 32 files and 1,774 lines, and Usual had 10 files and 643 lines. <strong>Source:</strong> the blind trial, linked above. <strong>Limits:</strong> a made-up product; one person wrote day one and the steps, and knew three of the four kinds of step. Step 4, the only one not known before day one, edited 18 files with the rules. No file moved in either layout.</p>
+  </div>
+</section>

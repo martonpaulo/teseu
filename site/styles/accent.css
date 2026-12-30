@@ -21,14 +21,14 @@
   --key-text: #14324a;
   --shadow: none;
   --icon-shadow: none;
-  --hero-bg: #14324a;
-  --hero-surface: #1d4866;
-  --hero-text: #f6f1e7;
-  --hero-secondary: #d9cdb8;
-  --hero-accent: #f2b84b;
-  --hero-button: #f2b84b;
-  --hero-button-text: #14324a;
-  --hero-focus: #f2b84b;
+  --hero-bg: #d9e6e8;
+  --hero-surface: #c4d8dc;
+  --hero-text: #14324a;
+  --hero-secondary: #3a5266;
+  --hero-accent: #7a4b28;
+  --hero-button: #14324a;
+  --hero-button-text: #fffcf6;
+  --hero-focus: #7a4b28;
 }
 
 @media (prefers-color-scheme: dark) {

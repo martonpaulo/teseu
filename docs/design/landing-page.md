@@ -57,6 +57,20 @@ What never changes in Theseus: a wide head that is wider at the jaw than at the 
 
 Two rounds failed because the face started from a default oval and the beard was one dark mass. The third round followed caricature practice: the shape of the head first, then the distances between the features, and a sheet where each face changes one thing, so the owner points at what brings it closer. The drawing becomes a pose sheet, with each part drawn once.
 
+## The built page
+
+`scripts/landing_art.mjs` holds the drawings and writes three fragments: the first screen, the sheet with the parts, and the start. `site/styles/site.css` gives the drawings their colors in each theme. The choices are radio buttons, so the page works with no script, and every answer shares one box as tall as the longest.
+
+Exceptions to the shared rule for a first screen, until [martonpaulo/workbench#3535](https://github.com/martonpaulo/workbench/issues/3535) decides it:
+
+- The shared hero takes a title, one button and one line. The sentence that says what Teseu is, and the install commands, are in Teseu's own fragment under them.
+- The hero's button must be a place on the page, so it says «Read the rules» and goes to the twenty rules. It no longer jumps to the end of the page.
+- The title and the button share the two columns of the commands, so the right column has one left edge.
+
+Not done, because the standards say otherwise: the header has no link to a section or to the repository. A header holds the site's own pages, and the footer holds the link to the source.
+
+The header icon is now a rounded tile with clear corners, at the family's padding, so it shows no square on a ground of another color.
+
 ## Sources
 
 - Plutarch, Life of Theseus, 23, in Bernadotte Perrin's translation of 1914, read at the [Perseus Digital Library](https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0067%3Achapter%3D23%3Asection%3D1) on 2026-12-30.

@@ -1,180 +1,578 @@
-/* Teseu's own pieces on the shared look: the ship in the hero, the project's parts,
-   the bar charts, the tables of before and after, the three columns and the mistakes.
-   Colors come from the look's tokens; the wood and the new plank are the icon's. */
+/* Teseu's own pieces on the shared look: the first screen with its scene, the sheet with the parts of the
+   ship, the papyrus, the ledger, the charts, the tables, the rules and the start.
+   Colors come from the look's tokens. The wood, the new plank, the sea and the sheet are the product's own,
+   named here once. scripts/landing_art.mjs writes the drawings; this file gives them their colors. */
 
 :root {
   --wood: #8a5a36;
-  --wood-line: #6f4628;
+  --wood-dark: #744a2b;
+  --keel: #5c3a21;
   --new-plank: #f2b84b;
+  --new-plank-soft: rgba(242, 184, 75, 0.3);
+  --spar: #c9b79a;
+  --oar: #c79a6b;
+  --sail: #f6efe0;
+  --seam: #dccfb6;
+  --sun: #f2b84b;
+  --sea-1: #2c6a8f;
+  --sea-2: #23587a;
+  --sea-3: #1d4866;
+  --sheet-bg: #10293d;
+  --sheet-ink: #ece4d2;
+  --sheet-muted: #b4c4d0;
+  --sheet-surface: #183b56;
+  --install-bg: #14324a;
+  --install-ink: #f6f1e7;
+  --papyrus: #e7d2a0;
+  --papyrus-ink: #2a1b10;
 }
 
-/* --- The ship ---------------------------------------------------------------- */
-
-.ship {
-  max-width: 40rem;
-  margin-inline: auto;
-}
-
-.ship-rig {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-bottom: -1px;
-}
-
-.hull {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 8px;
-  padding: 0 0 8px;
-  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
-  background: transparent;
-}
-
-.plank {
-  min-height: 44px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 3px;
-  background: var(--wood);
-  box-shadow: inset 0 -3px 0 var(--wood-line);
-  cursor: pointer;
-  transition: transform 160ms ease-out;
-}
-
-/* Four strakes of two planks, the joints at different places, as on the icon. */
-.plank:nth-child(1) { grid-column: span 5; }
-.plank:nth-child(2) { grid-column: span 7; }
-.plank:nth-child(3) { grid-column: span 8; }
-.plank:nth-child(4) { grid-column: span 4; }
-.plank:nth-child(5) { grid-column: span 4; }
-.plank:nth-child(6) { grid-column: span 8; }
-.plank:nth-child(7) { grid-column: span 6; }
-.plank:nth-child(8) { grid-column: span 6; }
-
-.plank[aria-pressed="true"] {
-  background: var(--new-plank);
-  box-shadow: inset 0 -3px 0 #c98f22;
-}
-
-.plank:disabled {
-  cursor: default;
-}
-
-.plank:focus-visible {
-  outline: 3px solid var(--hero-focus);
-  outline-offset: -3px;
-  position: relative;
-  z-index: 1;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .plank:not(:disabled):hover {
-    transform: translateY(-2px);
+/* At night the sun is the moon, and the sea and the sheet go one step darker. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sail: #e9dfca;
+    --sun: #f2ece0;
+    --sea-1: #1c4a66;
+    --sea-2: #163c54;
+    --sea-3: #102d41;
+    --sheet-bg: #0b1c2a;
+    --install-bg: #2e6d93;
+    --install-ink: #f2ece0;
   }
 }
 
-.ship-sea {
-  display: block;
-  width: 100%;
-  height: 2rem;
-  margin-top: -1rem;
+:root[data-theme="dark"] {
+  --sail: #e9dfca;
+  --sun: #f2ece0;
+  --sea-1: #1c4a66;
+  --sea-2: #163c54;
+  --sea-3: #102d41;
+  --sheet-bg: #0b1c2a;
+  --install-bg: #2e6d93;
+  --install-ink: #f2ece0;
 }
 
-.ship-say {
-  min-height: 3.2em;
-  margin: var(--space-s) 0 0;
-  color: var(--hero-text);
-  font-size: 1.125rem;
-  line-height: var(--leading-body);
-  text-align: center;
+/* --- Choices: radio buttons drawn as pills, so every choice works with no script ---------------- */
+
+.install,
+.chooser {
+  min-width: 0;
+  padding: 0;
+  border: 0;
 }
 
-.ship-again {
-  display: block;
+.install {
+  margin: 0;
+}
+
+.choice-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
-  margin: var(--space-xs) auto 0;
-  padding: 0 var(--space-m);
-  border: 2px solid currentColor;
-  border-radius: var(--radius-s);
-  background: transparent;
-  color: inherit;
-  font: inherit;
+  padding: 0 var(--space-s);
+  border: 1.5px solid color-mix(in srgb, currentColor 72%, transparent);
+  border-radius: var(--radius-pill);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-snug);
   cursor: pointer;
 }
 
-.ship-again:focus-visible,
-.part:focus-visible {
+.panes,
+.results {
+  display: grid;
+}
+
+.pane,
+.result {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+#install-check:checked ~ .choices [for="install-check"],
+#install-claude:checked ~ .choices [for="install-claude"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+#change-name:checked ~ .choices [for="change-name"],
+#change-database:checked ~ .choices [for="change-database"],
+#change-screen:checked ~ .choices [for="change-screen"],
+#change-vendor:checked ~ .choices [for="change-vendor"],
+#change-all:checked ~ .choices [for="change-all"] {
+  border-color: var(--new-plank);
+  background: var(--new-plank);
+  color: #14324a;
+}
+
+#install-check:focus-visible ~ .choices [for="install-check"],
+#install-claude:focus-visible ~ .choices [for="install-claude"],
+#change-name:focus-visible ~ .choices [for="change-name"],
+#change-database:focus-visible ~ .choices [for="change-database"],
+#change-screen:focus-visible ~ .choices [for="change-screen"],
+#change-vendor:focus-visible ~ .choices [for="change-vendor"],
+#change-all:focus-visible ~ .choices [for="change-all"] {
   outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-.hero .ship-again:focus-visible {
-  outline-color: var(--hero-focus);
+#install-check:checked ~ .panes .pane-check,
+#install-claude:checked ~ .panes .pane-claude,
+#change-name:checked ~ .sheet-body .result-name,
+#change-database:checked ~ .sheet-body .result-database,
+#change-screen:checked ~ .sheet-body .result-screen,
+#change-vendor:checked ~ .sheet-body .result-vendor,
+#change-all:checked ~ .sheet-body .result-all {
+  visibility: visible;
 }
 
-/* --- The project's parts ------------------------------------------------------ */
+/* --- The first screen -------------------------------------------------------------------------- */
 
-.project {
+/* The sea reaches both edges and the end of the hero, so the hero cuts what runs past it. */
+.home .hero {
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+/* The title and the lead share the left column; the button, its line and the commands share the right one. */
+.home .hero-head {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-m) var(--column-gap);
+}
+
+.home .hero-get {
+  justify-items: start;
+  width: auto;
+  text-align: left;
+}
+
+.first {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: var(--space-m) var(--column-gap);
+}
+
+.first-lead {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+.install {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.pane {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2xs);
+}
+
+.install .command,
+.path-commands .command {
+  margin: 0;
+}
+
+.install .command {
+  background: var(--install-bg);
+  color: var(--install-ink);
+}
+
+.install .command .command-action {
+  color: inherit;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  height: auto;
+  margin: var(--space-l) auto 0;
+  overflow: visible;
+}
+
+.sc-sun { fill: var(--sun); }
+.sc-sea-1 { fill: var(--sea-1); }
+.sc-sea-2 { fill: var(--sea-2); }
+.sc-sea-3 { fill: var(--sea-3); }
+.sc-spar { fill: var(--spar); }
+.sc-sail,
+.sc-eye { fill: var(--sail); }
+.sc-hull { fill: var(--wood-dark); }
+.sc-plank { fill: var(--wood); }
+.sc-plank.is-new { fill: var(--new-plank); }
+.sc-blade { fill: var(--oar); }
+.sc-port { fill: #3d2615; }
+.sc-pupil { fill: #14324a; }
+
+.sc-rope,
+.sc-seam,
+.sc-oar,
+.sc-fan,
+.sc-keel,
+.sc-port-free {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.sc-rope { stroke: var(--spar); stroke-width: 1.6; }
+.sc-seam { stroke: var(--seam); stroke-width: 1.6; }
+.sc-oar { stroke: var(--oar); stroke-width: 6; }
+.sc-steer { stroke-width: 7; }
+.sc-fan { stroke: var(--wood-dark); stroke-width: 5; }
+.sc-keel { stroke: var(--keel); stroke-width: 9; }
+.sc-port-free { stroke: var(--sail); stroke-width: 2.5; stroke-dasharray: 3 3; }
+
+/* --- The sheet: what do you want to change? ------------------------------------------------------ */
+
+.home main > .sheet {
+  --text: var(--sheet-ink);
+  --secondary: var(--sheet-muted);
+  --surface: var(--sheet-surface);
+  --accent: var(--new-plank);
+  --focus-ring: var(--new-plank);
+  --line: color-mix(in srgb, var(--sheet-ink) 30%, transparent);
+
+  background-color: var(--sheet-bg);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--sheet-ink) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--sheet-ink) 6%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--text);
+}
+
+.chooser {
+  display: grid;
+  gap: var(--space-m);
+}
+
+/* The drawing with its legend, and the answer beside them. On a phone the answer comes right under the drawing. */
+.sheet-body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas: "art result" "legend result";
+  align-items: start;
+  gap: var(--space-m) var(--column-gap);
+}
+
+.sheet-figure {
+  grid-area: art;
+  margin: 0;
+}
+
+.results {
+  grid-area: result;
+}
+
+.sheet-figure figcaption,
+.chart figcaption {
+  padding: 0;
+  text-align: left;
+}
+
+.sheet-figure figcaption {
+  margin-top: var(--space-xs);
+  color: var(--secondary);
+  font-size: 0.9375rem;
+}
+
+.sheet-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.sh-line,
+.sh-plank,
+.sh-blade {
+  fill: var(--sheet-bg);
+  stroke: var(--sheet-ink);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  transition: fill 200ms ease-out, stroke 200ms ease-out;
+}
+
+.sh-thin,
+.sh-sea,
+.sh-edge,
+.sh-keel,
+.sh-shaft,
+.sh-free {
+  fill: none;
+  stroke: var(--sheet-ink);
+  stroke-linecap: round;
+}
+
+.sh-thin,
+.sh-sea { stroke-width: 1.6; }
+.sh-sea { opacity: 0.6; }
+.sh-edge { stroke-width: 3; }
+.sh-keel { stroke-width: 6; }
+.sh-shaft { stroke-width: 3; transition: stroke 200ms ease-out; }
+.sh-free { stroke: var(--new-plank); stroke-width: 2.2; stroke-dasharray: 3 3; }
+.sh-port { fill: var(--sheet-ink); }
+
+.sh-plate text,
+.sh-mark text {
+  font: 700 17px var(--font-sans);
+}
+
+.sh-plate text { fill: var(--sheet-ink); }
+.sh-mark circle { fill: var(--sheet-ink); stroke: var(--sheet-bg); stroke-width: 2.5; }
+.sh-mark text { fill: var(--sheet-bg); }
+.sh-mark-large { display: none; }
+.sh-mark-large text { font-size: 30px; }
+
+/* The part that a choice replaces turns gold. Nothing else on the sheet is gold. */
+#change-name:checked ~ .sheet-body .sh-plate .sh-line,
+#change-screen:checked ~ .sheet-body .sh-sail .sh-line,
+#change-database:checked ~ .sheet-body .oar-database .sh-blade,
+#change-vendor:checked ~ .sheet-body .oar-vendor .sh-blade,
+#change-all:checked ~ .sheet-body .sh-plank {
+  fill: var(--new-plank-soft);
+  stroke: var(--new-plank);
+}
+
+#change-database:checked ~ .sheet-body .oar-database .sh-shaft,
+#change-vendor:checked ~ .sheet-body .oar-vendor .sh-shaft {
+  stroke: var(--new-plank);
+  stroke-width: 7;
+}
+
+#change-name:checked ~ .sheet-body .sh-plate text {
+  fill: var(--new-plank);
+}
+
+.result {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
   padding: var(--space-m);
   border-radius: var(--radius-l);
   background: var(--surface);
 }
 
-.project .ship-say {
-  color: var(--text);
-  text-align: left;
+.result h3 {
+  margin: 0;
 }
 
-.project .ship-again {
-  margin-left: 0;
-}
-
-.parts {
+.result dl {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: var(--space-xs);
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2xs) var(--space-s);
+  margin: 0;
+}
+
+.result dt {
+  font-weight: var(--weight-strong);
+}
+
+.result dd {
+  margin: 0;
+}
+
+.legend {
+  grid-area: legend;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs) var(--space-s);
   margin: 0;
   padding: 0;
   list-style: none;
+  counter-reset: part;
+  font-size: 0.9375rem;
+  line-height: var(--leading-relaxed);
 }
 
-.part {
-  width: 100%;
-  min-height: 52px;
-  padding: var(--space-xs) var(--space-s);
-  border: 0;
-  border-radius: var(--radius-s);
-  background: var(--wood);
-  box-shadow: inset 0 -3px 0 var(--wood-line);
-  color: #fffcf6;
-  font: inherit;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
+.legend li {
+  display: grid;
+  grid-template-columns: 1.625rem minmax(0, 1fr);
+  column-gap: var(--space-2xs);
+  counter-increment: part;
 }
 
-.part[aria-pressed="true"] {
-  background: var(--new-plank);
-  box-shadow: inset 0 -3px 0 #c98f22;
-  color: #14324a;
+.legend li::before {
+  content: counter(part);
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  background: var(--sheet-ink);
+  color: var(--sheet-bg);
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
-.part:disabled {
-  cursor: default;
+.legend strong {
+  display: block;
 }
 
-/* --- Charts ------------------------------------------------------------------- */
+/* --- The story on papyrus ------------------------------------------------------------------------ */
+
+.section > .story {
+  margin-top: 0;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: var(--space-l) var(--column-gap);
+}
+
+.papyrus {
+  display: grid;
+  gap: var(--space-s);
+  margin: 0;
+  padding: clamp(1.25rem, 3.2vw, 2.75rem);
+  background-color: var(--papyrus);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(122, 80, 30, 0.11) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgba(122, 80, 30, 0.08) 0 2px, transparent 2px 9px);
+  box-shadow: inset 0 0 2.75rem rgba(122, 74, 24, 0.3);
+  color: var(--papyrus-ink);
+  clip-path: polygon(0.0% 1.29%, 4.5% 1.33%, 9.1% 1.25%, 13.6% 0.12%, 18.2% 0.83%, 22.7% 0.59%, 27.3% 0.74%, 31.8% 0.18%, 36.4% 0.27%, 40.9% 0.62%, 45.5% 0.31%, 50.0% 0.64%, 54.5% 0.03%, 59.1% 0.12%, 63.6% 0.99%, 68.2% 0.59%, 72.7% 0.72%, 77.3% 1.03%, 81.8% 0.50%, 86.4% 0.08%, 90.9% 1.10%, 95.5% 0.82%, 100.0% 0.92%, 99.44% 0.0%, 99.13% 4.5%, 99.67% 9.1%, 99.32% 13.6%, 99.67% 18.2%, 99.49% 22.7%, 99.41% 27.3%, 99.72% 31.8%, 99.92% 36.4%, 99.57% 40.9%, 99.35% 45.5%, 99.47% 50.0%, 99.60% 54.5%, 99.42% 59.1%, 99.84% 63.6%, 99.84% 68.2%, 99.71% 72.7%, 99.27% 77.3%, 99.82% 81.8%, 99.90% 86.4%, 99.91% 90.9%, 99.96% 95.5%, 99.75% 100.0%, 100.0% 99.20%, 95.5% 98.85%, 90.9% 99.54%, 86.4% 99.48%, 81.8% 99.60%, 77.3% 99.57%, 72.7% 98.91%, 68.2% 99.23%, 63.6% 99.64%, 59.1% 99.85%, 54.5% 98.90%, 50.0% 99.01%, 45.5% 98.84%, 40.9% 99.67%, 36.4% 99.24%, 31.8% 98.71%, 27.3% 99.17%, 22.7% 98.68%, 18.2% 99.77%, 13.6% 98.63%, 9.1% 99.92%, 4.5% 99.42%, 0.0% 99.97%, 0.73% 100.0%, 0.62% 95.5%, 0.88% 90.9%, 0.72% 86.4%, 0.85% 81.8%, 0.48% 77.3%, 0.89% 72.7%, 0.67% 68.2%, 0.31% 63.6%, 0.88% 59.1%, 0.34% 54.5%, 0.17% 50.0%, 0.07% 45.5%, 0.42% 40.9%, 0.18% 36.4%, 0.84% 31.8%, 0.86% 27.3%, 0.19% 22.7%, 0.09% 18.2%, 0.48% 13.6%, 0.15% 9.1%, 0.49% 4.5%, 0.73% 0.0%);
+}
+
+/* The Greek key, above and below the passage. */
+.papyrus::before,
+.papyrus::after {
+  content: "";
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M0 17H20M14 17V4H4V12H9' fill='none' stroke='%232a1b10' stroke-width='2.4'/%3E%3C/svg%3E") repeat-x left center;
+  opacity: 0.72;
+}
+
+.papyrus blockquote {
+  margin: 0;
+}
+
+.papyrus blockquote p {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-style: italic;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.papyrus figcaption {
+  padding: 0;
+  color: inherit;
+  font-size: 0.9375rem;
+  font-weight: var(--weight-strong);
+}
+
+.papyrus figcaption a {
+  color: inherit;
+}
+
+.papyrus :focus-visible {
+  outline-color: var(--papyrus-ink);
+}
+
+.story-text h2 {
+  margin: 0;
+}
+
+.story-text p {
+  margin: var(--space-s) 0 0;
+}
+
+.story-text .story-answer {
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+/* --- What it gives and what it costs -------------------------------------------------------------- */
+
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-l) var(--column-gap);
+}
+
+.ledger-col h3 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: var(--weight-strong);
+}
+
+.ledger-big {
+  margin: var(--space-2xs) 0 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(4.5rem, 9vw, 7rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.ledger-first {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+.ledger-col ul,
+.skip,
+.mistakes {
+  margin: var(--space-s) 0 0;
+  padding-left: 1.25em;
+  line-height: var(--leading-body);
+}
+
+.ledger-col li + li,
+.skip li + li {
+  margin-top: var(--space-xs);
+}
+
+.ledger-col .source {
+  margin-top: var(--space-s);
+}
+
+.steps-table h3 {
+  margin: 0;
+}
+
+.steps-table > * + * {
+  margin-top: var(--space-m);
+}
+
+/* --- Charts --------------------------------------------------------------------------------------- */
 
 .charts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: var(--space-l) var(--column-gap);
+  gap: var(--space-xl);
 }
 
 .chart {
   margin: 0;
+}
+
+/* Fixed columns: the width of a bar never depends on its own cell's content. */
+.chart table {
+  table-layout: fixed;
 }
 
 .chart table,
@@ -190,7 +588,7 @@
   font-family: var(--font-display, inherit);
   font-size: var(--text-item);
   font-weight: 600;
-  line-height: var(--leading-title);
+  line-height: var(--leading-snug);
   text-align: left;
 }
 
@@ -203,6 +601,7 @@
 }
 
 .chart tbody th {
+  width: 40%;
   padding: var(--space-2xs) var(--space-s) var(--space-2xs) 0;
   font-weight: 400;
   text-align: left;
@@ -210,7 +609,6 @@
 }
 
 .chart td {
-  width: 45%;
   padding-block: var(--space-2xs);
   white-space: nowrap;
   vertical-align: middle;
@@ -218,7 +616,7 @@
 
 .bar {
   display: inline-block;
-  width: calc(var(--v) / var(--max) * 70%);
+  width: calc(var(--v) / var(--max) * 86%);
   min-width: 3px;
   height: 0.9em;
   margin-right: var(--space-2xs);
@@ -242,7 +640,7 @@
   margin-top: var(--space-xs);
 }
 
-/* --- Before and after --------------------------------------------------------- */
+/* --- The tables of every step --------------------------------------------------------------------- */
 
 .table-wrap {
   overflow-x: auto;
@@ -262,6 +660,11 @@
   font-weight: 600;
 }
 
+.compare thead tr:first-child th[colspan] {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
 .compare tbody th {
   font-weight: 400;
 }
@@ -272,7 +675,6 @@
   border-radius: 999px;
   font-size: 0.9375rem;
   font-weight: 600;
-  white-space: nowrap;
 }
 
 .tag.cost {
@@ -288,82 +690,60 @@
   color: #14324a;
 }
 
-/* On a phone the comparison reads as one card per step. */
-@media (max-width: 640px) {
-  .compare thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
+/* --- The rules and the three places ---------------------------------------------------------------- */
 
-  .compare tr {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: end;
-    gap: var(--space-3xs) var(--space-s);
-    padding-block: var(--space-s);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .compare th,
-  .compare td {
-    padding: 0;
-    border: 0;
-  }
-
-  .compare tbody th {
-    grid-column: 1 / -1;
-    font-weight: 600;
-  }
-
-  .compare td::before {
-    display: block;
-    color: var(--secondary);
-    font-size: 0.875rem;
-  }
-
-  .compare td[data-label]::before { content: attr(data-label); }
-  .compare td:nth-of-type(3):empty { display: none; }
-  .compare td:nth-of-type(4) { grid-column: 1 / -1; }
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-l);
 }
 
-/* --- Gains, costs, when not ---------------------------------------------------- */
+.group h3 {
+  margin: 0;
+}
 
-.weigh {
+.group ol {
+  margin: var(--space-xs) 0 0;
+  padding-left: 1.75em;
+  font-size: 1rem;
+  line-height: var(--leading-relaxed);
+}
+
+.group li + li {
+  margin-top: var(--space-3xs);
+}
+
+.places {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
   gap: var(--space-l) var(--column-gap);
 }
 
-.weigh-col {
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-m);
-  border-radius: var(--radius-l);
-  background: var(--surface);
+.places-text h3 {
+  margin: 0;
 }
 
-.weigh-col ul,
-.mistakes,
-.start {
-  margin: var(--space-s) 0 0;
-  padding-left: 1.25em;
-  line-height: var(--leading-body);
+.places-text p {
+  margin: var(--space-xs) 0 0;
 }
 
-.weigh-col li + li,
-.start li + li {
-  margin-top: var(--space-xs);
+.places-art {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.weigh-col .source {
-  margin-top: auto;
-  padding-top: var(--space-s);
-}
+.pl-box rect { fill: var(--surface); }
+.pl-box text { fill: var(--text); font: 400 14px var(--font-sans); }
+.pl-box .pl-name { font-size: 18px; font-weight: 700; }
+.pl-core rect { fill: var(--new-plank); }
+.pl-core text { fill: #14324a; }
+.pl-out rect { fill: none; stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.pl-line { fill: none; stroke: var(--text); stroke-width: 2; }
+.pl-head { fill: var(--text); }
 
-/* --- Mistakes ----------------------------------------------------------------- */
+/* --- Mistakes, and the start ----------------------------------------------------------------------- */
 
 .mistakes {
   display: grid;
@@ -388,16 +768,151 @@
   margin-top: var(--space-3xs);
 }
 
-.section > .command + .command {
-  margin-top: var(--space-xs);
+.paths-own {
+  display: grid;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .plank {
-    transition: none;
+.path-own {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: var(--space-s) var(--column-gap);
+  padding-block: var(--space-m);
+  border-top: 1px solid var(--line);
+}
+
+.path-own h3 {
+  margin: 0;
+}
+
+.path-own p {
+  margin: var(--space-2xs) 0 0;
+}
+
+.path-commands {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+/* --- Narrow screens -------------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.ship-again[hidden] {
-  display: none;
+@media (max-width: 820px) {
+  .first,
+  .sheet-body,
+  .story,
+  .places,
+  .path-own,
+  .home .hero-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet-body {
+    grid-template-areas: "art" "result" "legend";
+  }
+}
+
+@media (max-width: 640px) {
+  /* The phone shows the stern, Theseus and the sail larger; the bow sails off the edge. */
+  .scene {
+    width: 165%;
+    max-width: none;
+    margin-left: -12%;
+  }
+
+  .ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chooser .choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chooser .choice:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .install .choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sh-mark-small { display: none; }
+  .sh-mark-large { display: inline; }
+
+  .pl-box .pl-sub { display: none; }
+  .pl-box .pl-name { font-size: 27px; transform: translateY(12px); }
+
+  .chart tbody th {
+    width: 52%;
+  }
+
+  .bar {
+    width: calc(var(--v) / var(--max) * 60%);
+  }
+
+  /* On a phone each step of a table reads as one card. */
+  .compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .compare tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-2xs) var(--space-s);
+    padding-block: var(--space-s);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .compare th,
+  .compare td {
+    padding: 0;
+    border: 0;
+  }
+
+  .compare tbody th,
+  .compare td:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .compare tbody th {
+    font-weight: 600;
+  }
+
+  .compare td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--secondary);
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-line,
+  .sh-plank,
+  .sh-blade,
+  .sh-shaft {
+    transition: none;
+  }
 }
