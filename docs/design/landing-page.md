@@ -9,7 +9,8 @@ The design record of the landing page: the brief, the options and where the work
 - **Ready:** an audit of the live page, and one board with the directions and the character. The board is a page for the owner, kept outside Git.
 - **Decided on 2026-12-30:** the open sea scene opens the page, and the shipyard drawing with the parts of the ship follows it. The character is in the scene only. The ship carries no made-up product name.
 - **Decided on 2026-12-30, the character:** a Greek sailor with a blue cloak. Of six faces that each changed one thing, the owner took the one that is wider at the jaw and cheeks.
-- **Next:** build the chosen direction in `site-source/`, with the phone layout designed at 375 px and 412 px. The owner sees the built page before it is published.
+- **Built on 2026-12-30:** the chosen direction, in `site-source/`. After the owner's first look: one dark scheme, the first screen in one column, motion in the scene, and the fixes under «The built page».
+- **Next:** the owner sees the built page again, and it is published on his yes.
 
 ## The brief
 
@@ -65,9 +66,15 @@ Exceptions to the shared rule for a first screen, until [martonpaulo/workbench#3
 
 - The shared hero takes a title, one button and one line. The sentence that says what Teseu is, and the install commands, are in Teseu's own fragment under them.
 - The hero's button must be a place on the page, so it says «Read the rules» and goes to the twenty rules. It no longer jumps to the end of the page.
-- The title and the button share the two columns of the commands, so the right column has one left edge.
+- The first screen is one column: the title, the sentence, the commands side by side, then the button with its line. Two columns left the commands alone on the right, in line with nothing.
 
 Not done, because the standards say otherwise: the header has no link to a section or to the repository. A header holds the site's own pages, and the footer holds the link to the source.
+
+The site has one scheme, a dark one, because its readers are developers. The site library knows only «system» and «light», so `site-source/site.json` says `"mode": "light"` and carries the dark colors as that one palette, and `site/styles/site.css` sets `color-scheme: dark`. [martonpaulo/workbench#3542](https://github.com/martonpaulo/workbench/issues/3542) asks the library for a dark mode of its own; when it has one, this goes back to plain data.
+
+Motion plays once when the page loads and ends in under five seconds, so it needs no pause control: the sea drifts and slows down, the ship rocks and settles, and three old planks drop out for three new ones. Its last frame is the still drawing, which is what a reader who asked for less motion sees.
+
+A large number shares its line with its unit («0 core files edited»), because a lone «0» read as a value that did not load. The passage on papyrus is upright: the display face ships no italic file, and a slanted upright reads badly. Both tables of steps share one set of column widths, and every chart starts its bars on one line.
 
 The header icon is now a rounded tile with clear corners, at the family's padding, so it shows no square on a ground of another color.
 

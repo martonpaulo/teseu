@@ -49,7 +49,7 @@
 /* --- 1. Tokens --------------------------------------------------------------- */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Palette. Accent text (eyebrows, links) is small, so it needs 4.5:1 on
      --bg: #0067d6 gives 4.9:1. Filled buttons carry their own foreground and
@@ -164,38 +164,7 @@
   --shadow-s: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-/* Appearance (#420): the visitor's choice sets data-theme on <html>: light,
-   dark, or none for System. The dark palette is written once, here, under the
-   system preference unless Light was chosen. site.mjs reads this block and
-   writes the same tokens under :root[data-theme="dark"] in styles/accent.css,
-   so an explicit Dark gets them too and the palette is never typed twice. Keep
-   the block to custom properties without comments, so site.mjs can read it. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #08090b;
-    --surface: rgba(255, 255, 255, 0.055);
-    --surface-strong: #1b1d21;
-    --text: #f5f5f7;
-    --secondary: #a1a1a6;
-    --line: rgba(255, 255, 255, 0.11);
-    --accent: #57a9ff;
-    --accent-hover: #79baff;
-    --button-primary-fg: #07111f;
-    --button-primary-bg: #57a9ff;
-    --button-primary-bg-hover: #79baff;
-    --shadow: 0 28px 90px rgba(0, 0, 0, 0.5);
-    --icon-shadow: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55));
-  }
-}
 
-/* Form controls and scrollbars follow an explicit choice too. */
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
 
 /* --- 2. Base ------------------------------------------------------------------ */
 
@@ -1000,71 +969,6 @@ figcaption {
 .site-footer a:hover,
 .site-header nav [aria-current] {
   color: var(--accent);
-}
-
-/* The appearance control (#420): one icon, with the browser's own menu of System,
-   Light and Dark laid over it unseen, so keys, touch and VoiceOver work as in any
-   menu. It is hidden without JavaScript, which the head's inline script marks with
-   .js before the first paint, so the header has its final shape from the start. */
-.theme-switch {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex: none;
-  justify-self: end;
-  gap: var(--space-3xs);
-  height: 2.75rem;
-  padding-inline: var(--space-xs);
-  margin-inline-end: calc(-1 * var(--space-xs));
-  border-radius: var(--radius-pill);
-  color: var(--secondary);
-}
-
-.theme-switch:is(:root:not(.js) *) {
-  display: none;
-}
-
-.theme-switch:hover {
-  color: var(--text);
-}
-
-.theme-switch svg {
-  display: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.theme-switch .is-more {
-  display: block;
-  width: 0.875rem;
-  height: 0.875rem;
-  stroke-width: 2.5;
-}
-
-.theme-switch .is-system:is(:root:not([data-theme]) *),
-.theme-switch .is-light:is([data-theme="light"] *),
-.theme-switch .is-dark:is([data-theme="dark"] *) {
-  display: block;
-}
-
-.theme-switch select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-.theme-switch:has(select:focus-visible) {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: -2px;
 }
 
 .site-footer {

@@ -143,17 +143,20 @@ function planks(p, fresh = []) {
   let n = 0;
   return STRAKES.map((row) => row.joints.slice(0, -1).map((x, i) => {
     n += 1;
-    return `<rect class="${p}-plank${fresh.includes(n) ? " is-new" : ""}" x="${x + 3}" y="${row.y}" width="${row.joints[i + 1] - x - 6}" height="32" rx="4"/>`;
+    const order = fresh.indexOf(n);
+    return `<rect class="${p}-plank${order < 0 ? "" : ` is-new" style="--order:${order}`}" x="${x + 3}" y="${row.y}" width="${row.joints[i + 1] - x - 6}" height="32" rx="4"/>`;
   }).join("")).join("\n      ");
 }
 
-/** The scene of the first screen: the galley at sea with three new planks, and Theseus on deck. The sea runs past both edges. */
+/** The scene of the first screen: the galley at sea with three new planks, and Theseus on deck. The sea runs past both edges.
+ *  The ship is one group, so site.css can rock it; the order of the new planks is the order in which they arrive. */
 function scene() {
   const oars = OARS.map(({ x }) => `<path class="sc-oar" d="M${x},352L${x - 40},462"/><path class="sc-blade" d="M${x - 35},448L${x - 46},478L${x - 38},480L${x - 29},451Z"/><circle class="sc-port" cx="${x}" cy="352" r="5"/>`).join("\n    ");
   return `<svg class="scene" viewBox="0 0 900 520" role="img" aria-label="The galley of Theseus at sea, with three new planks in its hull. Theseus stands on deck and holds the next plank.">
   <defs><clipPath id="scene-hull"><path d="${HULL}"/></clipPath></defs>
   <circle class="sc-sun" cx="640" cy="150" r="92"/>
   ${waves(410, 9, 75, "sc-sea-1", -1900, 2800)}
+  <g class="sc-ship">
   <path class="sc-rope" d="M440,66L142,172M440,66L788,244"/>
   <rect class="sc-spar" x="435" y="60" width="10" height="238" rx="3"/>
   <path class="sc-sail" d="M300,92H580C593,150 591,206 572,252H308C289,206 287,150 300,92Z"/>
@@ -165,7 +168,7 @@ function scene() {
   </g>
   <path class="sc-hull" d="${HULL}"/>
   <g clip-path="url(#scene-hull)">
-      ${planks("sc", [2, 6, 11])}
+      ${planks("sc", [6, 2, 11])}
   </g>
   <rect class="sc-hull" x="150" y="287" width="612" height="10" rx="3"/>
   <path class="sc-fan" d="M132,158Q120,140 104,138M139,152Q134,132 122,122M148,154Q150,134 144,120"/>
@@ -174,6 +177,7 @@ function scene() {
   <g>
     ${oars}
     <circle class="sc-port-free" cx="${FREE_PORT}" cy="352" r="6.5"/>
+  </g>
   </g>
   ${waves(452, 7, 60, "sc-sea-2", -1900, 2800)}
   ${waves(486, 6, 90, "sc-sea-3", -1900, 2800)}

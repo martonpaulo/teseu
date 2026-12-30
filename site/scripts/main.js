@@ -6,55 +6,6 @@ document.querySelectorAll("[data-site-year]").forEach((element) => {
   element.textContent = new Date().getFullYear();
 });
 
-// Appearance (#420): the header's System, Light and Dark menu. The inline
-// script in <head> already applied a stored choice before the first paint; this
-// selects the stored option, stores each new choice, and makes
-// the media that names the system appearance follow the choice: theme-color
-// metas and <picture> sources whose media is exactly (prefers-color-scheme:
-// dark) or (prefers-color-scheme: light) become "all" or "not all" for Light or
-// Dark, and get their own media back for System.
-const THEME_KEY = "theme";
-const SCHEME_MEDIA = /^\(prefers-color-scheme: (light|dark)\)$/;
-const readTheme = () => {
-  try {
-    const stored = localStorage.getItem(THEME_KEY);
-    return stored === "light" || stored === "dark" ? stored : "system";
-  } catch {
-    return "system";
-  }
-};
-const applyTheme = (theme) => {
-  const root = document.documentElement;
-  if (theme === "system") root.removeAttribute("data-theme");
-  else root.setAttribute("data-theme", theme);
-  const scheme = document.querySelector('meta[name="color-scheme"]');
-  if (scheme) scheme.setAttribute("content", theme === "system" ? "light dark" : theme);
-  document.querySelectorAll('meta[name="theme-color"][media], picture source[media]').forEach((element) => {
-    if (!element.dataset.media) {
-      if (!SCHEME_MEDIA.test(element.getAttribute("media"))) return;
-      element.dataset.media = element.getAttribute("media");
-    }
-    const own = element.dataset.media;
-    const media = theme === "system" ? own : own.match(SCHEME_MEDIA)[1] === theme ? "all" : "not all";
-    element.setAttribute("media", media);
-  });
-};
-const themeSwitch = document.querySelector("[data-theme-switch]");
-if (themeSwitch) {
-  const current = readTheme();
-  applyTheme(current);
-  themeSwitch.value = current;
-  themeSwitch.addEventListener("change", () => {
-    try {
-      if (themeSwitch.value === "system") localStorage.removeItem(THEME_KEY);
-      else localStorage.setItem(THEME_KEY, themeSwitch.value);
-    } catch {
-      // Storage can be blocked; the choice still applies to this page.
-    }
-    applyTheme(themeSwitch.value);
-  });
-}
-
 // A section's link stops clear of the sticky header (#2308): its height depends on
 // how many rows the nav takes, so it is measured, never guessed per width. The
 // stylesheet's value holds until this runs and without JavaScript.

@@ -1,9 +1,11 @@
 /* Teseu's own pieces on the shared look: the first screen with its scene, the sheet with the parts of the
    ship, the papyrus, the ledger, the charts, the tables, the rules and the start.
    Colors come from the look's tokens. The wood, the new plank, the sea and the sheet are the product's own,
-   named here once. scripts/landing_art.mjs writes the drawings; this file gives them their colors. */
+   named here once. scripts/landing_art.mjs writes the drawings; this file gives them their colors.
+   The site has one scheme, a dark one: it is night at sea, so the disc behind the sail is the moon. */
 
 :root {
+  color-scheme: dark;
   --wood: #8a5a36;
   --wood-dark: #744a2b;
   --keel: #5c3a21;
@@ -11,45 +13,20 @@
   --new-plank-soft: rgba(242, 184, 75, 0.3);
   --spar: #c9b79a;
   --oar: #c79a6b;
-  --sail: #f6efe0;
-  --seam: #dccfb6;
-  --sun: #f2b84b;
-  --sea-1: #2c6a8f;
-  --sea-2: #23587a;
-  --sea-3: #1d4866;
-  --sheet-bg: #10293d;
-  --sheet-ink: #ece4d2;
-  --sheet-muted: #b4c4d0;
-  --sheet-surface: #183b56;
-  --install-bg: #14324a;
-  --install-ink: #f6f1e7;
-  --papyrus: #e7d2a0;
-  --papyrus-ink: #2a1b10;
-}
-
-/* At night the sun is the moon, and the sea and the sheet go one step darker. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --sail: #e9dfca;
-    --sun: #f2ece0;
-    --sea-1: #1c4a66;
-    --sea-2: #163c54;
-    --sea-3: #102d41;
-    --sheet-bg: #0b1c2a;
-    --install-bg: #2e6d93;
-    --install-ink: #f2ece0;
-  }
-}
-
-:root[data-theme="dark"] {
   --sail: #e9dfca;
+  --seam: #dccfb6;
   --sun: #f2ece0;
   --sea-1: #1c4a66;
   --sea-2: #163c54;
   --sea-3: #102d41;
   --sheet-bg: #0b1c2a;
+  --sheet-ink: #ece4d2;
+  --sheet-muted: #b4c4d0;
+  --sheet-surface: #183b56;
   --install-bg: #2e6d93;
   --install-ink: #f2ece0;
+  --papyrus: #e7d2a0;
+  --papyrus-ink: #2a1b10;
 }
 
 /* --- Choices: radio buttons drawn as pills, so every choice works with no script ---------------- */
@@ -149,40 +126,62 @@
   overflow: hidden;
 }
 
-/* The title and the lead share the left column; the button, its line and the commands share the right one. */
-.home .hero-head {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--space-m) var(--column-gap);
+/* One column for the whole first screen, so every piece shares the left edge and the width of the page:
+   the title, the lead, the commands, the button, then the scene. The library's wrappers step aside so
+   their children share the grid. */
+.home .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "lead" "install" "get" "scene";
+  gap: var(--space-m);
+  text-align: left;
 }
 
+.home .hero-head,
+.home .hero > .demo,
+.first {
+  display: contents;
+}
+
+.home .hero h1 {
+  grid-area: title;
+  margin: 0;
+}
+
+/* The button and its line share one row. */
 .home .hero-get {
-  justify-items: start;
+  grid-area: get;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-m);
   width: auto;
   text-align: left;
 }
 
-.first {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  align-items: start;
-  gap: var(--space-m) var(--column-gap);
+.home .hero-note {
+  margin: 0;
 }
 
 .first-lead {
+  grid-area: lead;
   margin: 0;
   font-size: var(--text-lg);
   line-height: var(--leading-relaxed);
 }
 
 .install {
+  grid-area: install;
   display: grid;
   gap: var(--space-xs);
 }
 
+/* The two commands of a choice stand side by side and fill the page's width. */
 .pane {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
-  gap: var(--space-2xs);
+  gap: var(--space-2xs) var(--space-s);
 }
 
 .install .command,
@@ -200,6 +199,7 @@
 }
 
 .scene {
+  grid-area: scene;
   display: block;
   width: 100%;
   max-width: 60rem;
@@ -239,6 +239,42 @@
 .sc-fan { stroke: var(--wood-dark); stroke-width: 5; }
 .sc-keel { stroke: var(--keel); stroke-width: 9; }
 .sc-port-free { stroke: var(--sail); stroke-width: 2.5; stroke-dasharray: 3 3; }
+
+/* Motion, once on load and under five seconds, so it needs no pause control: the sea drifts by whole waves
+   and slows to a stop, the ship rocks and settles, and three old planks drop out for three new ones.
+   The last frame is the drawing with no motion, which is what a reader who asked for less motion gets. */
+.sc-sea-1 { animation: sea-1 4.8s cubic-bezier(0.3, 0.5, 0.35, 1) both; }
+.sc-sea-2 { animation: sea-2 4.8s cubic-bezier(0.3, 0.5, 0.35, 1) both; }
+.sc-sea-3 { animation: sea-3 4.8s cubic-bezier(0.3, 0.5, 0.35, 1) both; }
+
+.sc-ship {
+  transform-origin: 450px 404px;
+  animation: rock 4.8s ease-in-out both;
+}
+
+.sc-plank.is-new {
+  animation: new-plank 1.3s ease-in-out both;
+  animation-delay: calc(0.5s + var(--order) * 1.25s);
+}
+
+@keyframes sea-1 { from { transform: translateX(150px); } to { transform: none; } }
+@keyframes sea-2 { from { transform: translateX(-180px); } to { transform: none; } }
+@keyframes sea-3 { from { transform: translateX(180px); } to { transform: none; } }
+
+@keyframes rock {
+  0% { transform: translateY(0) rotate(0deg); }
+  20% { transform: translateY(-5px) rotate(-0.7deg); }
+  45% { transform: translateY(2px) rotate(0.5deg); }
+  70% { transform: translateY(-2px) rotate(-0.3deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes new-plank {
+  0% { fill: var(--wood); opacity: 1; transform: translateY(0); }
+  32% { fill: var(--wood); opacity: 0; transform: translateY(22px); }
+  33% { fill: var(--new-plank); opacity: 0; transform: translateY(-22px); }
+  100% { fill: var(--new-plank); opacity: 1; transform: translateY(0); }
+}
 
 /* --- The sheet: what do you want to change? ------------------------------------------------------ */
 
@@ -450,7 +486,7 @@
     repeating-linear-gradient(90deg, rgba(122, 80, 30, 0.08) 0 2px, transparent 2px 9px);
   box-shadow: inset 0 0 2.75rem rgba(122, 74, 24, 0.3);
   color: var(--papyrus-ink);
-  clip-path: polygon(0.0% 1.29%, 4.5% 1.33%, 9.1% 1.25%, 13.6% 0.12%, 18.2% 0.83%, 22.7% 0.59%, 27.3% 0.74%, 31.8% 0.18%, 36.4% 0.27%, 40.9% 0.62%, 45.5% 0.31%, 50.0% 0.64%, 54.5% 0.03%, 59.1% 0.12%, 63.6% 0.99%, 68.2% 0.59%, 72.7% 0.72%, 77.3% 1.03%, 81.8% 0.50%, 86.4% 0.08%, 90.9% 1.10%, 95.5% 0.82%, 100.0% 0.92%, 99.44% 0.0%, 99.13% 4.5%, 99.67% 9.1%, 99.32% 13.6%, 99.67% 18.2%, 99.49% 22.7%, 99.41% 27.3%, 99.72% 31.8%, 99.92% 36.4%, 99.57% 40.9%, 99.35% 45.5%, 99.47% 50.0%, 99.60% 54.5%, 99.42% 59.1%, 99.84% 63.6%, 99.84% 68.2%, 99.71% 72.7%, 99.27% 77.3%, 99.82% 81.8%, 99.90% 86.4%, 99.91% 90.9%, 99.96% 95.5%, 99.75% 100.0%, 100.0% 99.20%, 95.5% 98.85%, 90.9% 99.54%, 86.4% 99.48%, 81.8% 99.60%, 77.3% 99.57%, 72.7% 98.91%, 68.2% 99.23%, 63.6% 99.64%, 59.1% 99.85%, 54.5% 98.90%, 50.0% 99.01%, 45.5% 98.84%, 40.9% 99.67%, 36.4% 99.24%, 31.8% 98.71%, 27.3% 99.17%, 22.7% 98.68%, 18.2% 99.77%, 13.6% 98.63%, 9.1% 99.92%, 4.5% 99.42%, 0.0% 99.97%, 0.73% 100.0%, 0.62% 95.5%, 0.88% 90.9%, 0.72% 86.4%, 0.85% 81.8%, 0.48% 77.3%, 0.89% 72.7%, 0.67% 68.2%, 0.31% 63.6%, 0.88% 59.1%, 0.34% 54.5%, 0.17% 50.0%, 0.07% 45.5%, 0.42% 40.9%, 0.18% 36.4%, 0.84% 31.8%, 0.86% 27.3%, 0.19% 22.7%, 0.09% 18.2%, 0.48% 13.6%, 0.15% 9.1%, 0.49% 4.5%, 0.73% 0.0%);
+  clip-path: polygon(0.73% 1.29%, 4.5% 1.33%, 9.1% 1.25%, 13.6% 0.12%, 18.2% 0.83%, 22.7% 0.59%, 27.3% 0.74%, 31.8% 0.18%, 36.4% 0.27%, 40.9% 0.62%, 45.5% 0.31%, 50.0% 0.64%, 54.5% 0.03%, 59.1% 0.12%, 63.6% 0.99%, 68.2% 0.59%, 72.7% 0.72%, 77.3% 1.03%, 81.8% 0.50%, 86.4% 0.08%, 90.9% 1.10%, 95.5% 0.82%, 99.44% 0.92%, 99.13% 4.5%, 99.67% 9.1%, 99.32% 13.6%, 99.67% 18.2%, 99.49% 22.7%, 99.41% 27.3%, 99.72% 31.8%, 99.92% 36.4%, 99.57% 40.9%, 99.35% 45.5%, 99.47% 50.0%, 99.60% 54.5%, 99.42% 59.1%, 99.84% 63.6%, 99.84% 68.2%, 99.71% 72.7%, 99.27% 77.3%, 99.82% 81.8%, 99.90% 86.4%, 99.91% 90.9%, 99.96% 95.5%, 99.75% 99.20%, 95.5% 98.85%, 90.9% 99.54%, 86.4% 99.48%, 81.8% 99.60%, 77.3% 99.57%, 72.7% 98.91%, 68.2% 99.23%, 63.6% 99.64%, 59.1% 99.85%, 54.5% 98.90%, 50.0% 99.01%, 45.5% 98.84%, 40.9% 99.67%, 36.4% 99.24%, 31.8% 98.71%, 27.3% 99.17%, 22.7% 98.68%, 18.2% 99.77%, 13.6% 98.63%, 9.1% 99.92%, 4.5% 99.42%, 0.73% 99.97%, 0.62% 95.5%, 0.88% 90.9%, 0.72% 86.4%, 0.85% 81.8%, 0.48% 77.3%, 0.89% 72.7%, 0.67% 68.2%, 0.31% 63.6%, 0.88% 59.1%, 0.34% 54.5%, 0.17% 50.0%, 0.07% 45.5%, 0.42% 40.9%, 0.18% 36.4%, 0.84% 31.8%, 0.86% 27.3%, 0.19% 22.7%, 0.09% 18.2%, 0.48% 13.6%, 0.15% 9.1%, 0.49% 4.5%);
 }
 
 /* The Greek key, above and below the passage. */
@@ -470,8 +506,7 @@
   margin: 0;
   font-family: var(--font-display, inherit);
   font-size: clamp(1.125rem, 1.6vw, 1.375rem);
-  font-style: italic;
-  line-height: 1.5;
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
@@ -518,18 +553,32 @@
   font-weight: var(--weight-strong);
 }
 
+/* A number never stands alone: its unit shares its line, so «0» reads as a count and not as a missing value. */
 .ledger-big {
-  margin: var(--space-2xs) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-s);
+  margin: var(--space-xs) 0 0;
   font-family: var(--font-display, inherit);
-  font-size: clamp(4.5rem, 9vw, 7rem);
   font-weight: 700;
+  line-height: 1;
+}
+
+.ledger-n {
+  font-size: clamp(4.5rem, 9vw, 7rem);
   font-variant-numeric: tabular-nums;
-  line-height: 0.95;
   letter-spacing: -0.03em;
 }
 
+.ledger-unit {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+}
+
 .ledger-first {
-  margin: var(--space-xs) 0 0;
+  margin: var(--space-s) 0 0;
   font-size: var(--text-lg);
   line-height: var(--leading-relaxed);
 }
@@ -551,12 +600,29 @@
   margin-top: var(--space-s);
 }
 
-.steps-table h3 {
+/* A heading stays close to its own text, and far from what came before it. */
+.section > .steps-table {
+  margin-top: var(--space-2xl);
+}
+
+.steps-table > h3 {
   margin: 0;
 }
 
-.steps-table > * + * {
-  margin-top: var(--space-m);
+.steps-table > h3 + p {
+  margin: var(--space-xs) 0 0;
+}
+
+.steps-table > .table-wrap {
+  margin-top: var(--space-l);
+}
+
+.steps-table > .source {
+  margin: var(--space-s) 0 0;
+}
+
+.steps-table > .source + .table-wrap {
+  margin-top: var(--space-xl);
 }
 
 /* --- Charts --------------------------------------------------------------------------------------- */
@@ -584,7 +650,7 @@
 
 .chart caption,
 .compare caption {
-  margin-bottom: var(--space-xs);
+  padding-bottom: var(--space-xs);
   font-family: var(--font-display, inherit);
   font-size: var(--text-item);
   font-weight: 600;
@@ -600,8 +666,12 @@
   clip-path: inset(50%);
 }
 
+/* The labels take the width of the longest one, and every chart starts its bars on the same line. */
+.chart .col-label {
+  width: 22rem;
+}
+
 .chart tbody th {
-  width: 40%;
   padding: var(--space-2xs) var(--space-s) var(--space-2xs) 0;
   font-weight: 400;
   text-align: left;
@@ -616,7 +686,7 @@
 
 .bar {
   display: inline-block;
-  width: calc(var(--v) / var(--max) * 86%);
+  width: calc(var(--v) / var(--max) * 90%);
   min-width: 3px;
   height: 0.9em;
   margin-right: var(--space-2xs);
@@ -645,6 +715,14 @@
 .table-wrap {
   overflow-x: auto;
 }
+
+.compare {
+  table-layout: fixed;
+}
+
+.compare .col-step { width: 30%; }
+.compare .col-count { width: 7%; }
+.compare .col-result { width: 28%; }
 
 .compare th,
 .compare td {
@@ -695,22 +773,34 @@
 .groups {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-l);
+  gap: var(--space-s) var(--space-l);
+}
+
+/* A group lends its two rows to the grid, so a title of two lines does not push its own list down alone. */
+.group {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
 }
 
 .group h3 {
+  align-self: end;
   margin: 0;
 }
 
 .group ol {
-  margin: var(--space-xs) 0 0;
+  margin: 0;
   padding-left: 1.75em;
   font-size: 1rem;
-  line-height: var(--leading-relaxed);
+  line-height: 1.3;
 }
 
 .group li + li {
-  margin-top: var(--space-3xs);
+  margin-top: var(--space-xs);
+}
+
+.section > .places {
+  margin-top: var(--space-2xl);
 }
 
 .places {
@@ -803,12 +893,14 @@
 }
 
 @media (max-width: 820px) {
-  .first,
   .sheet-body,
   .story,
   .places,
-  .path-own,
-  .home .hero-head {
+  .path-own {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pane {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -853,8 +945,16 @@
   .pl-box .pl-sub { display: none; }
   .pl-box .pl-name { font-size: 27px; transform: translateY(12px); }
 
-  .chart tbody th {
+  .chart .col-label {
     width: 52%;
+  }
+
+  .groups {
+    row-gap: var(--space-xs);
+  }
+
+  .group + .group {
+    margin-top: var(--space-m);
   }
 
   .bar {
@@ -862,6 +962,16 @@
   }
 
   /* On a phone each step of a table reads as one card. */
+  .compare,
+  .compare caption,
+  .compare tbody {
+    display: block;
+  }
+
+  .compare colgroup {
+    display: none;
+  }
+
   .compare thead {
     position: absolute;
     width: 1px;
@@ -909,6 +1019,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sc-sea-1,
+  .sc-sea-2,
+  .sc-sea-3,
+  .sc-ship,
+  .sc-plank.is-new {
+    animation: none;
+  }
+
   .sh-line,
   .sh-plank,
   .sh-blade,

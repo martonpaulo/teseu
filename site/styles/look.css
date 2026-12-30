@@ -257,10 +257,6 @@ kbd.is-mark {
   text-underline-offset: 0.3em;
 }
 
-.theme-switch {
-  color: var(--text);
-}
-
 .site-footer {
   margin-top: 0;
   border-top: 1px solid var(--line);

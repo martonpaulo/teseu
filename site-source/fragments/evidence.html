@@ -4,8 +4,8 @@
   <div class="ledger">
     <article class="ledger-col" aria-labelledby="gains-title">
       <h3 id="gains-title">What it gives</h3>
-      <p class="ledger-big">0</p>
-      <p class="ledger-first">files of the core edited in three growth steps of a Go server. The usual layout edited its rule file in every step.</p>
+      <p class="ledger-big"><span class="ledger-n">0</span> <span class="ledger-unit">core files edited</span></p>
+      <p class="ledger-first">In three growth steps of a Go server. The usual layout edited its rule file in every step.</p>
       <ul>
         <li>A second client needed no copy of a rule. The usual layout copied the rule of who may cancel into two clients, and both read the wrong time zone.</li>
         <li>An old build refused data from a newer version, with one sentence. The usual build wrote over it, exited with 0 and lost the data.</li>
@@ -14,8 +14,8 @@
     </article>
     <article class="ledger-col" aria-labelledby="costs-title">
       <h3 id="costs-title">What it costs</h3>
-      <p class="ledger-big">3×</p>
-      <p class="ledger-first">the size on day one, about: 32 files and 1,774 lines, against 10 files and 643 lines.</p>
+      <p class="ledger-big"><span class="ledger-n">3×</span> <span class="ledger-unit">the size on day one</span></p>
+      <p class="ledger-first">About 32 files and 1,774 lines, against 10 files and 643 lines.</p>
       <ul>
         <li>A new rule of the product touched more: 12 files added and 18 edited, against 3 and 8.</li>
         <li>On a small browser extension there was no clear gain: 4 and 7 files edited with the rules, where a count of the code says 4 to 6 without them.</li>
@@ -29,6 +29,7 @@
     <div class="table-wrap">
       <table class="compare">
         <caption>A Go server, three steps</caption>
+        <colgroup><col class="col-step"><col class="col-count" span="6"><col class="col-result"></colgroup>
         <thead>
           <tr><th scope="col" rowspan="2">Step</th><th scope="colgroup" colspan="2">Files added</th><th scope="colgroup" colspan="2">Files edited</th><th scope="colgroup" colspan="2">Rule files edited</th><th scope="col" rowspan="2">Result</th></tr>
           <tr><th scope="col">Teseu</th><th scope="col">Usual</th><th scope="col">Teseu</th><th scope="col">Usual</th><th scope="col">Teseu</th><th scope="col">Usual</th></tr>
@@ -44,6 +45,7 @@
     <div class="table-wrap">
       <table class="compare">
         <caption>A server for booking rooms, built blind, four steps</caption>
+        <colgroup><col class="col-step"><col class="col-count" span="6"><col class="col-result"></colgroup>
         <thead>
           <tr><th scope="col" rowspan="2">Step</th><th scope="colgroup" colspan="2">Files added</th><th scope="colgroup" colspan="2">Files edited</th><th scope="colgroup" colspan="2">Rule files edited</th><th scope="col" rowspan="2">Result</th></tr>
           <tr><th scope="col">Teseu</th><th scope="col">Usual</th><th scope="col">Teseu</th><th scope="col">Usual</th><th scope="col">Teseu</th><th scope="col">Usual</th></tr>
