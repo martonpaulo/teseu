@@ -27,21 +27,22 @@ const scene = document.querySelector(".scene");
 if (scene) {
   const root = document.documentElement;
   const parts = [...scene.querySelectorAll(".sc-swap")];
-  let replaced = scene.querySelectorAll('.sc-swap:not([data-design="0"])').length;
+  const replaced = new Set(scene.querySelectorAll('.sc-swap:not([data-design="0"])'));
   const count = document.querySelector("[data-scene-count]");
   const ask = document.querySelector("[data-scene-ask]");
   const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const say = () => {
-    // Every replacement counts, the reader's and the scene's own. Past the number of parts, the old question.
-    if (count) count.textContent = `${replaced} parts replaced so far.`;
-    if (ask) ask.hidden = replaced < parts.length;
+    // The count is of parts, the reader's and the scene's own: a part replaced twice is one part. When
+    // every part is new, the old question.
+    if (count) count.textContent = replaced.size < parts.length ? `${replaced.size} of ${parts.length} parts replaced.` : `All ${parts.length} parts replaced.`;
+    if (ask) ask.hidden = replaced.size < parts.length;
   };
   const replace = (part) => {
     part.dataset.design = String((Number(part.dataset.design) + 1) % 4);
     part.classList.remove("is-fresh");
     part.getBoundingClientRect(); // The browser forgets the last arrival, so this one plays.
     part.classList.add("is-fresh");
-    replaced += 1;
+    replaced.add(part);
     say();
   };
 
@@ -87,7 +88,10 @@ if (scene) {
   }).observe(scene);
   setInterval(() => {
     if (inWindow && !document.hidden && !lessMotion.matches && !root.classList.contains("motion-paused")) {
-      replace(parts[Math.floor(Math.random() * parts.length)]);
+      // The scene replaces a part that is still the first one, while there is one, so its count goes up.
+      const old = parts.filter((part) => !replaced.has(part));
+      const from = old.length ? old : parts;
+      replace(from[Math.floor(Math.random() * from.length)]);
     }
   }, 2400);
 }
