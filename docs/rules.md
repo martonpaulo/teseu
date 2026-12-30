@@ -236,6 +236,8 @@ Example: [`leftovers.py`](../examples/python/tool/leftovers.py).
 
 Each part builds and tests with only what it uses. Its check has a limit of seconds and of memory in the project's record. The record says whether the limit is for a cold build or a warm one. A check that passes its limit fails, and it is stopped when it runs far past it. One slow run on a busy computer is noise, so a tool may judge the median of the last few runs.
 
+Those runs are a measured record: nothing can build them again. A measured record lives in a state folder, of the computer or of the project, never in a cache, because a cleanup may empty a cache at any time. A versioned snapshot of it may be in Git, but the working file is not. The checker, for example, keeps its check times in `.teseu/runs.json`, a folder that Git ignores and that holds no cache ([the checker's budget](reference/checker.md#the-budget)).
+
 A change runs the checks of the parts that it touches and of the parts that use them. A file that a test reads, such as a sample of stored data, belongs to the part that reads it. The full run belongs to the main branch.
 
 Example: [`budget.py`](../examples/python/tool/budget.py), and [the checker](reference/checker.md) for a whole project.
