@@ -73,6 +73,8 @@
         <span>Teseu</span>
       </a>
       <nav aria-label="Site pages">
+        <a href="/rules/">Rules</a>
+        <a href="/claude-code/">Claude Code</a>
         <a href="/privacy/">Privacy</a>
       </nav>
     </div>
@@ -90,24 +92,9 @@
       <div class="demo" id="demo" role="region" aria-label="Install Teseu">
         <div class="first">
           <p class="first-lead">Teseu is twenty rules for the shape of a software project, with a checker and a skill for Claude.</p>
-          <fieldset class="install" aria-label="Install Teseu">
-            <input class="choice-input" type="radio" name="install" id="install-check" value="check" checked>
-            <input class="choice-input" type="radio" name="install" id="install-claude" value="claude">
-            <div class="choices">
-              <label class="choice" for="install-check">Checker</label>
-              <label class="choice" for="install-claude">Claude Code</label>
-            </div>
-            <div class="panes">
-              <div class="pane pane-check">
-                <p class="command" data-copy><code>pip install teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
-                <p class="command" data-copy><code>teseu check</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
-              </div>
-              <div class="pane pane-claude">
-                <p class="command" data-copy><code>/plugin marketplace add martonpaulo/<wbr>teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
-                <p class="command" data-copy><code>/plugin install teseu@<wbr>teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
-              </div>
-            </div>
-          </fieldset>
+          <div class="first-command">
+            <p class="command" data-copy><code>pip install teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+          </div>
         </div>
         <svg class="scene" viewBox="0 44 900 476" role="group" aria-label="The galley of Theseus at sea, with three new planks in its hull. Theseus stands on deck and holds the next plank.">
           <defs><clipPath id="scene-hull"><path d="M132,296H770L778,246Q790,234 801,246L797,318Q813,356 864,380L812,399Q790,405 760,409C600,433 300,433 196,411C150,399 112,356 100,296C92,246 100,196 127,160Q141,146 153,160C134,196 126,250 132,296Z"/></clipPath><clipPath id="scene-torn"><path d="M300,92H580C592,150 590,200 574,244L540,226L506,252L472,228L438,256L404,230L370,254L336,228L306,246C290,200 288,150 300,92Z"/></clipPath>
@@ -206,7 +193,7 @@
           <svg class="motion-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
           <span class="visually-hidden">Pause the motion</span>
         </button>
-        <p class="scene-say" data-scene-say hidden>Press a part of the ship to replace it. <span data-scene-count></span></p>
+        <p class="scene-say" data-scene-say hidden>Press a part of the ship to replace it. <span data-scene-count></span><a href="#paradox" data-scene-ask hidden>Is it the same ship?</a></p>
       </div>
     </section>
 
@@ -471,58 +458,10 @@
       <p class="source"><strong>Source:</strong> <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#what-was-read" rel="noopener">What was read<span class="visually-hidden"> (opens in a new tab)</span></a>. <strong>Limits:</strong> the repositories of one person, most of them private. The counts are floors: about 60 % of the changes were found, and 6.5 % of 170 labels read again were wrong. They say what went wrong there, and do not show that Teseu cures it. No hour of work was measured.</p>
     </section>
 
-    <section class="section" id="rules" aria-labelledby="rules-title">
-      <h2 id="rules-title">Twenty rules, in four groups</h2>
-      <p>Each rule has a name, a reason and a short example that runs. Each group opens its part of the rules page.</p>
-      <div class="groups">
-        <article class="group">
-          <h3>The shape</h3>
-          <ol start="1">
-            <li>Three places</li>
-            <li>A list of what the core may use</li>
-            <li>One adapter for each outside thing you use</li>
-            <li>One place joins the parts</li>
-            <li>The form is a part</li>
-            <li>A rule lives where every client reaches it</li>
-            <li>Growth adds and does not move</li>
-          </ol>
-          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#the-shape" rel="noopener">Read rules 1 to 7<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-        </article>
-        <article class="group">
-          <h3>What changes, and what must not</h3>
-          <ol start="8">
-            <li>The name is data</li>
-            <li>Frozen values are written down</li>
-            <li>Stored data has one owner and one version</li>
-            <li>Choices are recorded, not assumed</li>
-          </ol>
-          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#what-changes-and-what-must-not" rel="noopener">Read rules 8 to 11<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-        </article>
-        <article class="group">
-          <h3>Promises</h3>
-          <ol start="12">
-            <li>A version number says what it promises</li>
-            <li>A channel is a promise, not a feeling</li>
-            <li>An API has a version of its own</li>
-            <li>Know what others promise you</li>
-            <li>Leaving is planned</li>
-          </ol>
-          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#promises" rel="noopener">Read rules 12 to 16<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-        </article>
-        <article class="group">
-          <h3>Proof</h3>
-          <ol start="17">
-            <li>Each part is checked alone, with a budget</li>
-            <li>A check proves that it can fail</li>
-            <li>A decision is a pure function</li>
-            <li>A broken rule is written down</li>
-          </ol>
-          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#proof" rel="noopener">Read rules 17 to 20<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-        </article>
-      </div>
+    <section class="section" id="rules" aria-labelledby="places-title">
+      <h2 id="places-title">Three places, from the first commit</h2>
       <div class="places">
         <div class="places-text">
-          <h3>Three places, from the first commit</h3>
           <p>The core holds the rules of the product. Each edge is one adapter for one outside thing. A form is how the product reaches people or programs. An arrow means «uses». The core uses nothing outside itself, so a new screen or a new vendor does not touch the rules of your product.</p>
         </div>
         <svg class="places-art" viewBox="0 0 640 220" role="img" aria-label="Four boxes. The form uses the core and the edges. The edges use the core and the outside. The core uses nothing.">
@@ -537,6 +476,7 @@
           <g class="pl-box pl-out"><rect x="490" y="138" width="140" height="64" rx="10"/><text x="560" y="167" text-anchor="middle" class="pl-name">Outside</text><text x="560" y="187" text-anchor="middle" class="pl-sub">a database, a vendor</text></g>
         </svg>
       </div>
+      <p><a href="/rules/">Read the twenty rules</a></p>
     </section>
 
     <section class="section" id="mistakes" aria-labelledby="mistakes-title">

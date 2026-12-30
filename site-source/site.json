@@ -82,6 +82,14 @@
   ],
   "nav": [
     {
+      "label": "Rules",
+      "href": "/rules/"
+    },
+    {
+      "label": "Claude Code",
+      "href": "/claude-code/"
+    },
+    {
       "label": "Privacy",
       "href": "/privacy/"
     }
@@ -133,7 +141,7 @@
         },
         {
           "type": "fragment",
-          "name": "rules"
+          "name": "places"
         },
         {
           "type": "fragment",
@@ -146,6 +154,40 @@
         {
           "type": "fragment",
           "name": "start"
+        }
+      ]
+    },
+    {
+      "path": "rules/index.html",
+      "title": "The twenty rules | Teseu",
+      "crumb": "Rules",
+      "description": "The twenty rules of Teseu in four groups: the shape, what changes and what must not, promises, and proof. Each group links to its full text.",
+      "sections": [
+        {
+          "type": "page-hero",
+          "title": "The twenty rules",
+          "summary": "Each rule has a name, a reason and a short example that runs."
+        },
+        {
+          "type": "fragment",
+          "name": "rules"
+        }
+      ]
+    },
+    {
+      "path": "claude-code/index.html",
+      "title": "Teseu in Claude Code | Teseu",
+      "crumb": "Claude Code",
+      "description": "Install the Teseu skill in Claude Code with two commands. It reads the rules at the version that your project pins, and says which ones do not fit.",
+      "sections": [
+        {
+          "type": "page-hero",
+          "title": "Teseu in Claude Code",
+          "summary": "A skill that reads the rules with you, and says which ones do not fit your project."
+        },
+        {
+          "type": "fragment",
+          "name": "claude"
         }
       ]
     },

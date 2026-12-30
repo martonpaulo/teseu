@@ -2,7 +2,7 @@
 // The drawings of the landing page, and the three fragments that hold them or repeat their words:
 // the first screen (the scene), the sheet with the parts of the ship, and the start.
 //
-//   node scripts/landing_art.mjs           write site-source/fragments/{scene,change,start}.html
+//   node scripts/landing_art.mjs           write site-source/fragments/{scene,change,start,claude}.html
 //   node scripts/landing_art.mjs --check   exit 1 when a fragment differs from what this file writes
 //
 // Each drawing has one geometry, written once here. The page shows its first state with no script:
@@ -298,23 +298,11 @@ const radios = (group, items) => items.map(({ id }, i) =>
   `<input class="choice-input" type="radio" name="${group}" id="${group}-${id}" value="${id}"${i ? "" : " checked"}>`).join("\n    ");
 const labels = (group, items) => items.map(({ id, label }) => `<label class="choice" for="${group}-${id}">${label}</label>`).join("\n      ");
 
-/** The two ways to install, each with its two commands, so the two choices take the same room. */
-const INSTALL = [
-  { id: "check", label: "Checker", commands: COMMANDS.check },
-  { id: "claude", label: "Claude Code", commands: COMMANDS.claude },
-];
-
 const sceneFragment = () => `<div class="first">
   <p class="first-lead">Teseu is twenty rules for the shape of a software project, with a checker and a skill for Claude.</p>
-  <fieldset class="install" aria-label="Install Teseu">
-    ${radios("install", INSTALL)}
-    <div class="choices">
-      ${labels("install", INSTALL)}
-    </div>
-    <div class="panes">
-      ${INSTALL.map(({ id, commands }) => `<div class="pane pane-${id}">\n        ${commands.map(command).join("\n        ")}\n      </div>`).join("\n      ")}
-    </div>
-  </fieldset>
+  <div class="first-command">
+    ${command(COMMANDS.check[0])}
+  </div>
 </div>
 ${scene()}
 <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" hidden>
@@ -322,7 +310,7 @@ ${scene()}
   <svg class="motion-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
   <span class="visually-hidden">Pause the motion</span>
 </button>
-<p class="scene-say" data-scene-say hidden>Press a part of the ship to replace it. <span data-scene-count></span></p>
+<p class="scene-say" data-scene-say hidden>Press a part of the ship to replace it. <span data-scene-count></span><a href="#paradox" data-scene-ask hidden>Is it the same ship?</a></p>
 `;
 
 const changeFragment = () => `<section class="section sheet" id="change" aria-labelledby="change-title">
@@ -395,7 +383,29 @@ const startFragment = () => `<section class="section" id="start" aria-labelledby
 </section>
 `;
 
-const files = { "scene.html": sceneFragment(), "change.html": changeFragment(), "start.html": startFragment() };
+/** The page of the skill for Claude Code: its commands, what it does, and the same rules for another agent. */
+const claudeFragment = () => `<section class="section" id="install" aria-labelledby="install-title">
+  <h2 id="install-title">Install the skill</h2>
+  <div class="claude">
+    <div class="path-commands">
+      ${COMMANDS.claude.map(command).join("\n      ")}
+    </div>
+    <p>Then describe your project, or the change that you want to make. The skill reads the rules at the version that your project pins, and says which ones do not fit.</p>
+    <p>It reads the public rules page on GitHub and your project's files, and sends nothing anywhere. <a href="/privacy/">Privacy</a> has the rest.</p>
+  </div>
+</section>
+<section class="section" id="other-agent" aria-labelledby="other-agent-title">
+  <h2 id="other-agent-title">With another agent</h2>
+  <div class="claude">
+    <p>Give it this text. It reads the same rules.</p>
+    <div class="path-commands">
+      ${COMMANDS.agent.map(command).join("\n      ")}
+    </div>
+  </div>
+</section>
+`;
+
+const files = { "scene.html": sceneFragment(), "change.html": changeFragment(), "start.html": startFragment(), "claude.html": claudeFragment() };
 const check = process.argv.includes("--check");
 let drift = 0;
 for (const [name, text] of Object.entries(files)) {

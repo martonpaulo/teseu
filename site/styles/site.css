@@ -50,10 +50,10 @@
 
 /* --- Choices: radio buttons drawn as pills, so every choice works with no script ---------------- */
 
-.install,
 .chooser {
   min-width: 0;
-  margin: 0;
+  margin-inline: 0;
+  margin-bottom: 0;
   padding: 0;
   border: 0;
 }
@@ -85,19 +85,15 @@
   cursor: pointer;
 }
 
-.panes,
 .results {
   display: grid;
 }
 
-.pane,
 .result {
   grid-area: 1 / 1;
   visibility: hidden;
 }
 
-#install-check:checked ~ .choices [for="install-check"],
-#install-claude:checked ~ .choices [for="install-claude"],
 #change-name:checked ~ .choices [for="change-name"],
 #change-database:checked ~ .choices [for="change-database"],
 #change-screen:checked ~ .choices [for="change-screen"],
@@ -108,8 +104,6 @@
   color: var(--bg);
 }
 
-#install-check:focus-visible ~ .choices [for="install-check"],
-#install-claude:focus-visible ~ .choices [for="install-claude"],
 #change-name:focus-visible ~ .choices [for="change-name"],
 #change-database:focus-visible ~ .choices [for="change-database"],
 #change-screen:focus-visible ~ .choices [for="change-screen"],
@@ -119,8 +113,6 @@
   outline-offset: 3px;
 }
 
-#install-check:checked ~ .panes .pane-check,
-#install-claude:checked ~ .panes .pane-claude,
 #change-name:checked ~ .sheet-body .result-name,
 #change-database:checked ~ .sheet-body .result-database,
 #change-screen:checked ~ .sheet-body .result-screen,
@@ -137,15 +129,15 @@
   overflow: hidden;
 }
 
-/* The first screen, in one column with one left edge: the title, one sentence, then two groups, then
-   the ship, which is the thing to look at and to press. The first group is the choice of how to install
-   and the command of that choice; the second is the button with its line. The space between two groups
-   is twice the space inside one, so nothing looks glued to its neighbor. The library's wrappers step
-   aside so their children share one grid. */
+/* The first screen, in one column with one left edge: the title, one sentence, one row with the command
+   and its line, then the ship, which is the thing to look at and to press. The rules and the skill for
+   Claude Code are pages of their own, in the header. The library's hero needs a button, and this page's
+   action is a command, so the button is hidden (docs/design/landing-page.md has the exception). The
+   library's wrappers step aside so their children share one grid. */
 .home .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "title" "lead" "install" "get" "scene" "say";
+  grid-template-areas: "title" "lead" "command" "note" "scene" "say";
   justify-items: start;
   gap: var(--space-l);
   text-align: left;
@@ -153,8 +145,13 @@
 
 .home .hero-head,
 .home .hero > .demo,
+.home .hero-get,
 .first {
   display: contents;
+}
+
+.home .hero-get .button {
+  display: none;
 }
 
 .home .hero h1 {
@@ -169,51 +166,30 @@
   line-height: var(--leading-relaxed);
 }
 
-.install {
-  grid-area: install;
-  display: grid;
-  gap: var(--space-s);
-  width: 100%;
+.first-command {
+  grid-area: command;
 }
 
-/* The commands of a choice stand side by side, each as wide as it needs. */
-.pane {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: start;
-  gap: var(--space-s);
-}
-
-.install .command,
+.first-command .command,
 .path-commands .command {
   margin: 0;
 }
 
-.install .command {
-  width: auto;
-  min-width: 21rem;
+.first-command .command {
+  width: 21rem;
+  max-width: 100%;
   min-height: 3.375rem;
   background: var(--install-bg);
   color: var(--install-ink);
 }
 
-.install .command .command-action {
+.first-command .command .command-action {
   color: inherit;
 }
 
-/* The button and its line share one row, with the line on the middle of the button. */
-.home .hero-get {
-  grid-area: get;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-xs) var(--space-m);
-  width: auto;
-  text-align: left;
-}
-
 .home .hero-note {
-  margin: 0;
+  grid-area: note;
+  margin: calc(var(--space-m) * -1) 0 0;
 }
 
 .scene {
@@ -387,6 +363,14 @@
   font-size: 0.9375rem;
 }
 
+.scene-say a {
+  margin-left: var(--space-2xs);
+  color: var(--new-plank);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.scene-say a[hidden],
 .scene-say[hidden] {
   display: none;
 }
@@ -950,6 +934,17 @@
   padding-left: var(--space-xs);
 }
 
+.bar {
+  display: inline-block;
+  width: calc(var(--v) / var(--max) * 90%);
+  min-width: 3px;
+  height: 0.9em;
+  margin-right: var(--space-2xs);
+  border-radius: 2px;
+  background: var(--wood);
+  vertical-align: -0.1em;
+}
+
 /* The row under a pointer lights up, so the eye follows it from the label to the number. */
 @media (hover: hover) and (pointer: fine) {
   .chart tbody th,
@@ -1090,12 +1085,13 @@
 
 /* --- The rules and the three places ---------------------------------------------------------------- */
 
-/* Four columns, one for each group, each under one thin line. A column lends its three rows to the
-   grid, so every list starts on one line and every link sits at the foot. */
+/* Four groups, kept apart by wide room and one line between two of them, as the two sides of the ledger
+   are. A group lends its three rows to the grid, so every list starts on one line and every link sits
+   at the foot. */
 .groups {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-s) var(--space-l);
+  row-gap: var(--space-s);
 }
 
 .group {
@@ -1103,8 +1099,17 @@
   grid-row: span 3;
   grid-template-rows: subgrid;
   row-gap: var(--space-s);
-  padding-top: var(--space-s);
-  border-top: 1px solid var(--text);
+  padding-inline: var(--space-l);
+  border-left: 1px solid var(--line);
+}
+
+.group:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.group:last-child {
+  padding-right: 0;
 }
 
 .group h3 {
@@ -1124,6 +1129,20 @@
 
 .group .source {
   align-self: end;
+  margin: var(--space-xs) 0 0;
+}
+
+/* The page of the skill for Claude Code: its commands, then what it does. */
+.claude {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.claude .path-commands {
+  max-width: 100%;
+}
+
+.claude p {
   margin: 0;
 }
 
@@ -1278,7 +1297,11 @@
 /* --- The first screen on a wide window ---------------------------------------------------------------- */
 
 @media (min-width: 1000px) {
+  /* The command and its line share one row, the line on the middle of the command. */
   .home .hero {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "title title" "lead lead" "command note" "scene scene" "say say";
+    column-gap: var(--space-m);
     padding-top: var(--space-xl);
   }
 
@@ -1287,10 +1310,33 @@
     font-size: clamp(3rem, 5.4vw, 5rem);
   }
 
+  .home .hero-note {
+    align-self: center;
+    margin: 0;
+  }
+
+  /* The ship is as large as the window's height allows, so the water and the line under it are in the
+     first screen: 33.5rem is the room of the header, the words and that line. */
   .scene {
     justify-self: center;
-    width: min(100%, 52rem);
+    width: min(100%, 52rem, max(30rem, (100svh - 33.5rem) * 1.89));
     margin-top: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-xl);
+  }
+
+  .group:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .group:nth-child(even) {
+    padding-right: 0;
   }
 }
 
@@ -1329,14 +1375,9 @@
     grid-column: 1 / -1;
   }
 
-  .install .choices {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .install .command {
+  .first-command,
+  .first-command .command {
     width: 100%;
-    min-width: 0;
   }
 
   .legend {
@@ -1356,6 +1397,12 @@
   .groups,
   .skip {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .group,
+  .group:nth-child(even) {
+    padding-inline: 0;
+    border-left: 0;
   }
 
   .mistakes > li {

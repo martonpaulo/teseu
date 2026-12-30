@@ -1,23 +1,8 @@
 <div class="first">
   <p class="first-lead">Teseu is twenty rules for the shape of a software project, with a checker and a skill for Claude.</p>
-  <fieldset class="install" aria-label="Install Teseu">
-    <input class="choice-input" type="radio" name="install" id="install-check" value="check" checked>
-    <input class="choice-input" type="radio" name="install" id="install-claude" value="claude">
-    <div class="choices">
-      <label class="choice" for="install-check">Checker</label>
-      <label class="choice" for="install-claude">Claude Code</label>
-    </div>
-    <div class="panes">
-      <div class="pane pane-check">
-        <p class="command" data-copy><code>pip install teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
-        <p class="command" data-copy><code>teseu check</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
-      </div>
-      <div class="pane pane-claude">
-        <p class="command" data-copy><code>/plugin marketplace add martonpaulo/<wbr>teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
-        <p class="command" data-copy><code>/plugin install teseu@<wbr>teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
-      </div>
-    </div>
-  </fieldset>
+  <div class="first-command">
+    <p class="command" data-copy><code>pip install teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+  </div>
 </div>
 <svg class="scene" viewBox="0 44 900 476" role="group" aria-label="The galley of Theseus at sea, with three new planks in its hull. Theseus stands on deck and holds the next plank.">
   <defs><clipPath id="scene-hull"><path d="M132,296H770L778,246Q790,234 801,246L797,318Q813,356 864,380L812,399Q790,405 760,409C600,433 300,433 196,411C150,399 112,356 100,296C92,246 100,196 127,160Q141,146 153,160C134,196 126,250 132,296Z"/></clipPath><clipPath id="scene-torn"><path d="M300,92H580C592,150 590,200 574,244L540,226L506,252L472,228L438,256L404,230L370,254L336,228L306,246C290,200 288,150 300,92Z"/></clipPath>
@@ -116,4 +101,4 @@
   <svg class="motion-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
   <span class="visually-hidden">Pause the motion</span>
 </button>
-<p class="scene-say" data-scene-say hidden>Press a part of the ship to replace it. <span data-scene-count></span></p>
+<p class="scene-say" data-scene-say hidden>Press a part of the ship to replace it. <span data-scene-count></span><a href="#paradox" data-scene-ask hidden>Is it the same ship?</a></p>

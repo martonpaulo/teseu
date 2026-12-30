@@ -29,10 +29,12 @@ if (scene) {
   const parts = [...scene.querySelectorAll(".sc-swap")];
   let replaced = scene.querySelectorAll('.sc-swap:not([data-design="0"])').length;
   const count = document.querySelector("[data-scene-count]");
+  const ask = document.querySelector("[data-scene-ask]");
   const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const say = () => {
     // Every replacement counts, the reader's and the scene's own. Past the number of parts, the old question.
-    if (count) count.textContent = `${replaced} parts replaced so far.${replaced >= parts.length ? " Is it the same ship?" : ""}`;
+    if (count) count.textContent = `${replaced} parts replaced so far.`;
+    if (ask) ask.hidden = replaced < parts.length;
   };
   const replace = (part) => {
     part.dataset.design = String((Number(part.dataset.design) + 1) % 4);
