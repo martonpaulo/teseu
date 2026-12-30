@@ -1,11 +1,11 @@
 {
   "generator": "skill-deck skills/bench-setup/scripts/site.mjs",
-  "revision": "a28b35aa13493d7faab129bc6745b2ddc7c989eb",
+  "revision": "fa16c83f5d590c66220d71b8a46f2d8659c7c2cb",
   "files": {
-    "404.html": "395a730a64b407ca0bf633b3a10ac8589edd272e7808c707ceca5bc431da244f",
-    "410.html": "70907b9f934beaa270aefae2e4f39f4366491b527dda42ee8533653dd0dabf68",
-    "index.html": "61b96dbfcd6c537a017f0e99b530ce4cf116dfa1b6f40a12eeb2c6df94d74d90",
-    "privacy/index.html": "e5424b0efb2ffe483176f455113aa347e0bf9fc048233da2159818fefeb054b4",
+    "404.html": "9dee005cd723b2c6d1aae4e5db1843f6ace79b5953b67b5ffbef85d2b42ffffe",
+    "410.html": "02d821389173b6fbf7b89a3a497e08810a006ab85ad74aa39e5914b3b7b1f52f",
+    "index.html": "8e424794edb8c059c09f4963e1ea405a7f370e7be2f8fb9de78febff66230944",
+    "privacy/index.html": "6e9aab56aa9f8d3a17ab987987c98cab1e6df2aaa53a14fcfda3dadff1906b71",
     "robots.txt": "720811b8ab64217abcbfb849bf7cefd9871d1fcb686efa9a6cee06ca20f58565",
     "scripts/main.js": "fcbcd6e3d4489f59dd288863a158765fa4d05426b6f77a533a53134a4e8ec046",
     "sitemap.xml": "d143131471b6b1bd9e80bd9baa3a9b07f7409b1380a5ba3a1a37d882c0c53d3e",

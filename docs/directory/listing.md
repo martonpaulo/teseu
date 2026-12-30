@@ -5,7 +5,7 @@ Ready for a submission. Nothing is submitted until the owner says yes to that ex
 | Field | Value |
 | :--- | :--- |
 | Name | Teseu |
-| Plugin | `teseu`, from [`plugin/`](../../plugin/), version 0.1.0 |
+| Plugin | `teseu`, from [`plugin/`](../../plugin/), version 0.1.1 |
 | Icon | [`plugin/.claude-plugin/icon.png`](../../plugin/.claude-plugin/icon.png), 1024 px, drawn from [`icon.svg`](icon.svg): the ship of Theseus with one new plank |
 | Category | Development |
 | Short description | Rules for a project that changes every part and stays the same project. |

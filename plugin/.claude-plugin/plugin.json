@@ -2,7 +2,7 @@
   "name": "teseu",
   "displayName": "Teseu",
   "description": "Rules for a project that changes every part and stays the same project: three places, growth that moves no file, the name as data, versions as promises. It reads the rules at the version your project pins and says which ones do not fit.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Marton Paulo",
     "url": "https://martonpaulo.com/"

@@ -83,7 +83,18 @@ teseu check
 python3 teseuw.py check
 ```
 
-In a GitHub build, [one line](docs/reference/runner.md#in-a-build) does the same.
+**In a GitHub build**, add the action to a workflow. The project needs only its `teseu.toml`, [the base file](docs/reference/checker.md#the-base-file):
+
+```yaml
+- uses: actions/checkout@v7
+  with:
+    fetch-depth: 0
+- uses: martonpaulo/teseu@v0.1.1
+  with:
+    since: ${{ github.event.pull_request.base.sha }}
+```
+
+`since` is empty on a push, and then all parts run. [The page of the runner](docs/reference/runner.md#in-a-build) has the other hosts.
 
 **Without an agent**, read [the rules](docs/rules.md) before you create the first folder. If the project already exists, start with [the adoption page](docs/reference/adoption.md): no file moves on the first day.
 

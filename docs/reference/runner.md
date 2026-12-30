@@ -36,7 +36,7 @@ The new SHA-256 is that of the file that this computer received. Compare it with
 - uses: actions/checkout@v7
   with:
     fetch-depth: 0
-- uses: martonpaulo/teseu@v0.1.0
+- uses: martonpaulo/teseu@v0.1.1
   with:
     since: ${{ github.event.pull_request.base.sha }}
 ```

@@ -2,8 +2,9 @@
 
 Each version lists what changed for a person who uses Teseu. [The README](README.md#versions) says what each part of the number promises.
 
-## Not released yet
+## 0.1.1
 
+- **The README** has an example of the GitHub Action that you can copy into a workflow ([#24](https://github.com/martonpaulo/teseu/issues/24)).
 - **The checker is on PyPI**: `pip install teseu`. The version there is 0.1.0.
 - **Rule 10** says what an adapter does when two programs write one store.
 - **The evidence** has a trial of a Mac app that got a second client.
