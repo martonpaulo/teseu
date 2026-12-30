@@ -8,8 +8,8 @@ The design record of the landing page: the brief, the options and where the work
 
 - **Ready:** an audit of the live page, and one board with the directions and the character. The board is a page for the owner, kept outside Git.
 - **Decided on 2026-12-30:** the open sea scene opens the page, and the shipyard drawing with the parts of the ship follows it. The character is in the scene only. The ship carries no made-up product name.
-- **Waiting:** the look of the character. Two rounds did not look enough like its model. The owner took the mascot proportion as the closest, and asked for clothes that fit the page, such as those of a Greek sailor, in place of armor.
-- **Next:** a third round of the character, then the chosen direction in `site-source/`, with the phone layout designed at 375 px and 412 px.
+- **Decided on 2026-12-30, the character:** a Greek sailor with a blue cloak. Of six faces that each changed one thing, the owner took the one that is wider at the jaw and cheeks.
+- **Next:** build the chosen direction in `site-source/`, with the phone layout designed at 375 px and 412 px. The owner sees the built page before it is published.
 
 ## The brief
 
@@ -53,7 +53,9 @@ The recommendation was C: it keeps the colors of the icon and of the social card
 
 ## The character
 
-Theseus appears in the look that the owner chooses, with what never changes: round glasses, a short full beard, low curly hair, a stocky body and a new plank in his hand. He wears what a Greek sailor or shipwright wore, because on this page he repairs the ship. The chosen look becomes a pose sheet, with each part drawn once.
+What never changes in Theseus: a wide head that is wider at the jaw than at the top, cheeks above a short full beard, low curly hair, thick brows over large round glasses, a broad smile, a stocky body and a new plank in his hand. He wears what a Greek sailor wore, because on this page he repairs the ship: a short linen tunic, a leather belt, sandals and a blue cloak held by a brooch. Never add: armor, a weapon, a hat that hides the hair, or a made-up name.
+
+Two rounds failed because the face started from a default oval and the beard was one dark mass. The third round followed caricature practice: the shape of the head first, then the distances between the features, and a sheet where each face changes one thing, so the owner points at what brings it closer. The drawing becomes a pose sheet, with each part drawn once.
 
 ## Sources
 
