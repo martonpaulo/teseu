@@ -6,9 +6,10 @@ The design record of the landing page: the brief, the options and where the work
 
 ## Where we are
 
-- **Ready:** an audit of the live page, and one board with three directions and the character in four looks. The board is a page for the owner, kept outside Git.
-- **Waiting:** the owner's choice of a direction and of the character. The first round of the character did not look like its model, so a second round is on the board.
-- **Next:** build the chosen direction in `site-source/`, with the phone layout designed at 375 px and 412 px.
+- **Ready:** an audit of the live page, and one board with the directions and the character. The board is a page for the owner, kept outside Git.
+- **Decided on 2026-12-30:** the open sea scene opens the page, and the shipyard drawing with the parts of the ship follows it. The character is in the scene only. The ship carries no made-up product name.
+- **Waiting:** the look of the character. Two rounds did not look enough like its model. The owner took the mascot proportion as the closest, and asked for clothes that fit the page, such as those of a Greek sailor, in place of armor.
+- **Next:** a third round of the character, then the chosen direction in `site-source/`, with the phone layout designed at 375 px and 412 px.
 
 ## The brief
 
@@ -48,11 +49,11 @@ The design record of the landing page: the brief, the options and where the work
 | C. Open sea | A light scene: the galley at sea, and Theseus on deck with the next plank | Keeps today's colors. The character guides the page | More drawing to keep equal in every pose. May look light for a reader who wants numbers |
 | C with the drawing of A | The scene of C, then the sheet of A with the parts | Welcomes first, explains second | Two styles of drawing on one page |
 
-The recommendation is C: it keeps the colors of the icon and of the social card, it is the only light one, and it gives the character a part in the whole page. The best reason against it is that A explains the architecture faster.
+The recommendation was C: it keeps the colors of the icon and of the social card, it is the only light one, and it gives the character a part in the whole page. The best reason against it was that A explains the architecture faster. The owner chose C with the drawing of A, which answers that reason.
 
 ## The character
 
-Theseus appears in the look that the owner chooses, with what never changes: round glasses, a short full beard, low curly hair, a stocky body, two spirals on the chest and a new plank in his hand. The chosen look becomes a pose sheet, with each part drawn once.
+Theseus appears in the look that the owner chooses, with what never changes: round glasses, a short full beard, low curly hair, a stocky body and a new plank in his hand. He wears what a Greek sailor or shipwright wore, because on this page he repairs the ship. The chosen look becomes a pose sheet, with each part drawn once.
 
 ## Sources
 
