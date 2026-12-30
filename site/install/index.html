@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Install Teseu | Teseu</title>
+  <meta name="description" content="Three ways to start with Teseu: the skill for Claude Code, a text for another agent, and the checker from pip. Each has its commands to copy.">
+  <link rel="canonical" href="https://teseu.martonpaulo.com/install/">
+  <meta name="theme-color" content="#0e2233">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Teseu">
+  <meta property="og:title" content="Install Teseu | Teseu">
+  <meta property="og:description" content="Three ways to start with Teseu: the skill for Claude Code, a text for another agent, and the checker from pip. Each has its commands to copy.">
+  <meta property="og:url" content="https://teseu.martonpaulo.com/install/">
+  <meta property="og:image" content="https://teseu.martonpaulo.com/social-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Teseu: Change every part. Keep the project. A ship with three new planks. Free rules and a Claude skill, open source.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install Teseu | Teseu">
+  <meta name="twitter:description" content="Three ways to start with Teseu: the skill for Claude Code, a text for another agent, and the checker from pip. Each has its commands to copy.">
+  <meta name="twitter:image" content="https://teseu.martonpaulo.com/social-card.jpg">
+  <!-- Before the first paint and the stylesheets: the scroll-in motion hides sections only when
+       this ran, and a stored appearance choice applies without a flash (#420). -->
+  <script>(function () { document.documentElement.classList.add("js"); })();</script>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/look.css">
+  <link rel="stylesheet" href="/styles/accent.css">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script>(function () { var root = document.documentElement; var show = function () { root.classList.remove("font-wait"); }; if (!document.fonts) return; root.classList.add("font-wait"); setTimeout(show, 800); Promise.all(["100 1em \"Hanken Grotesk\"","100 1em \"Noto Serif\""].map(function (font) { return document.fonts.load(font); })).then(show, show); })();</script>
+  <script src="/scripts/main.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Teseu","item":"https://teseu.martonpaulo.com/"},{"@type":"ListItem","position":2,"name":"Install","item":"https://teseu.martonpaulo.com/install/"}]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/" aria-label="Teseu home">
+        <img src="/assets/app-icon.png" width="36" height="36" alt="">
+        <span>Teseu</span>
+      </a>
+      <nav aria-label="Site pages">
+        <a href="/rules/">Rules</a>
+        <a href="/evidence/">Evidence</a>
+        <a href="/install/" aria-current="page">Install</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Teseu</a></li>
+          <li aria-current="page">Install</li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Install</h1>
+      <p class="hero-summary">Free and open source, for any programming language.</p>
+    </section>
+
+    <section class="section" id="ways" aria-labelledby="ways-title">
+      <h2 id="ways-title">Three ways to start</h2>
+      <div class="paths-own">
+        <div class="path-own">
+          <div>
+            <h3>With Claude Code</h3>
+            <p>Install the skill. Then describe your project, or the change that you want to make. The skill reads the rules at the version that your project pins, and says which ones do not fit.</p>
+          </div>
+          <div class="path-commands">
+            <p class="command" data-copy><code>/plugin marketplace add martonpaulo/<wbr>teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+            <p class="command" data-copy><code>/plugin install teseu@<wbr>teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+          </div>
+        </div>
+        <div class="path-own">
+          <div>
+            <h3>With another agent</h3>
+            <p>Give it this text. It reads the same rules.</p>
+          </div>
+          <div class="path-commands">
+            <p class="command" data-copy><code>Read this page: https://raw.<wbr>githubusercontent.<wbr>com/<wbr>martonpaulo/<wbr>teseu/<wbr>main/<wbr>docs/<wbr>rules.<wbr>md Then propose the first folders of this project. Say which rules do not fit it, and why.</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+          </div>
+        </div>
+        <div class="path-own">
+          <div>
+            <h3>Check a project</h3>
+            <p>Name its parts in <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/reference/checker.md#the-base-file" rel="noopener">a base file<span class="visually-hidden"> (opens in a new tab)</span></a>. Then install the checker and run it. It reads Python, Go, JavaScript and TypeScript.</p>
+          </div>
+          <div class="path-commands">
+            <p class="command" data-copy><code>pip install teseu</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+            <p class="command" data-copy><code>teseu check</code><span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>
+          </div>
+        </div>
+      </div>
+      <p>Without an agent, read <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md" rel="noopener">the twenty rules<span class="visually-hidden"> (opens in a new tab)</span></a> before you create the first folder. If the project already exists, start with <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/reference/adoption.md" rel="noopener">the adoption page<span class="visually-hidden"> (opens in a new tab)</span></a>: no file moves on the first day.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Developed by <a target="_blank" href="https://martonpaulo.com" rel="author noopener">Marton Paulo<span class="visually-hidden"> (opens in a new tab)</span></a>. MIT licensed. Version 0.1.1.</p>
+      <nav aria-label="Site links">
+        <a target="_blank" href="https://github.com/martonpaulo/teseu/issues/new" rel="noopener">Report a problem<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a target="_blank" href="https://github.com/martonpaulo/teseu" rel="noopener">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

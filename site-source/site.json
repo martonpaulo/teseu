@@ -86,8 +86,12 @@
       "href": "/rules/"
     },
     {
-      "label": "Claude Code",
-      "href": "/claude-code/"
+      "label": "Evidence",
+      "href": "/evidence/"
+    },
+    {
+      "label": "Install",
+      "href": "/install/"
     },
     {
       "label": "Privacy",
@@ -119,7 +123,7 @@
           "note": "Free and open source, for any programming language",
           "stats": false,
           "button": "Read the rules",
-          "buttonHref": "#rules",
+          "buttonHref": "#start",
           "demo": "scene",
           "demoLabel": "Install Teseu"
         },
@@ -133,11 +137,28 @@
         },
         {
           "type": "fragment",
-          "name": "evidence"
+          "name": "ledger"
         },
         {
           "type": "fragment",
-          "name": "numbers"
+          "name": "begin"
+        }
+      ]
+    },
+    {
+      "path": "rules/index.html",
+      "title": "The twenty rules | Teseu",
+      "crumb": "Rules",
+      "description": "The twenty rules of Teseu in four groups, the three places that they give a project, the five mistakes that a change exposes, and when you do not need them.",
+      "sections": [
+        {
+          "type": "page-hero",
+          "title": "The twenty rules",
+          "summary": "Each rule has a name, a reason and a short example that runs."
+        },
+        {
+          "type": "fragment",
+          "name": "rules"
         },
         {
           "type": "fragment",
@@ -150,44 +171,44 @@
         {
           "type": "fragment",
           "name": "skip"
+        }
+      ]
+    },
+    {
+      "path": "evidence/index.html",
+      "title": "Evidence | Teseu",
+      "crumb": "Evidence",
+      "description": "What Teseu gives and what it costs, measured: one product built twice, step by step, and 17,849 commits read. Every number has its limits beside it.",
+      "sections": [
+        {
+          "type": "page-hero",
+          "title": "Evidence",
+          "summary": "One product was built twice, and 17,849 commits were read. Every number has its limits beside it."
+        },
+        {
+          "type": "fragment",
+          "name": "trials"
+        },
+        {
+          "type": "fragment",
+          "name": "numbers"
+        }
+      ]
+    },
+    {
+      "path": "install/index.html",
+      "title": "Install Teseu | Teseu",
+      "crumb": "Install",
+      "description": "Three ways to start with Teseu: the skill for Claude Code, a text for another agent, and the checker from pip. Each has its commands to copy.",
+      "sections": [
+        {
+          "type": "page-hero",
+          "title": "Install",
+          "summary": "Free and open source, for any programming language."
         },
         {
           "type": "fragment",
           "name": "start"
-        }
-      ]
-    },
-    {
-      "path": "rules/index.html",
-      "title": "The twenty rules | Teseu",
-      "crumb": "Rules",
-      "description": "The twenty rules of Teseu in four groups: the shape, what changes and what must not, promises, and proof. Each group links to its full text.",
-      "sections": [
-        {
-          "type": "page-hero",
-          "title": "The twenty rules",
-          "summary": "Each rule has a name, a reason and a short example that runs."
-        },
-        {
-          "type": "fragment",
-          "name": "rules"
-        }
-      ]
-    },
-    {
-      "path": "claude-code/index.html",
-      "title": "Teseu in Claude Code | Teseu",
-      "crumb": "Claude Code",
-      "description": "Install the Teseu skill in Claude Code with two commands. It reads the rules at the version that your project pins, and says which ones do not fit.",
-      "sections": [
-        {
-          "type": "page-hero",
-          "title": "Teseu in Claude Code",
-          "summary": "A skill that reads the rules with you, and says which ones do not fit your project."
-        },
-        {
-          "type": "fragment",
-          "name": "claude"
         }
       ]
     },

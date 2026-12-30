@@ -2,7 +2,7 @@
 // The drawings of the landing page, and the three fragments that hold them or repeat their words:
 // the first screen (the scene), the sheet with the parts of the ship, and the start.
 //
-//   node scripts/landing_art.mjs           write site-source/fragments/{scene,change,start,claude}.html
+//   node scripts/landing_art.mjs           write site-source/fragments/{scene,change,start,begin}.html
 //   node scripts/landing_art.mjs --check   exit 1 when a fragment differs from what this file writes
 //
 // Each drawing has one geometry, written once here. The page shows its first state with no script:
@@ -136,7 +136,7 @@ const FREE_PORT = 606;
 function waves(y, rise, step, cls, from, to) {
   let d = `M${from},${y}`;
   for (let x = from; x < to; x += step) d += `q${step / 2},${-rise} ${step},0`;
-  return `<path class="${cls}" d="${d}V720H${from}Z"/>`;
+  return `<path class="${cls}" d="${d}V2400H${from}Z"/>`;
 }
 
 function planks(p) {
@@ -150,6 +150,8 @@ function planks(p) {
 // children d0 to d3; site.css shows the one that data-design names, and site/scripts/ship.js moves to the
 // next one when the reader presses the part, or by itself every few seconds. With no script the scene is
 // the still drawing: every part in its first design, and three planks in their second, the gold one.
+// The hull, the keel with the rail, the mast with the yard and the ropes are parts too: they keep their
+// shape, which holds the others, and change their wood or their paint. That makes thirty parts.
 
 const SAIL = "M300,92H580C593,150 591,206 572,252H308C289,206 287,150 300,92Z";
 const SAIL_ROUND = "M298,92H582C584,206 520,268 440,268C360,268 296,206 298,92Z";
@@ -228,23 +230,23 @@ function scene() {
   ${waves(410, 9, 75, "sc-sea-1", -1900, 2800)}
   ${waves(452, 7, 60, "sc-sea-2", -1900, 2800)}
   <g class="sc-ship">
-  <path class="sc-rope" d="M440,66L142,172M440,66L788,244"/>
-  <rect class="sc-spar" x="435" y="84" width="10" height="214" rx="3"/>
+  <g class="sc-swap sc-ctl" data-part="rigging" data-design="0" data-label="Replace the ropes"><path class="sc-rope-hit" d="M440,66L142,172M440,66L788,244"/><path class="sc-rope" d="M440,66L142,172M440,66L788,244"/></g>
+  <rect class="sc-spar sc-pole-low" x="435" y="84" width="10" height="214" rx="3"/>
   ${sail}
-  <rect class="sc-spar" x="290" y="84" width="300" height="9" rx="4"/>
+  <g class="sc-swap sc-ctl" data-part="spars" data-design="0" data-label="Replace the mast and the yard"><rect class="sc-spar sc-yard" x="290" y="84" width="300" height="9" rx="4"/></g>
   ${mast}
   ${oar(158, 282, 191, 10.25, 2)}
   <g transform="translate(140 114) scale(0.445)" filter="url(#scene-keyline)">
     ${theseus()}
   </g>
-  <path class="sc-hull" d="${HULL}"/>
+  <g class="sc-swap sc-ctl" data-part="hull" data-design="0" data-label="Replace the hull"><path class="sc-hull" d="${HULL}"/></g>
   <g class="sc-ctl" data-group="plank" data-label="Replace a plank" clip-path="url(#scene-hull)">
       ${scenePlanks()}
   </g>
-  <rect class="sc-hull" x="150" y="287" width="612" height="10" rx="3"/>
+  <rect class="sc-rail" x="150" y="287" width="612" height="10" rx="3"/>
   ${stern}
   ${bow}
-  <path class="sc-keel" d="${KEEL}"/>
+  <g class="sc-swap sc-ctl" data-part="keel" data-design="0" data-label="Replace the keel and the rail"><path class="sc-keel" d="${KEEL}"/></g>
   <g class="sc-ctl" data-group="oar" data-label="Replace an oar">
     ${oars}
     <circle class="sc-port-free" cx="${FREE_PORT}" cy="352" r="6.5"/>
@@ -310,7 +312,11 @@ ${scene()}
   <svg class="motion-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
   <span class="visually-hidden">Pause the motion</span>
 </button>
-<p class="scene-say" data-scene-say hidden>Press a part of the ship to replace it. <span data-scene-count></span><a href="#paradox" data-scene-ask hidden>Is it the same ship?</a></p>
+<p class="scene-say" data-scene-say hidden>Press a part of the ship to replace it. <span data-scene-count></span></p>
+<div class="scene-ask" data-scene-ask hidden>
+  <p><a href="#paradox"><span>Every part is new.</span> <span>Is it still the same ship?</span></a></p>
+  <button class="choice" type="button" data-scene-again>Start again</button>
+</div>
 `;
 
 const changeFragment = () => `<section class="section sheet" id="change" aria-labelledby="change-title">
@@ -348,8 +354,8 @@ ${sheet().split("\n").map((line) => "        " + line).join("\n")}
 </section>
 `;
 
-const startFragment = () => `<section class="section" id="start" aria-labelledby="start-title">
-  <h2 id="start-title">Start</h2>
+const startFragment = () => `<section class="section" id="ways" aria-labelledby="ways-title">
+  <h2 id="ways-title">Three ways to start</h2>
   <div class="paths-own">
     <div class="path-own">
       <div>
@@ -383,29 +389,21 @@ const startFragment = () => `<section class="section" id="start" aria-labelledby
 </section>
 `;
 
-/** The page of the skill for Claude Code: its commands, what it does, and the same rules for another agent. */
-const claudeFragment = () => `<section class="section" id="install" aria-labelledby="install-title">
-  <h2 id="install-title">Install the skill</h2>
-  <div class="claude">
-    <div class="path-commands">
-      ${COMMANDS.claude.map(command).join("\n      ")}
-    </div>
-    <p>Then describe your project, or the change that you want to make. The skill reads the rules at the version that your project pins, and says which ones do not fit.</p>
-    <p>It reads the public rules page on GitHub and your project's files, and sends nothing anywhere. <a href="/privacy/">Privacy</a> has the rest.</p>
-  </div>
-</section>
-<section class="section" id="other-agent" aria-labelledby="other-agent-title">
-  <h2 id="other-agent-title">With another agent</h2>
-  <div class="claude">
-    <p>Give it this text. It reads the same rules.</p>
-    <div class="path-commands">
-      ${COMMANDS.agent.map(command).join("\n      ")}
-    </div>
+/** The end of the home page: the command again, and the three pages that hold the rest. */
+const beginFragment = () => `<section class="section" id="start" aria-labelledby="start-title">
+  <h2 id="start-title">Start</h2>
+  <div class="begin">
+    ${command(COMMANDS.check[0])}
+    <ul class="begin-links">
+      <li><a href="/install/">Three ways to start</a>, with Claude Code or another agent too</li>
+      <li><a href="/rules/">The twenty rules</a>, and the mistakes that they prevent</li>
+      <li><a href="/evidence/">The evidence</a>, with its limits</li>
+    </ul>
   </div>
 </section>
 `;
 
-const files = { "scene.html": sceneFragment(), "change.html": changeFragment(), "start.html": startFragment(), "claude.html": claudeFragment() };
+const files = { "scene.html": sceneFragment(), "change.html": changeFragment(), "start.html": startFragment(), "begin.html": beginFragment() };
 const check = process.argv.includes("--check");
 let drift = 0;
 for (const [name, text] of Object.entries(files)) {

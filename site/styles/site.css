@@ -129,17 +129,20 @@
   overflow: hidden;
 }
 
-/* The first screen, in one column with one left edge: the title, one sentence, one row with the command
-   and its line, then the ship, which is the thing to look at and to press. The rules and the skill for
-   Claude Code are pages of their own, in the header. The library's hero needs a button, and this page's
-   action is a command, so the button is hidden (docs/design/landing-page.md has the exception). The
-   library's wrappers step aside so their children share one grid. */
+/* The first screen: the title and one sentence, the command with its line, then the ship, which is the
+   thing to look at and to press. It is as tall as the window, and the sea of the drawing runs down to
+   its base. The rules, the evidence and the ways to install are pages of their own, in the header. The
+   library's hero needs a button, and this page's action is a command, so the button is hidden
+   (docs/design/landing-page.md has the exception). The library's wrappers step aside so their children
+   share one grid. A narrow window is one column; a wide one (further down) sets the command beside
+   the title. */
 .home .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto auto minmax(4.5rem, 1fr);
   grid-template-areas: "title" "lead" "command" "note" "scene" "say";
   justify-items: start;
-  gap: var(--space-l);
+  min-height: calc(100svh - var(--header-height, 4.25rem));
   text-align: left;
 }
 
@@ -161,21 +164,24 @@
 
 .first-lead {
   grid-area: lead;
-  margin: calc(var(--space-s) * -1) 0 0;
+  margin: var(--space-s) 0 0;
   font-size: var(--text-lg);
   line-height: var(--leading-relaxed);
 }
 
 .first-command {
   grid-area: command;
+  margin-top: var(--space-l);
 }
 
 .first-command .command,
-.path-commands .command {
+.path-commands .command,
+.begin .command {
   margin: 0;
 }
 
-.first-command .command {
+.first-command .command,
+.begin .command {
   width: 21rem;
   max-width: 100%;
   min-height: 3.375rem;
@@ -183,13 +189,15 @@
   color: var(--install-ink);
 }
 
-.first-command .command .command-action {
+.first-command .command .command-action,
+.begin .command .command-action {
   color: inherit;
 }
 
 .home .hero-note {
   grid-area: note;
-  margin: calc(var(--space-m) * -1) 0 0;
+  margin: var(--space-xs) 0 0;
+  text-align: left;
 }
 
 .scene {
@@ -198,8 +206,9 @@
   width: 100%;
   max-width: 60rem;
   height: auto;
-  margin: var(--space-s) auto 0;
+  margin: var(--space-l) auto 0;
   overflow: visible;
+  transition: opacity 400ms ease-out;
 }
 
 .sc-sun { fill: var(--sun); }
@@ -274,6 +283,34 @@
 .sc-piece[data-design="2"] .sc-oar { stroke: var(--pale-wood); }
 .sc-piece[data-design="3"] .sc-oar { stroke: var(--install-bg); }
 
+/* The hull, the keel with the rail, the mast with the yard, and the ropes keep their shape, which holds
+   the other parts, and change their wood or their paint. The rail and the lower mast lie elsewhere in
+   the drawing, so they read the design of their part from the ship. */
+.sc-rail { fill: var(--keel); }
+.sc-rope-hit { fill: none; stroke: transparent; stroke-width: 14; }
+
+[data-part="hull"][data-design="1"] .sc-hull { fill: var(--install-bg); }
+[data-part="hull"][data-design="2"] .sc-hull { fill: var(--pale-wood); }
+[data-part="hull"][data-design="3"] .sc-hull { fill: #3a2414; }
+
+[data-part="keel"][data-design="1"] .sc-keel { stroke: var(--new-plank); }
+[data-part="keel"][data-design="2"] .sc-keel { stroke: var(--sail); }
+[data-part="keel"][data-design="3"] .sc-keel { stroke: var(--install-bg); }
+.sc-ship:has([data-part="keel"][data-design="1"]) .sc-rail { fill: var(--new-plank); }
+.sc-ship:has([data-part="keel"][data-design="2"]) .sc-rail { fill: var(--sail); }
+.sc-ship:has([data-part="keel"][data-design="3"]) .sc-rail { fill: var(--install-bg); }
+
+[data-part="spars"][data-design="1"] .sc-yard,
+.sc-ship:has([data-part="spars"][data-design="1"]) .sc-pole-low { fill: var(--wood-dark); }
+[data-part="spars"][data-design="2"] .sc-yard,
+.sc-ship:has([data-part="spars"][data-design="2"]) .sc-pole-low { fill: var(--new-plank); }
+[data-part="spars"][data-design="3"] .sc-yard,
+.sc-ship:has([data-part="spars"][data-design="3"]) .sc-pole-low { fill: var(--install-bg); }
+
+[data-part="rigging"][data-design="1"] .sc-rope { stroke: var(--new-plank); stroke-width: 2.4; }
+[data-part="rigging"][data-design="2"] .sc-rope { stroke: var(--sail); stroke-width: 3.2; stroke-dasharray: 9 5; }
+[data-part="rigging"][data-design="3"] .sc-rope { stroke: var(--install-bg); stroke-width: 3; }
+
 /* A part that can be replaced shows one of its designs: the one that data-design names. */
 .sc-swap > .d { display: none; }
 
@@ -342,37 +379,70 @@
   from { opacity: 0; transform: translateY(-20px); }
 }
 
-/* The line of words under the ship, and the control that stops the motion, share one row. The sea of
-   the drawing runs down behind them, so they stand on water and never on a part of the ship. */
-.scene {
-  margin-bottom: calc(var(--space-l) * -1);
-}
-
+/* The line of words under the ship stands in the middle of the page, on the sea of the drawing, which
+   runs down behind it. The control that stops the motion shares its row, at the right edge. */
 .scene-say,
 .motion-toggle {
   grid-area: say;
   z-index: 1;
   align-self: center;
-  margin: var(--space-xs) 0 var(--space-s);
 }
 
 .scene-say {
-  justify-self: start;
-  padding-right: 3.75rem;
+  justify-self: center;
+  margin: 0;
+  padding-inline: 3.75rem;
   color: var(--sheet-ink);
-  font-size: 0.9375rem;
+  font-size: 1rem;
+  text-align: center;
 }
 
-.scene-say a {
-  margin-left: var(--space-2xs);
-  color: var(--new-plank);
-  font-size: var(--text-md);
-  font-weight: 700;
-}
-
-.scene-say a[hidden],
-.scene-say[hidden] {
+.scene-say[hidden],
+.scene-ask[hidden] {
   display: none;
+}
+
+/* When every part is new, the ship steps back and the old question takes its place, large. */
+.scene-done .scene {
+  opacity: 0.25;
+}
+
+.scene-ask {
+  grid-area: scene;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-m);
+  align-self: center;
+  justify-self: center;
+  text-align: center;
+}
+
+.scene-ask p {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(2rem, 4.6vw, 3.75rem);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+}
+
+/* The statement and the question are one line each. */
+.scene-ask span {
+  display: block;
+}
+
+.scene-ask a {
+  color: var(--text);
+  text-decoration-color: var(--new-plank);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.14em;
+}
+
+.scene-ask .choice {
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--weight-strong);
 }
 
 .motion-toggle {
@@ -1085,31 +1155,19 @@
 
 /* --- The rules and the three places ---------------------------------------------------------------- */
 
-/* Four groups, kept apart by wide room and one line between two of them, as the two sides of the ledger
-   are. A group lends its three rows to the grid, so every list starts on one line and every link sits
-   at the foot. */
+/* Four sheets of papyrus, one for each group of rules, as the passage of Plutarch has one. A sheet lends
+   its rows to the grid, so every list starts on one line and every link sits at the foot. */
 .groups {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  row-gap: var(--space-s);
+  gap: var(--space-m);
 }
 
-.group {
-  display: grid;
-  grid-row: span 3;
+.group.papyrus {
+  grid-row: span 5;
   grid-template-rows: subgrid;
   row-gap: var(--space-s);
-  padding-inline: var(--space-l);
-  border-left: 1px solid var(--line);
-}
-
-.group:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.group:last-child {
-  padding-right: 0;
+  padding: var(--space-m);
 }
 
 .group h3 {
@@ -1117,33 +1175,51 @@
 }
 
 .group ol {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
   margin: 0;
-  padding-left: 1.75em;
-  font-size: 1rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+  font-family: var(--font-display, inherit);
+  font-size: 1.0625rem;
   line-height: 1.3;
 }
 
-.group li + li {
-  margin-top: var(--space-xs);
+.group ol[start="8"] { counter-reset: rule 7; }
+.group ol[start="12"] { counter-reset: rule 11; }
+.group ol[start="17"] { counter-reset: rule 16; }
+
+.group li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  column-gap: var(--space-2xs);
+  counter-increment: rule;
+}
+
+.group li::before {
+  content: counter(rule);
+  color: #7a4b28;
+  font-weight: 700;
+  text-align: right;
 }
 
 .group .source {
   align-self: end;
   margin: var(--space-xs) 0 0;
+  color: inherit;
+  font-weight: var(--weight-strong);
 }
 
-/* The page of the skill for Claude Code: its commands, then what it does. */
-.claude {
-  display: grid;
-  gap: var(--space-l);
+.group.papyrus a {
+  color: inherit;
 }
 
-.claude .path-commands {
-  max-width: 100%;
-}
-
-.claude p {
-  margin: 0;
+@media (max-width: 1100px) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .section > .places {
@@ -1297,47 +1373,53 @@
 /* --- The first screen on a wide window ---------------------------------------------------------------- */
 
 @media (min-width: 1000px) {
-  /* The command and its line share one row, the line on the middle of the command. */
+  /* The title and the sentence take the left; the command and its line stand in the upper right corner,
+     one under the other, on the line of the title's first letters. */
   .home .hero {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas: "title title" "lead lead" "command note" "scene scene" "say say";
-    column-gap: var(--space-m);
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    grid-template-rows: auto 1fr auto auto minmax(4.5rem, 1fr);
+    grid-template-areas: "title command" "title note" "lead note" "scene scene" "say say";
+    column-gap: var(--column-gap);
     padding-top: var(--space-xl);
   }
 
-  /* Two lines across the page, where the library's size would take three. */
+  /* Two lines in its column, where the library's size would take three. */
   .home .hero h1 {
     font-size: clamp(3rem, 5.4vw, 5rem);
   }
 
+  .first-command {
+    margin-top: 0.9rem;
+  }
+
   .home .hero-note {
-    align-self: center;
-    margin: 0;
+    align-self: start;
   }
 
   /* The ship is as large as the window's height allows, so the water and the line under it are in the
-     first screen: 33.5rem is the room of the header, the words and that line. */
+     first screen: 31rem is the room of the header, the words and that line. */
   .scene {
     justify-self: center;
-    width: min(100%, 52rem, max(30rem, (100svh - 33.5rem) * 1.89));
-    margin-top: 0;
+    width: min(100%, 56rem, max(30rem, (100svh - 31rem) * 1.89));
   }
 }
 
-@media (max-width: 1100px) {
-  .groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--space-xl);
-  }
+/* --- The end of the home page -------------------------------------------------------------------------- */
 
-  .group:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
-  }
+.begin {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-m) var(--column-gap);
+}
 
-  .group:nth-child(even) {
-    padding-right: 0;
-  }
+.begin-links {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-md);
 }
 
 /* --- Narrow screens -------------------------------------------------------------------------------- */
@@ -1376,8 +1458,13 @@
   }
 
   .first-command,
-  .first-command .command {
+  .first-command .command,
+  .begin .command {
     width: 100%;
+  }
+
+  .begin {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .legend {
@@ -1397,12 +1484,6 @@
   .groups,
   .skip {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .group,
-  .group:nth-child(even) {
-    padding-inline: 0;
-    border-left: 0;
   }
 
   .mistakes > li {
@@ -1481,10 +1562,6 @@
   .js .sc-ship,
   .sc-swap.is-fresh {
     animation: none;
-  }
-
-  .scene-say {
-    padding-right: 0;
   }
 
   .motion-toggle {

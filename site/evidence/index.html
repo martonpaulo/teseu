@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Evidence | Teseu</title>
+  <meta name="description" content="What Teseu gives and what it costs, measured: one product built twice, step by step, and 17,849 commits read. Every number has its limits beside it.">
+  <link rel="canonical" href="https://teseu.martonpaulo.com/evidence/">
+  <meta name="theme-color" content="#0e2233">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Teseu">
+  <meta property="og:title" content="Evidence | Teseu">
+  <meta property="og:description" content="What Teseu gives and what it costs, measured: one product built twice, step by step, and 17,849 commits read. Every number has its limits beside it.">
+  <meta property="og:url" content="https://teseu.martonpaulo.com/evidence/">
+  <meta property="og:image" content="https://teseu.martonpaulo.com/social-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Teseu: Change every part. Keep the project. A ship with three new planks. Free rules and a Claude skill, open source.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Evidence | Teseu">
+  <meta name="twitter:description" content="What Teseu gives and what it costs, measured: one product built twice, step by step, and 17,849 commits read. Every number has its limits beside it.">
+  <meta name="twitter:image" content="https://teseu.martonpaulo.com/social-card.jpg">
+  <!-- Before the first paint and the stylesheets: the scroll-in motion hides sections only when
+       this ran, and a stored appearance choice applies without a flash (#420). -->
+  <script>(function () { document.documentElement.classList.add("js"); })();</script>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/look.css">
+  <link rel="stylesheet" href="/styles/accent.css">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script>(function () { var root = document.documentElement; var show = function () { root.classList.remove("font-wait"); }; if (!document.fonts) return; root.classList.add("font-wait"); setTimeout(show, 800); Promise.all(["100 1em \"Hanken Grotesk\"","100 1em \"Noto Serif\""].map(function (font) { return document.fonts.load(font); })).then(show, show); })();</script>
+  <script src="/scripts/main.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Teseu","item":"https://teseu.martonpaulo.com/"},{"@type":"ListItem","position":2,"name":"Evidence","item":"https://teseu.martonpaulo.com/evidence/"}]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/" aria-label="Teseu home">
+        <img src="/assets/app-icon.png" width="36" height="36" alt="">
+        <span>Teseu</span>
+      </a>
+      <nav aria-label="Site pages">
+        <a href="/rules/">Rules</a>
+        <a href="/evidence/" aria-current="page">Evidence</a>
+        <a href="/install/">Install</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Teseu</a></li>
+          <li aria-current="page">Evidence</li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Evidence</h1>
+      <p class="hero-summary">One product was built twice, and 17,849 commits were read. Every number has its limits beside it.</p>
+    </section>
+
+    <section class="section" id="trials" aria-labelledby="trials-title">
+      <h2 id="trials-title">Every step of the two trials</h2>
+      <p>One product was built twice. <strong>Teseu</strong> follows the rules, and <strong>Usual</strong> is the common layout of its language. Both grew by the same steps, one commit each, and every test passed after each one. A rule file holds a rule of the product, where a mistake costs most.</p>
+      <div class="steps-table">
+        <div class="trial">
+        <div class="table-wrap">
+          <table class="compare">
+            <caption>A Go server, three steps</caption>
+            <colgroup><col class="col-step"><col class="col-count" span="6"><col class="col-result"></colgroup>
+            <thead>
+              <tr><th scope="col" rowspan="2">Step</th><th scope="colgroup" colspan="2">Files added</th><th scope="colgroup" colspan="2">Files edited</th><th scope="colgroup" colspan="2">Rule files edited</th><th scope="col" rowspan="2">Result</th></tr>
+              <tr><th scope="col">Teseu</th><th scope="col">Usual</th><th scope="col">Teseu</th><th scope="col">Usual</th><th scope="col">Teseu</th><th scope="col">Usual</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1. Version 2 of the API</th><td data-label="Added, Teseu">2</td><td data-label="Added, Usual">0</td><td data-label="Edited, Teseu">2</td><td data-label="Edited, Usual">2</td><td data-label="Rule files, Teseu">0</td><td data-label="Rule files, Usual">1</td><td><span class="tag zero">Mixed: more files, no rule edited</span></td></tr>
+              <tr><th scope="row">2. A file store</th><td data-label="Added, Teseu">2</td><td data-label="Added, Usual">2</td><td data-label="Edited, Teseu">1</td><td data-label="Edited, Usual">1</td><td data-label="Rule files, Teseu">0</td><td data-label="Rule files, Usual">1</td><td><span class="tag gain">Gain: no rule edited</span></td></tr>
+              <tr><th scope="row">3. A scheduled job</th><td data-label="Added, Teseu">6</td><td data-label="Added, Usual">2</td><td data-label="Edited, Teseu">0</td><td data-label="Edited, Usual">1</td><td data-label="Rule files, Teseu">0</td><td data-label="Rule files, Usual">1</td><td><span class="tag zero">Mixed: more files, no rule edited</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source">On day one Teseu had 14 files and 544 lines, and Usual had 3 files and 122 lines. <strong>Source:</strong> runs of the examples, linked above. <strong>Limits:</strong> the same person wrote the example and the steps, so it is not blind. In Usual every step edited <code>main.go</code>, which holds the rules, the routes and the store together.</p>
+        </div>
+        <div class="trial">
+        <div class="table-wrap">
+          <table class="compare">
+            <caption>A server for booking rooms, built blind, four steps</caption>
+            <colgroup><col class="col-step"><col class="col-count" span="6"><col class="col-result"></colgroup>
+            <thead>
+              <tr><th scope="col" rowspan="2">Step</th><th scope="colgroup" colspan="2">Files added</th><th scope="colgroup" colspan="2">Files edited</th><th scope="colgroup" colspan="2">Rule files edited</th><th scope="col" rowspan="2">Result</th></tr>
+              <tr><th scope="col">Teseu</th><th scope="col">Usual</th><th scope="col">Teseu</th><th scope="col">Usual</th><th scope="col">Teseu</th><th scope="col">Usual</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1. A terminal client</th><td data-label="Added, Teseu">7</td><td data-label="Added, Usual">3</td><td data-label="Edited, Teseu">2</td><td data-label="Edited, Usual">0</td><td data-label="Rule files, Teseu">0</td><td data-label="Rule files, Usual">0</td><td><span class="tag cost">Costs more</span></td></tr>
+              <tr><th scope="row">2. Version 2 of the API</th><td data-label="Added, Teseu">6</td><td data-label="Added, Usual">2</td><td data-label="Edited, Teseu">4</td><td data-label="Edited, Usual">4</td><td data-label="Rule files, Teseu">0</td><td data-label="Rule files, Usual">1</td><td><span class="tag gain">Gain: core unchanged</span></td></tr>
+              <tr><th scope="row">3. SQLite and a copy of the file</th><td data-label="Added, Teseu">7</td><td data-label="Added, Usual">2</td><td data-label="Edited, Teseu">2</td><td data-label="Edited, Usual">2</td><td data-label="Rule files, Teseu">0</td><td data-label="Rule files, Usual">0</td><td><span class="tag cost">No gain, more files</span></td></tr>
+              <tr><th scope="row">4. A room out of service</th><td data-label="Added, Teseu">12</td><td data-label="Added, Usual">3</td><td data-label="Edited, Teseu">18</td><td data-label="Edited, Usual">8</td><td data-label="Rule files, Teseu">1</td><td data-label="Rule files, Usual">2</td><td><span class="tag cost">Costs more</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source">On day one Teseu had 32 files and 1,774 lines, and Usual had 10 files and 643 lines. <strong>Source:</strong> the blind trial, linked above. <strong>Limits:</strong> a made-up product; one person wrote day one and the steps, and knew three of the four kinds of step. Step 4, the only one not known before day one, edited 18 files with the rules. No file moved in either layout.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="numbers" aria-labelledby="numbers-title">
+      <h2 id="numbers-title">What changes in a real project</h2>
+      <p>17,849 commits in 31 repositories, from July to December 2026, sorted by the kind of change.</p>
+      <div class="charts">
+        <figure class="chart">
+          <table>
+            <caption>How often each kind of change came</caption>
+            <colgroup><col class="col-label"><col></colgroup>
+            <thead><tr><th scope="col">Change</th><th scope="col">Times</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A shared rule copied again into a project</th><td><span class="bar" style="--v:149;--max:149"></span>149</td></tr>
+              <tr><th scope="row">A feature removed</th><td><span class="bar" style="--v:108;--max:149"></span>108</td></tr>
+              <tr><th scope="row">Files moved inside a repository</th><td><span class="bar" style="--v:92;--max:149"></span>92</td></tr>
+              <tr><th scope="row">The border between parts redrawn</th><td><span class="bar" style="--v:79;--max:149"></span>79</td></tr>
+              <tr><th scope="row">A name changed</th><td><span class="bar" style="--v:73;--max:149"></span>73</td></tr>
+              <tr><th scope="row">An outside service or vendor changed</th><td><span class="bar" style="--v:52;--max:149"></span>52</td></tr>
+              <tr><th scope="row">Another form of the product</th><td><span class="bar" style="--v:42;--max:149"></span>42</td></tr>
+              <tr><th scope="row">An address or identifier changed</th><td><span class="bar" style="--v:29;--max:149"></span>29</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart">
+          <table>
+            <caption>Files that the median change touched</caption>
+            <colgroup><col class="col-label"><col></colgroup>
+            <thead><tr><th scope="col">Change</th><th scope="col">Files</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Files moved inside a repository</th><td><span class="bar" style="--v:61;--max:61"></span>61</td></tr>
+              <tr><th scope="row">Another form of the product</th><td><span class="bar" style="--v:34;--max:61"></span>34</td></tr>
+              <tr><th scope="row">The border between parts redrawn</th><td><span class="bar" style="--v:33;--max:61"></span>33</td></tr>
+              <tr><th scope="row">A feature removed</th><td><span class="bar" style="--v:13;--max:61"></span>13</td></tr>
+              <tr><th scope="row">An outside service or vendor changed</th><td><span class="bar" style="--v:6;--max:61"></span>6</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Not counted for names, addresses and copied rules.</figcaption>
+        </figure>
+        <figure class="chart">
+          <table>
+            <caption>Repair commits that followed</caption>
+            <colgroup><col class="col-label"><col></colgroup>
+            <thead><tr><th scope="col">Change</th><th scope="col">Repairs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A name changed</th><td><span class="bar" style="--v:45;--max:45"></span>45</td></tr>
+              <tr><th scope="row">A feature removed</th><td><span class="bar" style="--v:16;--max:45"></span>16</td></tr>
+              <tr><th scope="row">An address or identifier changed</th><td><span class="bar" style="--v:11;--max:45"></span>11</td></tr>
+              <tr><th scope="row">An outside service or vendor changed</th><td><span class="bar" style="--v:5;--max:45"></span>5</td></tr>
+            </tbody>
+          </table>
+          <figcaption>One move alone touched 1,291 files and needed ten repair commits.</figcaption>
+        </figure>
+      </div>
+      <p class="source"><strong>Source:</strong> <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#what-was-read" rel="noopener">What was read<span class="visually-hidden"> (opens in a new tab)</span></a>. <strong>Limits:</strong> the repositories of one person, most of them private. The counts are floors: about 60 % of the changes were found, and 6.5 % of 170 labels read again were wrong. They say what went wrong there, and do not show that Teseu cures it. No hour of work was measured.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Developed by <a target="_blank" href="https://martonpaulo.com" rel="author noopener">Marton Paulo<span class="visually-hidden"> (opens in a new tab)</span></a>. MIT licensed. Version 0.1.1.</p>
+      <nav aria-label="Site links">
+        <a target="_blank" href="https://github.com/martonpaulo/teseu/issues/new" rel="noopener">Report a problem<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a target="_blank" href="https://github.com/martonpaulo/teseu" rel="noopener">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

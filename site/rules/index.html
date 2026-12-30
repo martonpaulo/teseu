@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>The twenty rules | Teseu</title>
-  <meta name="description" content="The twenty rules of Teseu in four groups: the shape, what changes and what must not, promises, and proof. Each group links to its full text.">
+  <meta name="description" content="The twenty rules of Teseu in four groups, the three places that they give a project, the five mistakes that a change exposes, and when you do not need them.">
   <link rel="canonical" href="https://teseu.martonpaulo.com/rules/">
   <meta name="theme-color" content="#0e2233">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Teseu">
   <meta property="og:title" content="The twenty rules | Teseu">
-  <meta property="og:description" content="The twenty rules of Teseu in four groups: the shape, what changes and what must not, promises, and proof. Each group links to its full text.">
+  <meta property="og:description" content="The twenty rules of Teseu in four groups, the three places that they give a project, the five mistakes that a change exposes, and when you do not need them.">
   <meta property="og:url" content="https://teseu.martonpaulo.com/rules/">
   <meta property="og:image" content="https://teseu.martonpaulo.com/social-card.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Teseu: Change every part. Keep the project. A ship with three new planks. Free rules and a Claude skill, open source.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The twenty rules | Teseu">
-  <meta name="twitter:description" content="The twenty rules of Teseu in four groups: the shape, what changes and what must not, promises, and proof. Each group links to its full text.">
+  <meta name="twitter:description" content="The twenty rules of Teseu in four groups, the three places that they give a project, the five mistakes that a change exposes, and when you do not need them.">
   <meta name="twitter:image" content="https://teseu.martonpaulo.com/social-card.jpg">
   <!-- Before the first paint and the stylesheets: the scroll-in motion hides sections only when
        this ran, and a stored appearance choice applies without a flash (#420). -->
@@ -48,7 +48,8 @@
       </a>
       <nav aria-label="Site pages">
         <a href="/rules/" aria-current="page">Rules</a>
-        <a href="/claude-code/">Claude Code</a>
+        <a href="/evidence/">Evidence</a>
+        <a href="/install/">Install</a>
         <a href="/privacy/">Privacy</a>
       </nav>
     </div>
@@ -70,7 +71,7 @@
       <h2 id="rules-title">Four groups</h2>
       <p>Each group opens its part of the full text, on GitHub.</p>
       <div class="groups">
-        <article class="group">
+        <article class="group papyrus">
           <h3>The shape</h3>
           <ol start="1">
             <li>Three places</li>
@@ -83,7 +84,7 @@
           </ol>
           <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#the-shape" rel="noopener">Read rules 1 to 7<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         </article>
-        <article class="group">
+        <article class="group papyrus">
           <h3>What changes, and what must not</h3>
           <ol start="8">
             <li>The name is data</li>
@@ -93,7 +94,7 @@
           </ol>
           <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#what-changes-and-what-must-not" rel="noopener">Read rules 8 to 11<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         </article>
-        <article class="group">
+        <article class="group papyrus">
           <h3>Promises</h3>
           <ol start="12">
             <li>A version number says what it promises</li>
@@ -104,7 +105,7 @@
           </ol>
           <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#promises" rel="noopener">Read rules 12 to 16<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         </article>
-        <article class="group">
+        <article class="group papyrus">
           <h3>Proof</h3>
           <ol start="17">
             <li>Each part is checked alone, with a budget</li>
@@ -115,6 +116,68 @@
           <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#proof" rel="noopener">Read rules 17 to 20<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         </article>
       </div>
+    </section>
+
+    <section class="section" id="places" aria-labelledby="places-title">
+      <h2 id="places-title">Three places, from the first commit</h2>
+      <div class="places">
+        <div class="places-text">
+          <p>The core holds the rules of the product. Each edge is one adapter for one outside thing. A form is how the product reaches people or programs. An arrow means «uses». The core uses nothing outside itself, so a new screen or a new vendor does not touch the rules of your product.</p>
+        </div>
+        <svg class="places-art" viewBox="0 0 640 220" role="img" aria-label="Four boxes. The form uses the core and the edges. The edges use the core and the outside. The core uses nothing.">
+          <defs><marker id="places-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10Z" class="pl-head"/></marker></defs>
+          <path class="pl-line" d="M150,98L246,60" marker-end="url(#places-arrow)"/>
+          <path class="pl-line" d="M150,122L246,160" marker-end="url(#places-arrow)"/>
+          <path class="pl-line" d="M320,138V86" marker-end="url(#places-arrow)"/>
+          <path class="pl-line" d="M390,170H486" marker-end="url(#places-arrow)"/>
+          <g class="pl-box"><rect x="10" y="78" width="140" height="64" rx="10"/><text x="80" y="107" text-anchor="middle" class="pl-name">Form</text><text x="80" y="127" text-anchor="middle" class="pl-sub">a page, a command</text></g>
+          <g class="pl-box pl-core"><rect x="250" y="18" width="140" height="64" rx="10"/><text x="320" y="47" text-anchor="middle" class="pl-name">Core</text><text x="320" y="67" text-anchor="middle" class="pl-sub">the rules</text></g>
+          <g class="pl-box"><rect x="250" y="138" width="140" height="64" rx="10"/><text x="320" y="167" text-anchor="middle" class="pl-name">Edges</text><text x="320" y="187" text-anchor="middle" class="pl-sub">one adapter each</text></g>
+          <g class="pl-box pl-out"><rect x="490" y="138" width="140" height="64" rx="10"/><text x="560" y="167" text-anchor="middle" class="pl-name">Outside</text><text x="560" y="187" text-anchor="middle" class="pl-sub">a database, a vendor</text></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section" id="mistakes" aria-labelledby="mistakes-title">
+      <h2 id="mistakes-title">Five mistakes that a change exposes</h2>
+      <ol class="mistakes">
+        <li>
+          <h3>A rule of the product inside a screen</h3>
+          <p><strong>Exposed by a second client.</strong> The rule of who may cancel was copied into a web page and a terminal client. Both copies read the client's time zone, so they give the wrong answer when it differs from the server's.</p>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#the-blind-trial" rel="noopener">The blind trial<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#6-a-rule-lives-where-every-client-reaches-it" rel="noopener">rule 6<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </li>
+        <li>
+          <h3>An adapter shaped like its first vendor</h3>
+          <p><strong>Exposed by a change of vendor.</strong> A bank's feed has only the latest day, so the adapter offered only that. The next service is asked for one day, and the caller changed with it.</p>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#a-builder-who-did-not-know-the-steps" rel="noopener">The second blind trial<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#3-one-adapter-for-each-outside-thing-you-use" rel="noopener">rule 3<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </li>
+        <li>
+          <h3>Stored data with no version</h3>
+          <p><strong>Exposed by an old build that meets new data.</strong> It wrote over the file, exited with 0 and dropped the days of every member.</p>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#a-builder-who-did-not-know-the-steps" rel="noopener">The second blind trial<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#10-stored-data-has-one-owner-and-one-version" rel="noopener">rule 10<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </li>
+        <li>
+          <h3>The name written into the code</h3>
+          <p><strong>Exposed by a rename.</strong> A command printed its usage with the display name in lower case, so a new name would also rename the command. Name changes were followed by 45 repairs.</p>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#outcomes" rel="noopener">Outcomes<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#what-was-read" rel="noopener">what was read<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#8-the-name-is-data" rel="noopener">rule 8<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </li>
+        <li>
+          <h3>Moving files to make room</h3>
+          <p><strong>Exposed by the next growth step.</strong> One move touched 1,291 files and needed ten repair commits. In the Go runs and the first blind trial, growth moved no file in either layout.</p>
+          <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/evidence.md#what-was-read" rel="noopener">What was read<span class="visually-hidden"> (opens in a new tab)</span></a>, <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#7-growth-adds-and-does-not-move" rel="noopener">rule 7<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </li>
+      </ol>
+      <p class="source"><strong>Limits:</strong> counts from one person's repositories, floors; trials are made-up products.</p>
+    </section>
+
+    <section class="section" id="skip" aria-labelledby="skip-title">
+      <h2 id="skip-title">When you do not need it</h2>
+      <ul class="skip">
+        <li><strong>A prototype that you will throw away.</strong> It pays when it becomes a product.</li>
+        <li><strong>A one-file script that ends soon.</strong> A product that is one file on purpose keeps one file.</li>
+        <li><strong>A host that fixes the layout wins.</strong> Write down which file it forces, and why.</li>
+      </ul>
+      <p class="source"><a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/rules.md#when-a-rule-is-wrong-for-you" rel="noopener">When a rule is wrong for you<span class="visually-hidden"> (opens in a new tab)</span></a> has the other cases. The skill for Claude says «you do not need this» when that is the answer.</p>
     </section>
   </main>
 

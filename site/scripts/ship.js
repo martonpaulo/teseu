@@ -27,15 +27,18 @@ const scene = document.querySelector(".scene");
 if (scene) {
   const root = document.documentElement;
   const parts = [...scene.querySelectorAll(".sc-swap")];
-  const replaced = new Set(scene.querySelectorAll('.sc-swap:not([data-design="0"])'));
+  const first = new Map(parts.map((part) => [part, part.dataset.design]));
+  const replaced = new Set(parts.filter((part) => part.dataset.design !== "0"));
   const count = document.querySelector("[data-scene-count]");
   const ask = document.querySelector("[data-scene-ask]");
   const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const say = () => {
     // The count is of parts, the reader's and the scene's own: a part replaced twice is one part. When
     // every part is new, the old question.
-    if (count) count.textContent = replaced.size < parts.length ? `${replaced.size} of ${parts.length} parts replaced.` : `All ${parts.length} parts replaced.`;
-    if (ask) ask.hidden = replaced.size < parts.length;
+    const all = replaced.size >= parts.length;
+    if (count) count.textContent = all ? `All ${parts.length} parts replaced.` : `${replaced.size} of ${parts.length} parts replaced.`;
+    if (ask) ask.hidden = !all;
+    root.classList.toggle("scene-done", all);
   };
   const replace = (part) => {
     part.dataset.design = String((Number(part.dataset.design) + 1) % 4);
@@ -67,6 +70,20 @@ if (scene) {
     });
   });
 
+  // «Start again» puts every part back as the page first drew it.
+  const again = document.querySelector("[data-scene-again]");
+  if (again) {
+    again.addEventListener("click", () => {
+      replaced.clear();
+      parts.forEach((part) => {
+        part.dataset.design = first.get(part);
+        part.classList.remove("is-fresh");
+        if (first.get(part) !== "0") replaced.add(part);
+      });
+      say();
+    });
+  }
+
   const words = document.querySelector("[data-scene-say]");
   if (words) words.hidden = false;
   say();
@@ -87,7 +104,7 @@ if (scene) {
     root.classList.toggle("scene-away", !inWindow);
   }).observe(scene);
   setInterval(() => {
-    if (inWindow && !document.hidden && !lessMotion.matches && !root.classList.contains("motion-paused")) {
+    if (inWindow && !document.hidden && !lessMotion.matches && !root.classList.contains("motion-paused") && replaced.size < parts.length) {
       // The scene replaces a part that is still the first one, while there is one, so its count goes up.
       const old = parts.filter((part) => !replaced.has(part));
       const from = old.length ? old : parts;
