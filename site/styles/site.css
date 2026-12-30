@@ -288,27 +288,27 @@
 .sc-grain { stroke: var(--keel); stroke-width: 1.6; opacity: 0.7; }
 .sc-ring-dark { stroke: var(--wood-dark); stroke-width: 4; }
 
-/* A plank or an oar of another design is of another wood, and keeps it: a new part does not turn into
-   the old one. The new woods are the gold of a new plank, a pale wood, a red clay and blue paint. Each
-   piece takes them in its own order (its tone), so a ship made new is of many woods and not of one. */
-.sc-piece[data-tone="0"] { --wood-1: var(--new-plank); --wood-2: var(--pale-wood); --wood-3: var(--clay); }
-.sc-piece[data-tone="1"] { --wood-1: var(--pale-wood); --wood-2: var(--clay); --wood-3: var(--install-bg); }
-.sc-piece[data-tone="2"] { --wood-1: var(--clay); --wood-2: var(--install-bg); --wood-3: var(--new-plank); }
-.sc-piece[data-tone="3"] { --wood-1: var(--install-bg); --wood-2: var(--new-plank); --wood-3: var(--pale-wood); }
+/* A row of planks or the oars, of another design, are of another wood, and keep it: a new part does not
+   turn into the old one. The new woods are the gold of a new plank, a pale wood, a red clay and blue
+   paint. Each part takes them in its own order (its tone), so a ship made new is of many woods. */
+.sc-swap[data-tone="0"] { --wood-1: var(--new-plank); --wood-2: var(--pale-wood); --wood-3: var(--clay); }
+.sc-swap[data-tone="1"] { --wood-1: var(--pale-wood); --wood-2: var(--clay); --wood-3: var(--install-bg); }
+.sc-swap[data-tone="2"] { --wood-1: var(--clay); --wood-2: var(--install-bg); --wood-3: var(--new-plank); }
+.sc-swap[data-tone="3"] { --wood-1: var(--install-bg); --wood-2: var(--new-plank); --wood-3: var(--pale-wood); }
 
-.sc-piece[data-design="1"] .sc-plank,
-.sc-piece[data-design="1"] .sc-blade { fill: var(--wood-1); }
-.sc-piece[data-design="2"] .sc-plank,
-.sc-piece[data-design="2"] .sc-blade { fill: var(--wood-2); }
-.sc-piece[data-design="3"] .sc-plank,
-.sc-piece[data-design="3"] .sc-blade { fill: var(--wood-3); }
-.sc-piece[data-design="1"] .sc-oar { stroke: var(--wood-1); }
-.sc-piece[data-design="2"] .sc-oar { stroke: var(--wood-2); }
-.sc-piece[data-design="3"] .sc-oar { stroke: var(--wood-3); }
+.sc-swap[data-design="1"] .sc-plank,
+.sc-swap[data-design="1"] .sc-blade { fill: var(--wood-1); }
+.sc-swap[data-design="2"] .sc-plank,
+.sc-swap[data-design="2"] .sc-blade { fill: var(--wood-2); }
+.sc-swap[data-design="3"] .sc-plank,
+.sc-swap[data-design="3"] .sc-blade { fill: var(--wood-3); }
+.sc-swap[data-design="1"] .sc-oar { stroke: var(--wood-1); }
+.sc-swap[data-design="2"] .sc-oar { stroke: var(--wood-2); }
+.sc-swap[data-design="3"] .sc-oar { stroke: var(--wood-3); }
 
-/* The hull, the keel with the rail, the mast with the yard, and the ropes keep their shape, which holds
-   the other parts, and change their wood or their paint. The rail and the lower mast lie elsewhere in
-   the drawing, so they read the design of their part from the ship. */
+/* The hull with its keel and rail, and the mast with its yard and ropes, keep their shape, which holds
+   the other parts, and change their wood or their paint. The keel, the rail, the lower mast and the
+   ropes lie elsewhere in the drawing, so they read the design of their part from the ship. */
 .sc-rail { fill: var(--keel); }
 .sc-rope-hit { fill: none; stroke: transparent; stroke-width: 14; }
 
@@ -316,32 +316,30 @@
 [data-part="hull"][data-design="1"] .sc-hull { fill: #5a2f22; }
 [data-part="hull"][data-design="2"] .sc-hull { fill: #3a2414; }
 [data-part="hull"][data-design="3"] .sc-hull { fill: #8a6a3c; }
+.sc-ship:has([data-part="hull"][data-design="1"]) .sc-keel { stroke: var(--sail); }
+.sc-ship:has([data-part="hull"][data-design="2"]) .sc-keel { stroke: var(--clay); }
+.sc-ship:has([data-part="hull"][data-design="3"]) .sc-keel { stroke: var(--install-bg); }
+.sc-ship:has([data-part="hull"][data-design="1"]) .sc-rail { fill: var(--sail); }
+.sc-ship:has([data-part="hull"][data-design="2"]) .sc-rail { fill: var(--clay); }
+.sc-ship:has([data-part="hull"][data-design="3"]) .sc-rail { fill: var(--install-bg); }
 
-[data-part="keel"][data-design="1"] .sc-keel { stroke: var(--sail); }
-[data-part="keel"][data-design="2"] .sc-keel { stroke: var(--clay); }
-[data-part="keel"][data-design="3"] .sc-keel { stroke: var(--install-bg); }
-.sc-ship:has([data-part="keel"][data-design="1"]) .sc-rail { fill: var(--sail); }
-.sc-ship:has([data-part="keel"][data-design="2"]) .sc-rail { fill: var(--clay); }
-.sc-ship:has([data-part="keel"][data-design="3"]) .sc-rail { fill: var(--install-bg); }
-
-[data-part="spars"][data-design="1"] .sc-yard,
-.sc-ship:has([data-part="spars"][data-design="1"]) .sc-pole-low { fill: var(--wood-dark); }
-[data-part="spars"][data-design="2"] .sc-yard,
-.sc-ship:has([data-part="spars"][data-design="2"]) .sc-pole-low { fill: var(--clay); }
-[data-part="spars"][data-design="3"] .sc-yard,
-.sc-ship:has([data-part="spars"][data-design="3"]) .sc-pole-low { fill: var(--install-bg); }
-
-[data-part="rigging"][data-design="1"] .sc-rope { stroke: var(--clay); stroke-width: 2.4; }
-[data-part="rigging"][data-design="2"] .sc-rope { stroke: var(--sail); stroke-width: 3.2; stroke-dasharray: 9 5; }
-[data-part="rigging"][data-design="3"] .sc-rope { stroke: var(--install-bg); stroke-width: 3; }
+[data-part="mast"][data-design="1"] .sc-yard,
+.sc-ship:has([data-part="mast"][data-design="1"]) .sc-pole-low { fill: var(--wood-dark); }
+[data-part="mast"][data-design="2"] .sc-yard,
+.sc-ship:has([data-part="mast"][data-design="2"]) .sc-pole-low { fill: var(--clay); }
+[data-part="mast"][data-design="3"] .sc-yard,
+.sc-ship:has([data-part="mast"][data-design="3"]) .sc-pole-low { fill: var(--install-bg); }
+.sc-ship:has([data-part="mast"][data-design="1"]) .sc-rope { stroke: var(--clay); stroke-width: 2.4; }
+.sc-ship:has([data-part="mast"][data-design="2"]) .sc-rope { stroke: var(--sail); stroke-width: 3.2; stroke-dasharray: 9 5; }
+.sc-ship:has([data-part="mast"][data-design="3"]) .sc-rope { stroke: var(--install-bg); stroke-width: 3; }
 
 /* A part that can be replaced shows one of its designs: the one that data-design names. */
-.sc-swap > .d { display: none; }
+.sc-swap .d { display: none; }
 
-.sc-swap[data-design="0"] > .d0,
-.sc-swap[data-design="1"] > .d1,
-.sc-swap[data-design="2"] > .d2,
-.sc-swap[data-design="3"] > .d3 {
+.sc-swap[data-design="0"] .d0,
+.sc-swap[data-design="1"] .d1,
+.sc-swap[data-design="2"] .d2,
+.sc-swap[data-design="3"] .d3 {
   display: inline;
 }
 
@@ -351,7 +349,8 @@
    whole waves and the ship rocks. This motion has no end, so the scene has a control that stops it, and
    it stops by itself when the scene leaves the window. The script marks the page with .js, so a page
    with no script, which could not stop the motion, stays still. */
-.js .sc-swap {
+.js .sc-swap,
+.js .scene [data-of] {
   cursor: pointer;
 }
 
@@ -426,7 +425,8 @@
   display: none;
 }
 
-/* When every part is new, the ship steps back and the old question takes its place, large. */
+/* When every part is new, the ship fades far back and the old question stands in the middle of it, in
+   the same box as the drawing. */
 .scene-done .scene {
   opacity: 0.1;
 }
@@ -435,19 +435,20 @@
   grid-area: scene;
   z-index: 2;
   display: grid;
+  place-content: center;
   justify-items: center;
   gap: var(--space-m);
-  align-self: center;
-  justify-self: center;
+  align-self: stretch;
+  justify-self: stretch;
   text-align: center;
 }
 
 .scene-ask p {
   margin: 0;
   font-family: var(--font-display, inherit);
-  font-size: clamp(2rem, 4.6vw, 3.75rem);
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
   font-weight: 600;
-  line-height: var(--leading-snug);
+  line-height: var(--leading-relaxed);
 }
 
 /* The statement and the question are one line each. */
@@ -455,11 +456,15 @@
   display: block;
 }
 
-.scene-ask a {
-  color: var(--text);
-  text-decoration-color: var(--new-plank);
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.14em;
+.scene-ask .scene-ask-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs) var(--space-m);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
 }
 
 .scene-ask .choice {
@@ -1442,7 +1447,8 @@
     align-self: end;
     justify-self: end;
     width: min(var(--scene-width), (100svh - 13rem) * 1.89);
-    margin: 0 calc(var(--scene-width) * -0.05) calc(var(--scene-width) * 0.13) 0;
+    aspect-ratio: 900 / 476;
+    margin: 0 calc(var(--scene-width) * -0.05) 0 0;
   }
 }
 

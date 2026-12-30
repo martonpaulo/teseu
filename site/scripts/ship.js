@@ -51,22 +51,22 @@ if (scene) {
 
   // A press with the pointer replaces a part and does not move the keyboard focus to it.
   scene.addEventListener("mousedown", (event) => event.preventDefault());
+  // A piece that lies outside its part in the drawing names the part with data-of.
   scene.addEventListener("click", (event) => {
-    const part = event.target.closest(".sc-swap");
-    if (part) replace(part);
+    const piece = event.target.closest(".sc-swap, [data-of]");
+    if (!piece) return;
+    replace(piece.matches(".sc-swap") ? piece : scene.querySelector(`[data-part="${piece.dataset.of}"]`));
   });
 
-  // Six stops for the keyboard: the sail, the mast, the stern post, the bow, the planks and the oars.
-  scene.querySelectorAll(".sc-ctl").forEach((control) => {
-    const own = control.matches(".sc-swap") ? [control] : [...control.querySelectorAll(".sc-swap")];
-    let next = 0;
-    control.setAttribute("role", "button");
-    control.setAttribute("tabindex", "0");
-    control.setAttribute("aria-label", control.dataset.label);
-    control.addEventListener("keydown", (event) => {
+  // Each part is one stop for the keyboard.
+  parts.forEach((part) => {
+    part.setAttribute("role", "button");
+    part.setAttribute("tabindex", "0");
+    part.setAttribute("aria-label", part.dataset.label);
+    part.addEventListener("keydown", (event) => {
       if (event.key !== "Enter" && event.key !== " ") return;
       event.preventDefault();
-      replace(own[next++ % own.length]);
+      replace(part);
     });
   });
 
@@ -110,5 +110,5 @@ if (scene) {
       const from = old.length ? old : parts;
       replace(from[Math.floor(Math.random() * from.length)]);
     }
-  }, 2400);
+  }, 3500);
 }
