@@ -6,7 +6,7 @@ Small code that runs, one example for each rule of [the rules page](../docs/rule
 | :--- | :--- | :--- | :--- |
 | [`go/`](go/) | Go | A server with two versions of its API, a command, a scheduled job and a copy between two stores | `go test ./...` |
 | [`python/`](python/) | Python | Stored data with versions, names, frozen values and small checks | `python3 -m unittest discover -s tests -t .` |
-| [`js/`](js/) | JavaScript | A web client, channels, a probe and a check of the public names | `node --test tests/` |
+| [`js/`](js/) | JavaScript | A web client, channels, a probe and a check of the public names | `node --test tests/*.test.js` |
 | [`swift/`](swift/) | Swift | The first client, with each place as its own build unit | `swift test` |
 | [`living/`](living/) | Python | Sprout, a second made-up product with a core, two forms, an outside service and a store, grown one step per commit | `python3 -m unittest discover -s tests -t .` |
 | [`cases/`](cases/) | JSON | One table of cases that the web and the Swift tests both read | |
