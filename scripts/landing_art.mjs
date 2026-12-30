@@ -31,33 +31,33 @@ const CHANGES = [
     changes: "One value. The name is data, kept in one place.",
     stays: "The frozen values. They are written down, so a new name does not touch them.",
     measured: "73 name changes were followed by 45 repair commits.",
-    rule: "8. The name is data" },
+    rule: "8. The name is data", on: "The plate on the bow." },
   { id: "database", label: "The database", title: "A new database changes one adapter",
     changes: "One adapter, the only file that knows the store.",
     stays: "The core and the screens. Stored data keeps one owner and one version.",
     measured: "A Go server got a file store with no rule file edited. The usual layout edited one.",
-    rule: "10. Stored data has one owner and one version" },
+    rule: "10. Stored data has one owner and one version", on: "One oar. The database is in the sea, and an oar is the adapter that reaches it." },
   { id: "screen", label: "The screen", title: "A new screen adds one form",
     changes: "One form. A second form shares the core and the edges.",
     stays: "The rules of the product. A rule lives where every client reaches it.",
     measured: "A second client needed no copy of a rule. The usual layout copied one into two clients.",
-    rule: "5. The form is a part" },
+    rule: "5. The form is a part", on: "The sail." },
   { id: "vendor", label: "A vendor", title: "A new vendor changes one adapter",
     changes: "One adapter, the only file that names the vendor.",
     stays: "The core, and every test but the adapter’s own.",
     measured: "52 vendor changes, with 6 files in the median change.",
-    rule: "3. One adapter for each outside thing you use" },
+    rule: "3. One adapter for each outside thing you use", on: "One oar. The vendor is in the sea, and an oar is the adapter that reaches it." },
   { id: "all", label: "Every part", title: "Every plank is new, and it is the same ship",
     changes: "Every plank, one at a time.",
     stays: "The rules of the product, the data of its people and the promises made to others.",
     measured: "In three growth steps of a Go server, no file of the core was edited.",
-    rule: "7. Growth adds and does not move" },
+    rule: "7. Growth adds and does not move", on: "Every plank of the hull." },
 ];
 
 /** The six parts of the sheet. A part that a change replaces names that change, so its number and its line choose it. */
 const LEGEND = [
-  ["Core", "the rules of the product"], ["Edges", "one adapter for each outside thing", "database"], ["Form", "a page, an app, a command, an API", "screen"],
-  ["Name", "one value", "name"], ["Keel", "what must not change"], ["Sea", "a database, a vendor, a system"],
+  ["Hold", "the core: the rules of the product"], ["Oars", "the edges: one adapter for each outside thing", "database"], ["Sail", "the form: a page, an app, a command, an API", "screen"],
+  ["Plate", "the name: one value", "name"], ["Keel", "what must not change"], ["Sea", "the outside: a database, a vendor, a system"],
 ];
 
 // --- Small pieces of markup ----------------------------------------------------------------------
@@ -129,9 +129,8 @@ const STRAKES = [
   { y: 336, joints: [96, 204, 384, 566, 734, 870] },
   { y: 372, joints: [120, 330, 520, 694, 870] },
 ];
-/** The oar ports: eight oars and one empty port, where the next adapter goes. Two oars carry a name. */
+/** The oar ports: eight oars. Two oars carry a name. */
 const OARS = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ x: 206 + i * 50, name: i === 2 ? " oar-database" : i === 5 ? " oar-vendor" : "" }));
-const FREE_PORT = 606;
 
 function waves(y, rise, step, cls, from, to) {
   let d = `M${from},${y}`;
@@ -164,7 +163,8 @@ const swap = (name, label, designs, hit = "") =>
     ${designs.map((d, i) => `<g class="d d${i}">${d}</g>`).join("\n    ")}
   </g>`;
 
-/** A plank of the hull: the board, and three ways to have been made. */
+/** A plank of the hull: the board, and three ways to have been made. Its tone says in which order it
+ *  takes the four woods of a new part, so the planks of a ship made new are not all of one color. */
 function scenePlanks() {
   const fresh = [2, 6, 11];
   let n = 0;
@@ -172,7 +172,7 @@ function scenePlanks() {
     n += 1;
     const x = x0 + 3, w = row.joints[i + 1] - x0 - 6, y = row.y, mid = x + w / 2;
     const nails = (xs) => xs.map((nx) => `<circle class="sc-nail" cx="${nx}" cy="${y + 16}" r="2.8"/>`).join("");
-    return `<g class="sc-swap sc-piece" data-part="plank" data-design="${fresh.includes(n) ? 1 : 0}"><rect class="sc-plank" x="${x}" y="${y}" width="${w}" height="32" rx="4"/>` +
+    return `<g class="sc-swap sc-piece" data-part="plank" data-tone="${fresh.includes(n) ? 0 : n % 4}" data-design="${fresh.includes(n) ? 1 : 0}"><rect class="sc-plank" x="${x}" y="${y}" width="${w}" height="32" rx="4"/>` +
       `<g class="d d1">${nails([x + 12, x + w - 12])}</g>` +
       `<g class="d d2"><path class="sc-joint" d="M${mid},${y + 2}V${y + 30}"/>${nails([mid - 10, mid + 10])}</g>` +
       `<g class="d d3"><path class="sc-grain" d="M${x + 10},${y + 11}H${x + w - 10}M${x + 18},${y + 22}H${x + w - 24}"/></g></g>`;
@@ -181,7 +181,7 @@ function scenePlanks() {
 
 /** An oar from its port: the shaft, and four blades. It is drawn pointing down and turned to its angle.
  *  The blades are large, and the wave in front of the ship starts below them, so a new blade is seen. */
-function oar(x, y, length, angle, size = 1) {
+function oar(x, y, length, angle, size = 1, tone = 0) {
   const at = length - 21 * size, s = (v) => +(v * size).toFixed(1);
   const blades = [
     `<path class="sc-blade" d="M${s(-5)},${at}L${s(-7)},${at + s(28)}L${s(2)},${at + s(30)}L${s(5)},${at + s(2)}Z"/>`,
@@ -189,7 +189,7 @@ function oar(x, y, length, angle, size = 1) {
     `<path class="sc-blade" d="M0,${at - s(6)}L${s(11)},${at + s(14)}L0,${at + s(34)}L${s(-11)},${at + s(14)}Z"/>`,
     `<rect class="sc-blade" x="${s(-10)}" y="${at}" width="${s(20)}" height="${s(28)}" rx="${s(3)}"/>`,
   ];
-  return `<g transform="translate(${x} ${y}) rotate(${angle})"><g class="sc-swap sc-piece" data-part="oar" data-design="0">` +
+  return `<g transform="translate(${x} ${y}) rotate(${angle})"><g class="sc-swap sc-piece" data-part="oar" data-tone="${tone}" data-design="0">` +
     `<path class="sc-oar${size > 1.5 ? " sc-steer" : ""}" d="M0,0V${length}"/>${blades.map((b, i) => `<g class="d d${i}">${b}</g>`).join("")}</g></g>`;
 }
 
@@ -197,7 +197,7 @@ function oar(x, y, length, angle, size = 1) {
  *  Three things keep the figures apart: the moon is a small crescent away from the sail, the sail is a linen
  *  darker than the tunic of Theseus, and Theseus has a thin line of the sky's color around him. */
 function scene() {
-  const oars = OARS.map(({ x }) => `${oar(x, 352, 117, 20, 1.5)}<circle class="sc-port" cx="${x}" cy="352" r="5"/>`).join("\n    ");
+  const oars = OARS.map(({ x }, i) => `${oar(x, 352, 117, 20, 1.5, (i + 1) % 4)}<circle class="sc-port" cx="${x}" cy="352" r="5"/>`).join("\n    ");
   const seams = `<path class="sc-seam" d="M370,94C362,150 364,204 372,250M440,94V250M510,94C518,150 516,204 508,250"/>`;
   const sail = swap("sail", "Replace the sail", [
     `<path class="sc-sail" d="${SAIL}"/>${seams}`,
@@ -249,7 +249,6 @@ function scene() {
   <g class="sc-swap sc-ctl" data-part="keel" data-design="0" data-label="Replace the keel and the rail"><path class="sc-keel" d="${KEEL}"/></g>
   <g class="sc-ctl" data-group="oar" data-label="Replace an oar">
     ${oars}
-    <circle class="sc-port-free" cx="${FREE_PORT}" cy="352" r="6.5"/>
   </g>
   </g>
   ${waves(486, 6, 90, "sc-sea-3", -1900, 2800)}
@@ -283,10 +282,9 @@ function sheet() {
   <ellipse class="sh-line" cx="778" cy="330" rx="11" ry="7"/><circle class="sh-port" cx="780" cy="330" r="3.4"/>
   <rect class="sh-line sh-hold" x="312" y="302" width="280" height="28" rx="6"/>
   <path class="sh-keel" d="${KEEL}"/>
-  <g class="sh-plate" data-choose="name"><rect class="sh-line" x="648" y="303" width="92" height="26" rx="4"/><text x="694" y="321" text-anchor="middle">name</text></g>
+  <g class="sh-plate" data-choose="name"><rect class="sh-line" x="648" y="303" width="92" height="26" rx="4"/><path class="sh-engrave" d="M668,312H720M668,320H704"/><circle class="sh-rivet" cx="657" cy="316" r="2.4"/><circle class="sh-rivet" cx="731" cy="316" r="2.4"/></g>
   <g>
     ${oars}
-    <circle class="sh-free" cx="${FREE_PORT}" cy="352" r="6.5"/>
   </g>
   ${sea(452, 7, 60)}${sea(486, 6, 90)}
   ${mark("small")}${mark("large")}
@@ -336,6 +334,7 @@ ${sheet().split("\n").map((line) => "        " + line).join("\n")}
         ${CHANGES.map((c) => `<div class="result result-${c.id}">
           <h3>${c.title}</h3>
           <dl>
+            <dt>On the ship</dt><dd>${c.on}</dd>
             <dt>Changes</dt><dd>${c.changes}</dd>
             <dt>Stays</dt><dd>${c.stays}</dd>
             <dt>Measured</dt><dd>${c.measured}</dd>
@@ -394,12 +393,12 @@ const beginFragment = () => `<section class="section" id="start" aria-labelledby
   <h2 id="start-title">Start</h2>
   <div class="begin">
     ${command(COMMANDS.check[0])}
-    <ul class="begin-links">
-      <li><a href="/install/">Three ways to start</a>, with Claude Code or another agent too</li>
-      <li><a href="/rules/">The twenty rules</a>, and the mistakes that they prevent</li>
-      <li><a href="/evidence/">The evidence</a>, with its limits</li>
-    </ul>
   </div>
+  <ul class="skip">
+    <li><strong><a href="/install/">Three ways to start</a></strong> With Claude Code, with another agent, or with the checker alone.</li>
+    <li><strong><a href="/rules/">The twenty rules</a></strong> With the three places, and the five mistakes that a change exposes.</li>
+    <li><strong><a href="/evidence/">The evidence</a></strong> Every step of two trials and the counts of real changes, with their limits.</li>
+  </ul>
 </section>
 `;
 

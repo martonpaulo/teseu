@@ -12,6 +12,7 @@
   --new-plank: #f2b84b;
   --new-plank-soft: rgba(242, 184, 75, 0.3);
   --pale-wood: #dcc39a;
+  --clay: #b5603f;
   --spar: #c9b79a;
   --oar: #c79a6b;
   --sail: #d8c9a9;
@@ -46,6 +47,24 @@
   border: 1px solid var(--panel-line);
   border-radius: var(--radius-l);
   background: var(--panel);
+}
+
+/* --- The header -----------------------------------------------------------------------------------------
+
+   The header is a bar of its own tone with a line under it, so it reads apart from the page that passes
+   under it. This site has one scheme and so no appearance control: the pages stand at the right edge,
+   where that control would be, and leave no empty half. */
+.site-header.site-header {
+  border-bottom: 1px solid var(--panel-line);
+  background: var(--card);
+}
+
+.site-header-inner {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.site-header nav {
+  justify-self: end;
 }
 
 /* --- Choices: radio buttons drawn as pills, so every choice works with no script ---------------- */
@@ -142,7 +161,7 @@
   grid-template-rows: auto auto auto auto auto minmax(4.5rem, 1fr);
   grid-template-areas: "title" "lead" "command" "note" "scene" "say";
   justify-items: start;
-  min-height: calc(100svh - var(--header-height, 4.25rem));
+  min-height: calc(100svh - 4.3125rem);
   text-align: left;
 }
 
@@ -230,8 +249,7 @@
 .sc-seam,
 .sc-oar,
 .sc-fan,
-.sc-keel,
-.sc-port-free {
+.sc-keel {
   fill: none;
   stroke-linecap: round;
 }
@@ -269,19 +287,24 @@
 .sc-joint { stroke: var(--keel); stroke-width: 3; }
 .sc-grain { stroke: var(--keel); stroke-width: 1.6; opacity: 0.7; }
 .sc-ring-dark { stroke: var(--wood-dark); stroke-width: 4; }
-.sc-port-free { stroke: var(--sail); stroke-width: 2.5; stroke-dasharray: 3 3; }
 
 /* A plank or an oar of another design is of another wood, and keeps it: a new part does not turn into
-   the old one. The four are the dark wood of the hull, the gold of a new plank, a pale wood and blue paint. */
+   the old one. The new woods are the gold of a new plank, a pale wood, a red clay and blue paint. Each
+   piece takes them in its own order (its tone), so a ship made new is of many woods and not of one. */
+.sc-piece[data-tone="0"] { --wood-1: var(--new-plank); --wood-2: var(--pale-wood); --wood-3: var(--clay); }
+.sc-piece[data-tone="1"] { --wood-1: var(--pale-wood); --wood-2: var(--clay); --wood-3: var(--install-bg); }
+.sc-piece[data-tone="2"] { --wood-1: var(--clay); --wood-2: var(--install-bg); --wood-3: var(--new-plank); }
+.sc-piece[data-tone="3"] { --wood-1: var(--install-bg); --wood-2: var(--new-plank); --wood-3: var(--pale-wood); }
+
 .sc-piece[data-design="1"] .sc-plank,
-.sc-piece[data-design="1"] .sc-blade { fill: var(--new-plank); }
+.sc-piece[data-design="1"] .sc-blade { fill: var(--wood-1); }
 .sc-piece[data-design="2"] .sc-plank,
-.sc-piece[data-design="2"] .sc-blade { fill: var(--pale-wood); }
+.sc-piece[data-design="2"] .sc-blade { fill: var(--wood-2); }
 .sc-piece[data-design="3"] .sc-plank,
-.sc-piece[data-design="3"] .sc-blade { fill: var(--install-bg); }
-.sc-piece[data-design="1"] .sc-oar { stroke: var(--new-plank); }
-.sc-piece[data-design="2"] .sc-oar { stroke: var(--pale-wood); }
-.sc-piece[data-design="3"] .sc-oar { stroke: var(--install-bg); }
+.sc-piece[data-design="3"] .sc-blade { fill: var(--wood-3); }
+.sc-piece[data-design="1"] .sc-oar { stroke: var(--wood-1); }
+.sc-piece[data-design="2"] .sc-oar { stroke: var(--wood-2); }
+.sc-piece[data-design="3"] .sc-oar { stroke: var(--wood-3); }
 
 /* The hull, the keel with the rail, the mast with the yard, and the ropes keep their shape, which holds
    the other parts, and change their wood or their paint. The rail and the lower mast lie elsewhere in
@@ -289,25 +312,26 @@
 .sc-rail { fill: var(--keel); }
 .sc-rope-hit { fill: none; stroke: transparent; stroke-width: 14; }
 
-[data-part="hull"][data-design="1"] .sc-hull { fill: var(--install-bg); }
-[data-part="hull"][data-design="2"] .sc-hull { fill: var(--pale-wood); }
-[data-part="hull"][data-design="3"] .sc-hull { fill: #3a2414; }
+/* The hull stays dark in every design, so the planks stand out on it. */
+[data-part="hull"][data-design="1"] .sc-hull { fill: #5a2f22; }
+[data-part="hull"][data-design="2"] .sc-hull { fill: #3a2414; }
+[data-part="hull"][data-design="3"] .sc-hull { fill: #8a6a3c; }
 
-[data-part="keel"][data-design="1"] .sc-keel { stroke: var(--new-plank); }
-[data-part="keel"][data-design="2"] .sc-keel { stroke: var(--sail); }
+[data-part="keel"][data-design="1"] .sc-keel { stroke: var(--sail); }
+[data-part="keel"][data-design="2"] .sc-keel { stroke: var(--clay); }
 [data-part="keel"][data-design="3"] .sc-keel { stroke: var(--install-bg); }
-.sc-ship:has([data-part="keel"][data-design="1"]) .sc-rail { fill: var(--new-plank); }
-.sc-ship:has([data-part="keel"][data-design="2"]) .sc-rail { fill: var(--sail); }
+.sc-ship:has([data-part="keel"][data-design="1"]) .sc-rail { fill: var(--sail); }
+.sc-ship:has([data-part="keel"][data-design="2"]) .sc-rail { fill: var(--clay); }
 .sc-ship:has([data-part="keel"][data-design="3"]) .sc-rail { fill: var(--install-bg); }
 
 [data-part="spars"][data-design="1"] .sc-yard,
 .sc-ship:has([data-part="spars"][data-design="1"]) .sc-pole-low { fill: var(--wood-dark); }
 [data-part="spars"][data-design="2"] .sc-yard,
-.sc-ship:has([data-part="spars"][data-design="2"]) .sc-pole-low { fill: var(--new-plank); }
+.sc-ship:has([data-part="spars"][data-design="2"]) .sc-pole-low { fill: var(--clay); }
 [data-part="spars"][data-design="3"] .sc-yard,
 .sc-ship:has([data-part="spars"][data-design="3"]) .sc-pole-low { fill: var(--install-bg); }
 
-[data-part="rigging"][data-design="1"] .sc-rope { stroke: var(--new-plank); stroke-width: 2.4; }
+[data-part="rigging"][data-design="1"] .sc-rope { stroke: var(--clay); stroke-width: 2.4; }
 [data-part="rigging"][data-design="2"] .sc-rope { stroke: var(--sail); stroke-width: 3.2; stroke-dasharray: 9 5; }
 [data-part="rigging"][data-design="3"] .sc-rope { stroke: var(--install-bg); stroke-width: 3; }
 
@@ -404,7 +428,7 @@
 
 /* When every part is new, the ship steps back and the old question takes its place, large. */
 .scene-done .scene {
-  opacity: 0.25;
+  opacity: 0.1;
 }
 
 .scene-ask {
@@ -558,7 +582,7 @@
 .sh-edge,
 .sh-keel,
 .sh-shaft,
-.sh-free {
+.sh-engrave {
   fill: none;
   stroke: var(--sheet-line);
   stroke-linecap: round;
@@ -570,15 +594,14 @@
 .sh-edge { stroke-width: 3; }
 .sh-keel { stroke-width: 6; }
 .sh-shaft { stroke-width: 3; transition: stroke 200ms ease-out; }
-.sh-free { stroke: var(--new-plank); stroke-width: 2.2; stroke-dasharray: 3 3; }
 .sh-port { fill: var(--sheet-line); }
 
-.sh-plate text,
+.sh-engrave { stroke-width: 2; }
+.sh-rivet { fill: var(--sheet-line); }
+
 .sh-mark text {
   font: 700 17px var(--font-sans);
 }
-
-.sh-plate text { fill: var(--sheet-ink); }
 .sh-mark circle { fill: var(--sheet-ink); stroke: var(--sheet-bg); stroke-width: 2.5; transition: fill 200ms ease-out; }
 .sh-mark text { fill: var(--sheet-bg); }
 .sh-mark-large { display: none; }
@@ -601,7 +624,11 @@
   stroke-width: 9;
 }
 
-#change-name:checked ~ .sheet-body .sh-plate text {
+#change-name:checked ~ .sheet-body .sh-plate .sh-engrave {
+  stroke: #14324a;
+}
+
+#change-name:checked ~ .sheet-body .sh-plate .sh-rivet {
   fill: #14324a;
 }
 
@@ -1372,54 +1399,58 @@
 
 /* --- The first screen on a wide window ---------------------------------------------------------------- */
 
+/* The words and the command take the left half, and the ship the right. The scene lies under the whole
+   grid, pinned to its lower right corner, so its sea runs under the words too and down to the base of
+   the window. The ship is as large as the window's height allows, and its bow passes the edge of the
+   page a little. */
 @media (min-width: 1000px) {
-  /* The title and the sentence take the left; the command and its line stand in the upper right corner,
-     one under the other, on the line of the title's first letters. */
   .home .hero {
-    grid-template-columns: minmax(0, 1fr) 21rem;
-    grid-template-rows: auto 1fr auto auto minmax(4.5rem, 1fr);
-    grid-template-areas: "title command" "title note" "lead note" "scene scene" "say say";
+    --scene-width: clamp(34rem, 52vw, 52rem);
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr minmax(4.5rem, auto);
+    grid-template-areas: "title ." "lead ." "command ." "note ." ". ." "say say";
     column-gap: var(--column-gap);
     padding-top: var(--space-xl);
   }
 
-  /* Two lines in its column, where the library's size would take three. */
-  .home .hero h1 {
-    font-size: clamp(3rem, 5.4vw, 5rem);
-  }
-
-  .first-command {
-    margin-top: 0.9rem;
-  }
-
+  .home .hero h1,
+  .first-lead,
+  .first-command,
   .home .hero-note {
-    align-self: start;
+    position: relative;
+    z-index: 1;
   }
 
-  /* The ship is as large as the window's height allows, so the water and the line under it are in the
-     first screen: 31rem is the room of the header, the words and that line. */
+  /* Three lines in its half of the page. */
+  .home .hero h1 {
+    font-size: clamp(3rem, 5vw, 4.75rem);
+  }
+
   .scene {
-    justify-self: center;
-    width: min(100%, 56rem, max(30rem, (100svh - 31rem) * 1.89));
+    grid-area: 1 / 1 / 6 / -1;
+    align-self: end;
+    justify-self: end;
+    width: min(var(--scene-width), (100svh - 13rem) * 1.89);
+    max-width: none;
+    margin: 0 calc(var(--scene-width) * -0.05) 0 0;
+  }
+
+  /* The question takes the place of the ship: the same box, and the middle of it. */
+  .scene-ask {
+    grid-area: 1 / 1 / 6 / -1;
+    align-self: end;
+    justify-self: end;
+    width: min(var(--scene-width), (100svh - 13rem) * 1.89);
+    margin: 0 calc(var(--scene-width) * -0.05) calc(var(--scene-width) * 0.13) 0;
   }
 }
 
-/* --- The end of the home page -------------------------------------------------------------------------- */
+/* --- The end of the home page --------------------------------------------------------------------------
 
-.begin {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-m) var(--column-gap);
-}
-
-.begin-links {
-  display: grid;
-  gap: var(--space-xs);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--text-md);
+   The command, then the three pages that hold the rest, as three columns under one thin line each. */
+.skip a {
+  color: inherit;
 }
 
 /* --- Narrow screens -------------------------------------------------------------------------------- */
@@ -1461,10 +1492,6 @@
   .first-command .command,
   .begin .command {
     width: 100%;
-  }
-
-  .begin {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .legend {

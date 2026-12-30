@@ -38,7 +38,7 @@
           <ellipse class="sh-line" cx="778" cy="330" rx="11" ry="7"/><circle class="sh-port" cx="780" cy="330" r="3.4"/>
           <rect class="sh-line sh-hold" x="312" y="302" width="280" height="28" rx="6"/>
           <path class="sh-keel" d="M100,296C112,356 150,399 196,411C300,433 600,433 760,409Q790,405 812,399L864,380"/>
-          <g class="sh-plate" data-choose="name"><rect class="sh-line" x="648" y="303" width="92" height="26" rx="4"/><text x="694" y="321" text-anchor="middle">name</text></g>
+          <g class="sh-plate" data-choose="name"><rect class="sh-line" x="648" y="303" width="92" height="26" rx="4"/><path class="sh-engrave" d="M668,312H720M668,320H704"/><circle class="sh-rivet" cx="657" cy="316" r="2.4"/><circle class="sh-rivet" cx="731" cy="316" r="2.4"/></g>
           <g>
             <g class="sh-oar"><path class="sh-shaft" d="M206,352L166,462"/><path class="sh-blade" d="M171,448L160,478L168,480L177,451Z"/><circle class="sh-port" cx="206" cy="352" r="5"/></g>
             <g class="sh-oar"><path class="sh-shaft" d="M256,352L216,462"/><path class="sh-blade" d="M221,448L210,478L218,480L227,451Z"/><circle class="sh-port" cx="256" cy="352" r="5"/></g>
@@ -48,7 +48,6 @@
             <g class="sh-oar oar-vendor" data-choose="vendor"><path class="sh-shaft" d="M456,352L416,462"/><path class="sh-blade" d="M421,448L410,478L418,480L427,451Z"/><circle class="sh-port" cx="456" cy="352" r="5"/></g>
             <g class="sh-oar"><path class="sh-shaft" d="M506,352L466,462"/><path class="sh-blade" d="M471,448L460,478L468,480L477,451Z"/><circle class="sh-port" cx="506" cy="352" r="5"/></g>
             <g class="sh-oar"><path class="sh-shaft" d="M556,352L516,462"/><path class="sh-blade" d="M521,448L510,478L518,480L527,451Z"/><circle class="sh-port" cx="556" cy="352" r="5"/></g>
-            <circle class="sh-free" cx="606" cy="352" r="6.5"/>
           </g>
           <path class="sh-sea" d="M-30,452q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0"/><path class="sh-sea" d="M-30,486q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0"/>
           <g class="sh-mark sh-mark-small sh-mark-1"><circle cx="452" cy="316" r="15"/><text x="452" y="322" text-anchor="middle">1</text></g><g class="sh-mark sh-mark-small sh-mark-2" data-choose="database"><circle cx="286" cy="430" r="15"/><text x="286" y="436" text-anchor="middle">2</text></g><g class="sh-mark sh-mark-small sh-mark-3" data-choose="screen"><circle cx="440" cy="166" r="15"/><text x="440" y="172" text-anchor="middle">3</text></g><g class="sh-mark sh-mark-small sh-mark-4" data-choose="name"><circle cx="694" cy="272" r="15"/><text x="694" y="278" text-anchor="middle">4</text></g><g class="sh-mark sh-mark-small sh-mark-5"><circle cx="560" cy="424" r="15"/><text x="560" y="430" text-anchor="middle">5</text></g><g class="sh-mark sh-mark-small sh-mark-6"><circle cx="820" cy="462" r="15"/><text x="820" y="468" text-anchor="middle">6</text></g><g class="sh-mark sh-mark-large sh-mark-1"><circle cx="452" cy="316" r="27"/><text x="452" y="327" text-anchor="middle">1</text></g><g class="sh-mark sh-mark-large sh-mark-2" data-choose="database"><circle cx="286" cy="430" r="27"/><text x="286" y="441" text-anchor="middle">2</text></g><g class="sh-mark sh-mark-large sh-mark-3" data-choose="screen"><circle cx="440" cy="166" r="27"/><text x="440" y="177" text-anchor="middle">3</text></g><g class="sh-mark sh-mark-large sh-mark-4" data-choose="name"><circle cx="694" cy="272" r="27"/><text x="694" y="283" text-anchor="middle">4</text></g><g class="sh-mark sh-mark-large sh-mark-5"><circle cx="560" cy="424" r="27"/><text x="560" y="435" text-anchor="middle">5</text></g><g class="sh-mark sh-mark-large sh-mark-6"><circle cx="820" cy="462" r="27"/><text x="820" y="473" text-anchor="middle">6</text></g>
@@ -59,6 +58,7 @@
         <div class="result result-name">
           <h3>A new name changes one value</h3>
           <dl>
+            <dt>On the ship</dt><dd>The plate on the bow.</dd>
             <dt>Changes</dt><dd>One value. The name is data, kept in one place.</dd>
             <dt>Stays</dt><dd>The frozen values. They are written down, so a new name does not touch them.</dd>
             <dt>Measured</dt><dd>73 name changes were followed by 45 repair commits.</dd>
@@ -68,6 +68,7 @@
         <div class="result result-database">
           <h3>A new database changes one adapter</h3>
           <dl>
+            <dt>On the ship</dt><dd>One oar. The database is in the sea, and an oar is the adapter that reaches it.</dd>
             <dt>Changes</dt><dd>One adapter, the only file that knows the store.</dd>
             <dt>Stays</dt><dd>The core and the screens. Stored data keeps one owner and one version.</dd>
             <dt>Measured</dt><dd>A Go server got a file store with no rule file edited. The usual layout edited one.</dd>
@@ -77,6 +78,7 @@
         <div class="result result-screen">
           <h3>A new screen adds one form</h3>
           <dl>
+            <dt>On the ship</dt><dd>The sail.</dd>
             <dt>Changes</dt><dd>One form. A second form shares the core and the edges.</dd>
             <dt>Stays</dt><dd>The rules of the product. A rule lives where every client reaches it.</dd>
             <dt>Measured</dt><dd>A second client needed no copy of a rule. The usual layout copied one into two clients.</dd>
@@ -86,6 +88,7 @@
         <div class="result result-vendor">
           <h3>A new vendor changes one adapter</h3>
           <dl>
+            <dt>On the ship</dt><dd>One oar. The vendor is in the sea, and an oar is the adapter that reaches it.</dd>
             <dt>Changes</dt><dd>One adapter, the only file that names the vendor.</dd>
             <dt>Stays</dt><dd>The core, and every test but the adapter’s own.</dd>
             <dt>Measured</dt><dd>52 vendor changes, with 6 files in the median change.</dd>
@@ -95,6 +98,7 @@
         <div class="result result-all">
           <h3>Every plank is new, and it is the same ship</h3>
           <dl>
+            <dt>On the ship</dt><dd>Every plank of the hull.</dd>
             <dt>Changes</dt><dd>Every plank, one at a time.</dd>
             <dt>Stays</dt><dd>The rules of the product, the data of its people and the promises made to others.</dd>
             <dt>Measured</dt><dd>In three growth steps of a Go server, no file of the core was edited.</dd>
@@ -103,12 +107,12 @@
         </div>
       </div>
       <ol class="legend">
-        <li><span><strong>Core</strong> the rules of the product</span></li>
-        <li><label for="change-database"><strong>Edges</strong> one adapter for each outside thing</label></li>
-        <li><label for="change-screen"><strong>Form</strong> a page, an app, a command, an API</label></li>
-        <li><label for="change-name"><strong>Name</strong> one value</label></li>
+        <li><span><strong>Hold</strong> the core: the rules of the product</span></li>
+        <li><label for="change-database"><strong>Oars</strong> the edges: one adapter for each outside thing</label></li>
+        <li><label for="change-screen"><strong>Sail</strong> the form: a page, an app, a command, an API</label></li>
+        <li><label for="change-name"><strong>Plate</strong> the name: one value</label></li>
         <li><span><strong>Keel</strong> what must not change</span></li>
-        <li><span><strong>Sea</strong> a database, a vendor, a system</span></li>
+        <li><span><strong>Sea</strong> the outside: a database, a vendor, a system</span></li>
       </ol>
       <p class="visually-hidden" aria-live="polite" data-result-say></p>
     </div>
