@@ -151,10 +151,8 @@
 /* The first screen: the title and one sentence, the command with its line, then the ship, which is the
    thing to look at and to press. It is as tall as the window, and the sea of the drawing runs down to
    its base. The rules, the evidence and the ways to install are pages of their own, in the header. The
-   library's hero needs a button, and this page's action is a command, so the button is hidden
-   (docs/design/landing-page.md has the exception). The library's wrappers step aside so their children
-   share one grid. A narrow window is one column; a wide one (further down) sets the command beside
-   the title. */
+   library's wrappers step aside so their children share one grid. A narrow window is one column; a wide
+   one (further down) sets the words beside the ship. */
 .home .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -172,10 +170,6 @@
   display: contents;
 }
 
-.home .hero-get .button {
-  display: none;
-}
-
 .home .hero h1 {
   grid-area: title;
   margin: 0;
@@ -188,18 +182,12 @@
   line-height: var(--leading-relaxed);
 }
 
-.first-command {
-  grid-area: command;
-  margin-top: var(--space-l);
-}
-
-.first-command .command,
 .path-commands .command,
 .begin .command {
   margin: 0;
 }
 
-.first-command .command,
+.home .hero-get .command,
 .begin .command {
   width: 21rem;
   max-width: 100%;
@@ -208,9 +196,14 @@
   color: var(--install-ink);
 }
 
-.first-command .command .command-action,
+.home .hero-get .command .command-action,
 .begin .command .command-action {
   color: inherit;
+}
+
+.home .hero-get .command {
+  grid-area: command;
+  margin: var(--space-l) 0 0;
 }
 
 .home .hero-note {
@@ -1421,7 +1414,7 @@
 
   .home .hero h1,
   .first-lead,
-  .first-command,
+  .home .hero-get .command,
   .home .hero-note {
     position: relative;
     z-index: 1;
@@ -1494,8 +1487,7 @@
     grid-column: 1 / -1;
   }
 
-  .first-command,
-  .first-command .command,
+  .home .hero-get .command,
   .begin .command {
     width: 100%;
   }

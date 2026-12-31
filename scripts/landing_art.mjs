@@ -63,9 +63,9 @@ const LEGEND = [
 // --- Small pieces of markup ----------------------------------------------------------------------
 
 const esc = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-/** The site library's copyable command: main.js copies the text of its <code>. */
+/** The site library's copyable command: main.js copies the text of its <code>. A shell command has the prompt that the library draws. */
 const command = (text) =>
-  `<p class="command" data-copy><code>${esc(text).replace(/(?<=[A-Za-z0-9])([/.@-])(?=[A-Za-z0-9])/g, "$1<wbr>")}</code>` +
+  `<p class="command" data-copy>${COMMANDS.check.includes(text) ? '<span class="command-prompt" aria-hidden="true">$</span>' : ""}<code>${esc(text).replace(/(?<=[A-Za-z0-9])([/.@-])(?=[A-Za-z0-9])/g, "$1<wbr>")}</code>` +
   `<span class="command-action" aria-hidden="true"><span class="command-icon"></span></span><span class="visually-hidden" aria-live="polite"></span></p>`;
 const outside = (href, label) => `<a target="_blank" href="${href}" rel="noopener">${label}</a>`;
 
@@ -302,9 +302,6 @@ const labels = (group, items) => items.map(({ id, label }) => `<label class="cho
 
 const sceneFragment = () => `<div class="first">
   <p class="first-lead">Teseu is twenty rules for the shape of a software project, with a checker and a skill for Claude.</p>
-  <div class="first-command">
-    ${command(COMMANDS.check[0])}
-  </div>
 </div>
 ${scene()}
 <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" hidden>

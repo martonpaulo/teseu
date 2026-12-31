@@ -1033,7 +1033,7 @@ h1 {
   font-size: var(--text-sm);
 }
 
-/* Under the Download button: "or", then the Homebrew command component. */
+/* Under the Download button: "or", then the Homebrew or install command component, at the button's height (#3535). */
 .hero-or {
   margin: var(--space-xs) 0 0;
   color: var(--secondary);
@@ -1041,6 +1041,7 @@ h1 {
 }
 
 .hero-copy > .command {
+  min-height: var(--control-height);
   margin: var(--space-2xs) auto 0;
 }
 

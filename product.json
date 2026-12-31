@@ -42,6 +42,7 @@
     },
     "brand": "#14324a"
   },
+  "command": "pip install teseu",
   "sentence": "Rules that let a project change its name, database, screens and vendors, one part at a time, and stay the same project. For any language.",
   "cover": {
     "path": "site/social-card.jpg",

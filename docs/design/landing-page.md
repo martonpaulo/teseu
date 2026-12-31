@@ -80,10 +80,9 @@ What the owner's looks at the built page decided, on 2026-12-30:
 - **On the sheet, a part of the drawing, its number and its line in the legend choose the change** that replaces that part, as its pill does. The hold, the keel and the sea choose nothing: no change replaces them. The legend names the part of the ship first and what it stands for second, and each answer starts with where the change is on the ship. «A vendor» lit an oar, and nothing said that the vendor is in the sea and the oar is its adapter. The plate for the name is a plaque with no word on it, and the empty oar port is gone: nothing explained it.
 - **The pointer is a hand only over what a press changes:** a command to copy, a choice, a part of the ship, a part of the sheet that names a change, a link. Nothing on the page is disabled, so no pointer says «not allowed».
 
-Exceptions to the shared rule for a first screen, until [martonpaulo/workbench#3535](https://github.com/martonpaulo/workbench/issues/3535) decides it:
+**The command on the first screen is the shared hero's own** (2027-01-01, [martonpaulo/workbench#3535](https://github.com/martonpaulo/workbench/issues/3535)). `product.command` in `site-source/site.json` draws it, so the hero has no button and no jump to a place lower on the page. `product.json` has the same command, and the README shows it right under its header.
 
-- The shared hero takes a title, one button and one line. The sentence that says what Teseu is, and the install commands, are in Teseu's own fragment, and the page's stylesheet places all of them in one grid, with the commands before the button.
-- The shared hero needs a button that leads to a place on the page. This page's action is a command to copy, and the rules are a page in the header, so the stylesheet hides that button.
+One exception to the shared rule for a first screen stays: the sentence that says what Teseu is comes from Teseu's own fragment, and the page's stylesheet places it between the title and the command.
 
 The header holds the site's own pages only. It has no link to a section or to the repository, and the footer holds the link to the source.
 

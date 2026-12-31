@@ -5,6 +5,7 @@
     "icon": "/assets/app-icon.png",
     "category": "DeveloperApplication",
     "operatingSystem": "Any",
+    "command": "pip install teseu",
     "license": {
       "name": "MIT",
       "url": "https://github.com/martonpaulo/teseu/blob/main/LICENSE"
@@ -133,10 +134,8 @@
           "title": "Change every part. Keep the project.",
           "note": "Free and open source, for any programming language",
           "stats": false,
-          "button": "Read the rules",
-          "buttonHref": "#start",
           "demo": "scene",
-          "demoLabel": "Install Teseu"
+          "demoLabel": "The ship of Theseus"
         },
         {
           "type": "fragment",
