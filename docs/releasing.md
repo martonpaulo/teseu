@@ -7,7 +7,15 @@ One number covers the rules, the examples, the skill and the checker. [The READM
 ## A version on GitHub
 
 1. Write the new version in `checker/src/teseu/__init__.py`, `plugin/.claude-plugin/plugin.json` and the first line of `docs/rules.md`.
-2. Add its section to `CHANGELOG.md`.
+2. Add its section to `CHANGELOG.md`, with the heading `## [0.2.0] - 2027-01-31`. Then build the site again, so its footer and its release notes have the new version. `site.mjs` is Workbench's site generator:
+
+   ```sh
+   python3 scripts/site_version.py --write
+   scripts/release-notes.sh --json > releases.json
+   node <workbench>/skills/bench-setup/scripts/site.mjs build --releases releases.json
+   rm releases.json
+   ```
+
 3. Push the change to `main` and wait for Validate.
 4. Tag that commit and push the tag, for example `v0.2.0`.
 

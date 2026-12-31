@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Privacy | Teseu</title>
-  <meta name="description" content="Teseu's site, checker, GitHub Action and Claude skill collect nothing about you: no account, no cookie, no tracking and no data sent anywhere.">
+  <title>Privacy policy | Teseu</title>
+  <meta name="description" content="Teseu collects nothing about you. Its rules, checker, action and skill work in your project and send nothing to its developer.">
   <link rel="canonical" href="https://teseu.martonpaulo.com/privacy/">
   <meta name="theme-color" content="#0e2233">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -13,8 +13,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Teseu">
-  <meta property="og:title" content="Privacy | Teseu">
-  <meta property="og:description" content="Teseu's site, checker, GitHub Action and Claude skill collect nothing about you: no account, no cookie, no tracking and no data sent anywhere.">
+  <meta property="og:title" content="Privacy policy | Teseu">
+  <meta property="og:description" content="Teseu collects nothing about you. Its rules, checker, action and skill work in your project and send nothing to its developer.">
   <meta property="og:url" content="https://teseu.martonpaulo.com/privacy/">
   <meta property="og:image" content="https://teseu.martonpaulo.com/social-card.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -22,8 +22,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Teseu: Change every part. Keep the project. A ship with three new planks. Free rules and a Claude skill, open source.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Privacy | Teseu">
-  <meta name="twitter:description" content="Teseu's site, checker, GitHub Action and Claude skill collect nothing about you: no account, no cookie, no tracking and no data sent anywhere.">
+  <meta name="twitter:title" content="Privacy policy | Teseu">
+  <meta name="twitter:description" content="Teseu collects nothing about you. Its rules, checker, action and skill work in your project and send nothing to its developer.">
   <meta name="twitter:image" content="https://teseu.martonpaulo.com/social-card.jpg">
   <!-- Before the first paint and the stylesheets: the scroll-in motion hides sections only when
        this ran, and a stored appearance choice applies without a flash (#420). -->
@@ -35,10 +35,10 @@
   <script>(function () { var root = document.documentElement; var show = function () { root.classList.remove("font-wait"); }; if (!document.fonts) return; root.classList.add("font-wait"); setTimeout(show, 800); Promise.all(["100 1em \"Hanken Grotesk\"","100 1em \"Noto Serif\""].map(function (font) { return document.fonts.load(font); })).then(show, show); })();</script>
   <script src="/scripts/main.js" defer></script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Teseu","item":"https://teseu.martonpaulo.com/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://teseu.martonpaulo.com/privacy/"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Teseu","item":"https://teseu.martonpaulo.com/"},{"@type":"ListItem","position":2,"name":"Privacy policy","item":"https://teseu.martonpaulo.com/privacy/"}]}
   </script>
 </head>
-<body>
+<body class="doc-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
@@ -50,7 +50,7 @@
         <a href="/rules/">Rules</a>
         <a href="/evidence/">Evidence</a>
         <a href="/install/">Install</a>
-        <a href="/privacy/" aria-current="page">Privacy</a>
+        <a href="/help/">Help</a>
       </nav>
     </div>
   </header>
@@ -60,49 +60,63 @@
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
           <li><a href="/">Teseu</a></li>
-          <li aria-current="page">Privacy</li>
+          <li aria-current="page">Privacy policy</li>
         </ol>
       </nav>
-      <h1 id="page-title">Privacy</h1>
-      <p class="hero-summary">Teseu collects nothing about you.</p>
+      <h1 id="page-title">Privacy policy</h1>
+      <p class="hero-summary">Teseu collects nothing about you. Its rules, checker, action and skill work in your project and send nothing to its developer.</p>
     </section>
 
-    <section class="section" id="site" aria-labelledby="site-title">
-      <h2 id="site-title">This site</h2>
-      <p>It sets no cookie, runs no analytics and loads nothing from another site. Its host, GitHub Pages, keeps the usual server logs.</p>
+    <section class="section" id="collected" aria-labelledby="collected-title">
+      <h2 id="collected-title">What it collects</h2>
+      <p>Nothing. Teseu has no account, no analytics, no crash reports, no advertising and no server of its own.</p>
+      <p>The checker runs on your computer or in your own CI. It reads the files and the Git history of your project, and runs the checks that your project names. It makes no network request.</p>
+      <p>The runner, which keeps one version of the checker in a project, downloads that version from GitHub when your computer does not have it, and compares it with the sum that your project pins.</p>
+      <p>The GitHub Action runs the same checker inside your workflow. It asks for no token and no secret.</p>
+      <p>The skill for Claude reads the public rules page on GitHub and the files of your project. It writes in your project only what you approve.</p>
+      <p>This website sets no cookies, has no analytics and loads nothing from another server.</p>
     </section>
 
-    <section class="section" id="checker" aria-labelledby="checker-title">
-      <h2 id="checker-title">The checker</h2>
-      <p>It runs on your computer or in your own CI. It reads your project's files and its Git history, runs the checks that your project names, and sends nothing anywhere. It has no account, no analytics and no update check.</p>
+    <section class="section" id="kept" aria-labelledby="kept-title">
+      <h2 id="kept-title">Where it is kept</h2>
+      <p>In your own project. What Teseu writes there, such as the version that you pin and the records that you ask for, stays in your files.</p>
     </section>
 
-    <section class="section" id="action" aria-labelledby="action-title">
-      <h2 id="action-title">The GitHub Action</h2>
-      <p>It runs the same checker inside your workflow, from the action's own files. It asks for no token and no secret, and sends nothing about your project anywhere.</p>
+    <section class="section" id="shared" aria-labelledby="shared-title">
+      <h2 id="shared-title">Shared with</h2>
+      <p>Nobody receives data from Teseu. The data is never sold, and never used for advertising or for any other purpose.</p>
+      <p>PyPI serves the checker, and the Python Software Foundation may record the download, as its privacy notice describes.</p>
+      <p>GitHub serves the action, the skill, the rules and this website, and may record your IP address for security, as its privacy statement describes.</p>
     </section>
 
-    <section class="section" id="skill" aria-labelledby="skill-title">
-      <h2 id="skill-title">The skill for Claude</h2>
-      <p>It reads the public rules page on GitHub and your project's files, and sends nothing anywhere. The <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/PRIVACY.md" rel="noopener">privacy page in the repository<span class="visually-hidden"> (opens in a new tab)</span></a> says the same.</p>
+    <section class="section" id="retention" aria-labelledby="retention-title">
+      <h2 id="retention-title">How long</h2>
+      <p>Teseu holds no data about you, so it keeps none. PyPI and GitHub keep their own logs, each for the time that its own policy gives.</p>
     </section>
 
-    <section class="section" id="hosts" aria-labelledby="hosts-title">
-      <h2 id="hosts-title">Where you get it</h2>
-      <p>PyPI serves the checker. GitHub serves the action, the skill, the rules and this site. Each keeps the usual download logs under its own policy: <a target="_blank" href="https://policies.python.org/pypi.org/Privacy-Notice/" rel="noopener">PyPI's privacy notice<span class="visually-hidden"> (opens in a new tab)</span></a> and <a target="_blank" href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+    <section class="section" id="rights" aria-labelledby="rights-title">
+      <h2 id="rights-title">Your rights</h2>
+      <p>Teseu holds no data about you, so there is nothing to ask for, correct or delete. Remove the checker, the action or the skill at any time. A change to this policy appears on this page with a new date.</p>
     </section>
 
-    <section class="section" id="questions" aria-labelledby="questions-title">
-      <h2 id="questions-title">Questions</h2>
-      <p><a target="_blank" href="https://github.com/martonpaulo/teseu/issues" rel="noopener">Open an issue<span class="visually-hidden"> (opens in a new tab)</span></a> in the repository.</p>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>For a question about your data, write to <a href="mailto:info+teseu@martonpaulo.com">info+teseu@martonpaulo.com</a>. <a target="_blank" href="https://github.com/martonpaulo/teseu/issues/new?template=bug_report.yml&amp;title=Teseu%3A%20" rel="noopener">Report a bug<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+    </section>
+
+    <section class="section" id="changed" aria-labelledby="changed-title">
+      <h2 id="changed-title">Last changed</h2>
+      <p>December 31, 2026.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <p>Developed by <a target="_blank" href="https://martonpaulo.com" rel="author noopener">Marton Paulo<span class="visually-hidden"> (opens in a new tab)</span></a>. MIT licensed. Version 0.1.1.</p>
+      <p>Developed by <a target="_blank" href="https://martonpaulo.com" rel="author noopener">Marton Paulo<span class="visually-hidden"> (opens in a new tab)</span></a>. MIT licensed. Version 0.1.1. © <span data-site-year>2026</span> Marton Paulo.</p>
       <nav aria-label="Site links">
-        <a target="_blank" href="https://github.com/martonpaulo/teseu/issues/new" rel="noopener">Report a problem<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="/release-notes/">Release notes</a>
+        <a href="/privacy/">Privacy</a>
+        <a target="_blank" href="https://github.com/martonpaulo/teseu/issues/new?template=bug_report.yml&amp;title=Teseu%3A%20" rel="noopener">Report a bug<span class="visually-hidden"> (opens in a new tab)</span></a>
         <a target="_blank" href="https://github.com/martonpaulo/teseu" rel="noopener">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
       </nav>
     </div>

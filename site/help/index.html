@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Help | Teseu</title>
+  <meta name="description" content="Install Teseu, learn its keys, solve common problems and remove it again, with answers to common questions and a way to report a bug.">
+  <link rel="canonical" href="https://teseu.martonpaulo.com/help/">
+  <meta name="theme-color" content="#0e2233">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Teseu">
+  <meta property="og:title" content="Help | Teseu">
+  <meta property="og:description" content="Install Teseu, learn its keys, solve common problems and remove it again, with answers to common questions and a way to report a bug.">
+  <meta property="og:url" content="https://teseu.martonpaulo.com/help/">
+  <meta property="og:image" content="https://teseu.martonpaulo.com/social-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Teseu: Change every part. Keep the project. A ship with three new planks. Free rules and a Claude skill, open source.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Help | Teseu">
+  <meta name="twitter:description" content="Install Teseu, learn its keys, solve common problems and remove it again, with answers to common questions and a way to report a bug.">
+  <meta name="twitter:image" content="https://teseu.martonpaulo.com/social-card.jpg">
+  <!-- Before the first paint and the stylesheets: the scroll-in motion hides sections only when
+       this ran, and a stored appearance choice applies without a flash (#420). -->
+  <script>(function () { document.documentElement.classList.add("js"); })();</script>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/look.css">
+  <link rel="stylesheet" href="/styles/accent.css">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script>(function () { var root = document.documentElement; var show = function () { root.classList.remove("font-wait"); }; if (!document.fonts) return; root.classList.add("font-wait"); setTimeout(show, 800); Promise.all(["100 1em \"Hanken Grotesk\"","100 1em \"Noto Serif\""].map(function (font) { return document.fonts.load(font); })).then(show, show); })();</script>
+  <script src="/scripts/main.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Teseu","item":"https://teseu.martonpaulo.com/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://teseu.martonpaulo.com/help/"}]}
+  </script>
+</head>
+<body class="doc-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/" aria-label="Teseu home">
+        <img src="/assets/app-icon.png" width="36" height="36" alt="">
+        <span>Teseu</span>
+      </a>
+      <nav aria-label="Site pages">
+        <a href="/rules/">Rules</a>
+        <a href="/evidence/">Evidence</a>
+        <a href="/install/">Install</a>
+        <a href="/help/" aria-current="page">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Teseu</a></li>
+          <li aria-current="page">Help</li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Help</h1>
+      <p class="hero-summary">How to install Teseu, how to start in a project that already exists, and what to do when a rule does not fit.</p>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Install</h2>
+      <p>With Claude Code, run <code>/plugin marketplace add martonpaulo/teseu</code>, then <code>/plugin install teseu@teseu</code>. Then describe your project, or the change that you want to make.</p>
+      <p>With another agent, copy the text on <a href="/install/">the install page</a>. It tells the agent which page to read and what to answer.</p>
+      <p>To check a project, run <code>pip install teseu</code>. Write the parts of the project in <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/reference/checker.md#the-base-file" rel="noopener">a base file<span class="visually-hidden"> (opens in a new tab)</span></a>, then run <code>teseu check</code>.</p>
+      <p>Without an agent and without the checker, read <a href="/rules/">the twenty rules</a>. They are text, and they work in any language.</p>
+    </section>
+
+    <section class="section" id="first-steps" aria-labelledby="first-steps-title">
+      <h2 id="first-steps-title">First steps</h2>
+      <p><strong>In a new project,</strong> choose the first folders before you write the first file: the core, the edges and the forms.</p>
+      <p><strong>In a project that already exists,</strong> move no file on the first day. Write the records first, then add one check, then write the present breaks on its list of exceptions. <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/main/docs/reference/adoption.md" rel="noopener">The adoption page<span class="visually-hidden"> (opens in a new tab)</span></a> has the steps, with the cheapest first.</p>
+      <p><strong>In a prototype,</strong> follow no rule. Keep one thing from the first day: no rule of the product lives only in a screen.</p>
+    </section>
+
+    <section class="section" id="problems" aria-labelledby="problems-title">
+      <h2 id="problems-title">Common problems</h2>
+      <p><strong>A rule does not fit my project.</strong> Leave it out, and write its number and the reason in the project's record. The rules page says when a rule is wrong for you, and the skill names the rules that it did not apply.</p>
+      <p><strong>The checker refuses a file that must stay as it is.</strong> Add an exception to the base file, with the rule, the file and the reason. An exception that matches nothing is an error, so the list only gets shorter.</p>
+      <p><strong>The checker does not read my language.</strong> It reads Python, Go, JavaScript and TypeScript. For another language, name in the base file what checks it instead.</p>
+      <p><strong>A newer version of Teseu finds new problems.</strong> Your project keeps the version that it pins. Try the new one with the update command of the runner. It pins the new version only if the project passes.</p>
+    </section>
+
+    <section class="section" id="uninstall" aria-labelledby="uninstall-title">
+      <h2 id="uninstall-title">Uninstall</h2>
+      <p>Run <code>pip uninstall teseu</code> for the checker, remove the step from your workflow for the action, and run <code>/plugin uninstall teseu@teseu</code> for the skill. Your project keeps its folders and its records, and needs nothing from Teseu to run.</p>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <p><strong>Is it free?</strong> Yes. There is no paid version. It is MIT licensed, and anyone can read the code on GitHub.</p>
+      <p><strong>Does it need Claude?</strong> No. The rules are a page of text and the checker is a normal program. The skill for Claude is one way to use them.</p>
+      <p><strong>Is it private?</strong> Yes. The checker reads your project on your computer and sends nothing. The privacy page has the details.</p>
+    </section>
+
+    <section class="section" id="report-bug" aria-labelledby="report-bug-title">
+      <h2 id="report-bug-title">Report a bug</h2>
+      <p><a target="_blank" href="https://github.com/martonpaulo/teseu/issues/new?template=bug_report.yml&amp;title=Teseu%3A%20" rel="noopener">Found a problem? Tell us on the Report a bug form.<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Developed by <a target="_blank" href="https://martonpaulo.com" rel="author noopener">Marton Paulo<span class="visually-hidden"> (opens in a new tab)</span></a>. MIT licensed. Version 0.1.1. © <span data-site-year>2026</span> Marton Paulo.</p>
+      <nav aria-label="Site links">
+        <a href="/release-notes/">Release notes</a>
+        <a href="/privacy/">Privacy</a>
+        <a target="_blank" href="https://github.com/martonpaulo/teseu/issues/new?template=bug_report.yml&amp;title=Teseu%3A%20" rel="noopener">Report a bug<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a target="_blank" href="https://github.com/martonpaulo/teseu" rel="noopener">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

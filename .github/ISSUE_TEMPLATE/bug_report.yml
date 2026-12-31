@@ -1,0 +1,38 @@
+# The shared field ids of every public repository's bug form (martonpaulo/workbench#2406).
+name: Bug report
+description: Something does not work as the README says.
+labels: ["type: bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did and what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: input
+    id: version
+    attributes:
+      label: Teseu version
+      description: The answer of `teseu --version`, or the version that your project pins.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System and language
+      description: For example, Python 3.12 on Ubuntu 24.04, or Claude Code on macOS 26.
+    validations:
+      required: true

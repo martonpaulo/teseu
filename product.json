@@ -3,13 +3,37 @@
   "form": "public-site",
   "paths": [
     "/",
+    "/help/",
+    "/release-notes/",
+    "/privacy/",
     "/404.html",
     "/robots.txt",
     "/sitemap.xml",
     "/.well-known/security.txt",
     "/build.txt"
   ],
-  "report_bug": "https://github.com/martonpaulo/teseu/issues/new",
+  "report_bug": "https://github.com/martonpaulo/teseu/issues/new?template=bug_report.yml&title=Teseu%3A%20",
+  "privacy": {
+    "summary": "Teseu collects nothing about you. Its rules, checker, action and skill work in your project and send nothing to its developer.",
+    "collected": [
+      "Nothing. Teseu has no account, no analytics, no crash reports, no advertising and no server of its own.",
+      "The checker runs on your computer or in your own CI. It reads the files and the Git history of your project, and runs the checks that your project names. It makes no network request.",
+      "The runner, which keeps one version of the checker in a project, downloads that version from GitHub when your computer does not have it, and compares it with the sum that your project pins.",
+      "The GitHub Action runs the same checker inside your workflow. It asks for no token and no secret.",
+      "The skill for Claude reads the public rules page on GitHub and the files of your project. It writes in your project only what you approve.",
+      "This website sets no cookies, has no analytics and loads nothing from another server."
+    ],
+    "kept": "In your own project. What Teseu writes there, such as the version that you pin and the records that you ask for, stays in your files.",
+    "services": [
+      "Nobody receives data from Teseu. The data is never sold, and never used for advertising or for any other purpose.",
+      "PyPI serves the checker, and the Python Software Foundation may record the download, as its privacy notice describes.",
+      "GitHub serves the action, the skill, the rules and this website, and may record your IP address for security, as its privacy statement describes."
+    ],
+    "retention": "Teseu holds no data about you, so it keeps none. PyPI and GitHub keep their own logs, each for the time that its own policy gives.",
+    "rights": "Teseu holds no data about you, so there is nothing to ask for, correct or delete. Remove the checker, the action or the skill at any time. A change to this policy appears on this page with a new date.",
+    "contact": "info+teseu@martonpaulo.com",
+    "changed": "2026-12-31"
+  },
   "model": "internal",
   "colors": {
     "action": {

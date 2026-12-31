@@ -30,11 +30,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.DEPLOY_SHA }}
-      # The deployed commit, which the last step reads back at /build.txt.
-      - run: printf '%s\n' "$DEPLOY_SHA" > site/build.txt
+      # The versions of the styles and scripts and the deployed commit go in a copy, never in site/ itself. The last
+      # step reads the commit back at /build.txt.
+      - name: Stage the site
+        run: |
+          cp -R site "$RUNNER_TEMP/site"
+          printf '%s\n' "$DEPLOY_SHA" > "$RUNNER_TEMP/site/build.txt"
+          scripts/version-site-assets.sh --site "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: site
+          path: ${{ runner.temp }}/site
           # The upload leaves out dot folders unless told, and the site serves /.well-known/security.txt.
           include-hidden-files: true
       # GitHub sometimes does not list the new artifact at once, so the deploy is tried again after 30 and 90 seconds.

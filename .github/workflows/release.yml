@@ -43,7 +43,7 @@ jobs:
           (cd checker && PYTHONPATH=src python3 ../out/teseu.pyz check)
       - name: Publish the release
         run: |
-          awk -v want="## ${TAG#v}" 'index($0, "## ") == 1 { on = ($0 == want); next } on' CHANGELOG.md > notes.md
+          awk -v want="## [${TAG#v}]" 'index($0, "## ") == 1 { on = (index($0, want) == 1); next } on' CHANGELOG.md > notes.md
           test -s notes.md
           # An alpha or a beta is a pre-release: GitHub then never shows it as the latest one (rule 13).
           case "$TAG" in *a[0-9]*|*b[0-9]*|*rc[0-9]*) kind=--prerelease ;; *) kind=--latest ;; esac

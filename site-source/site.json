@@ -14,7 +14,10 @@
       "url": "https://martonpaulo.com",
       "id": "https://martonpaulo.com/#person"
     },
-    "socialCard": { "path": "/social-card.jpg", "alt": "Teseu: Change every part. Keep the project. A ship with three new planks. Free rules and a Claude skill, open source." }
+    "socialCard": {
+      "path": "/social-card.jpg",
+      "alt": "Teseu: Change every part. Keep the project. A ship with three new planks. Free rules and a Claude skill, open source."
+    }
   },
   "theme": {
     "mode": "light",
@@ -94,16 +97,24 @@
       "href": "/install/"
     },
     {
-      "label": "Privacy",
-      "href": "/privacy/"
+      "label": "Help",
+      "href": "/help/"
     }
   ],
   "footer": {
-    "html": "Developed by Marton Paulo. MIT licensed. Version 0.1.1.",
+    "html": "Developed by Marton Paulo. MIT licensed. Version 0.1.1. © <span data-site-year>2026</span> Marton Paulo.",
     "links": [
       {
-        "label": "Report a problem",
-        "href": "https://github.com/martonpaulo/teseu/issues/new"
+        "label": "Release notes",
+        "href": "/release-notes/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Report a bug",
+        "href": "https://github.com/martonpaulo/teseu/issues/new?template=bug_report.yml&title=Teseu%3A%20"
       },
       {
         "label": "Source on GitHub",
@@ -209,79 +220,6 @@
         {
           "type": "fragment",
           "name": "start"
-        }
-      ]
-    },
-    {
-      "path": "privacy/index.html",
-      "title": "Privacy | Teseu",
-      "crumb": "Privacy",
-      "description": "Teseu's site, checker, GitHub Action and Claude skill collect nothing about you: no account, no cookie, no tracking and no data sent anywhere.",
-      "sections": [
-        {
-          "type": "page-hero",
-          "title": "Privacy",
-          "summary": "Teseu collects nothing about you."
-        },
-        {
-          "type": "prose",
-          "id": "site",
-          "title": "This site",
-          "paragraphs": [
-            {
-              "text": "It sets no cookie, runs no analytics and loads nothing from another site. Its host, GitHub Pages, keeps the usual server logs."
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "id": "checker",
-          "title": "The checker",
-          "paragraphs": [
-            {
-              "text": "It runs on your computer or in your own CI. It reads your project's files and its Git history, runs the checks that your project names, and sends nothing anywhere. It has no account, no analytics and no update check."
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "id": "action",
-          "title": "The GitHub Action",
-          "paragraphs": [
-            {
-              "text": "It runs the same checker inside your workflow, from the action's own files. It asks for no token and no secret, and sends nothing about your project anywhere."
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "id": "skill",
-          "title": "The skill for Claude",
-          "paragraphs": [
-            {
-              "html": "It reads the public rules page on GitHub and your project's files, and sends nothing anywhere. The <a target=\"_blank\" href=\"https://github.com/martonpaulo/teseu/blob/main/PRIVACY.md\" rel=\"noopener\">privacy page in the repository</a> says the same."
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "id": "hosts",
-          "title": "Where you get it",
-          "paragraphs": [
-            {
-              "html": "PyPI serves the checker. GitHub serves the action, the skill, the rules and this site. Each keeps the usual download logs under its own policy: <a target=\"_blank\" href=\"https://policies.python.org/pypi.org/Privacy-Notice/\" rel=\"noopener\">PyPI's privacy notice</a> and <a target=\"_blank\" href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" rel=\"noopener\">GitHub's privacy statement</a>."
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "id": "questions",
-          "title": "Questions",
-          "paragraphs": [
-            {
-              "html": "<a target=\"_blank\" href=\"https://github.com/martonpaulo/teseu/issues\" rel=\"noopener\">Open an issue</a> in the repository."
-            }
-          ]
         }
       ]
     }

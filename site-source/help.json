@@ -1,0 +1,49 @@
+{
+  "summary": "How to install Teseu, how to start in a project that already exists, and what to do when a rule does not fit.",
+  "install": [
+    "With Claude Code, run `/plugin marketplace add martonpaulo/teseu`, then `/plugin install teseu@teseu`. Then describe your project, or the change that you want to make.",
+    "With another agent, copy the text on [the install page](/install/). It tells the agent which page to read and what to answer.",
+    "To check a project, run `pip install teseu`. Write the parts of the project in [a base file](https://github.com/martonpaulo/teseu/blob/main/docs/reference/checker.md#the-base-file), then run `teseu check`.",
+    "Without an agent and without the checker, read [the twenty rules](/rules/). They are text, and they work in any language."
+  ],
+  "first_steps": [
+    "**In a new project,** choose the first folders before you write the first file: the core, the edges and the forms.",
+    "**In a project that already exists,** move no file on the first day. Write the records first, then add one check, then write the present breaks on its list of exceptions. [The adoption page](https://github.com/martonpaulo/teseu/blob/main/docs/reference/adoption.md) has the steps, with the cheapest first.",
+    "**In a prototype,** follow no rule. Keep one thing from the first day: no rule of the product lives only in a screen."
+  ],
+  "problems": [
+    {
+      "question": "A rule does not fit my project.",
+      "answer": "Leave it out, and write its number and the reason in the project's record. The rules page says when a rule is wrong for you, and the skill names the rules that it did not apply."
+    },
+    {
+      "question": "The checker refuses a file that must stay as it is.",
+      "answer": "Add an exception to the base file, with the rule, the file and the reason. An exception that matches nothing is an error, so the list only gets shorter."
+    },
+    {
+      "question": "The checker does not read my language.",
+      "answer": "It reads Python, Go, JavaScript and TypeScript. For another language, name in the base file what checks it instead."
+    },
+    {
+      "question": "A newer version of Teseu finds new problems.",
+      "answer": "Your project keeps the version that it pins. Try the new one with the update command of the runner. It pins the new version only if the project passes."
+    }
+  ],
+  "uninstall": [
+    "Run `pip uninstall teseu` for the checker, remove the step from your workflow for the action, and run `/plugin uninstall teseu@teseu` for the skill. Your project keeps its folders and its records, and needs nothing from Teseu to run."
+  ],
+  "faq": [
+    {
+      "question": "Is it free?",
+      "answer": "Yes. There is no paid version. It is MIT licensed, and anyone can read the code on GitHub."
+    },
+    {
+      "question": "Does it need Claude?",
+      "answer": "No. The rules are a page of text and the checker is a normal program. The skill for Claude is one way to use them."
+    },
+    {
+      "question": "Is it private?",
+      "answer": "Yes. The checker reads your project on your computer and sends nothing. The privacy page has the details."
+    }
+  ]
+}

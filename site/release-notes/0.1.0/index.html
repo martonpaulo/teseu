@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Teseu 0.1.0 | Teseu</title>
+  <meta name="description" content="What changed in Teseu 0.1.0.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e2233">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="Teseu">
+  <!-- Before the first paint and the stylesheets: the scroll-in motion hides sections only when
+       this ran, and a stored appearance choice applies without a flash (#420). -->
+  <script>(function () { document.documentElement.classList.add("js"); })();</script>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/look.css">
+  <link rel="stylesheet" href="/styles/accent.css">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script>(function () { var root = document.documentElement; var show = function () { root.classList.remove("font-wait"); }; if (!document.fonts) return; root.classList.add("font-wait"); setTimeout(show, 800); Promise.all(["100 1em \"Hanken Grotesk\"","100 1em \"Noto Serif\""].map(function (font) { return document.fonts.load(font); })).then(show, show); })();</script>
+  <script src="/scripts/main.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Teseu","item":"https://teseu.martonpaulo.com/"},{"@type":"ListItem","position":2,"name":"Release notes","item":"https://teseu.martonpaulo.com/release-notes/"},{"@type":"ListItem","position":3,"name":"0.1.0","item":"https://teseu.martonpaulo.com/release-notes/0.1.0/"}]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/" aria-label="Teseu home">
+        <img src="/assets/app-icon.png" width="36" height="36" alt="">
+        <span>Teseu</span>
+      </a>
+      <nav aria-label="Site pages">
+        <a href="/rules/">Rules</a>
+        <a href="/evidence/">Evidence</a>
+        <a href="/install/">Install</a>
+        <a href="/help/">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Teseu</a></li>
+          <li><a href="/release-notes/">Release notes</a></li>
+          <li aria-current="page">0.1.0</li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Teseu 0.1.0</h1>
+      <p class="hero-summary">What changed in Teseu 0.1.0.</p>
+    </section>
+
+    <section class="section" id="v0.1.0" aria-label="What changed in Teseu 0.1.0.">
+      <p>Released on <time datetime="2026-12-29">29 December 2026</time>.</p>
+      <p>The first version. Below 1.0.0 anything may change, the number of a rule included.</p>
+      <ul class="notes-list">
+        <li><strong>The rules</strong>, each with its reason and an example that runs, in <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/v0.1.0/docs/rules.md" rel="noopener">the rules page<span class="visually-hidden"> (opens in a new tab)</span></a>.</li>
+        <li><strong>The checker</strong> holds the rules that a program can judge, from one file, for Python, Go, JavaScript and TypeScript: <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/v0.1.0/docs/reference/checker.md" rel="noopener">the page of the checker<span class="visually-hidden"> (opens in a new tab)</span></a>.</li>
+        <li><strong>A runner</strong> keeps one pinned version of the checker in each project: <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/v0.1.0/docs/reference/runner.md" rel="noopener">how to start<span class="visually-hidden"> (opens in a new tab)</span></a>.</li>
+        <li><strong>A GitHub Action</strong>, <code>martonpaulo/teseu@v0.1.0</code>, runs the checker in a build.</li>
+        <li><strong>The skill</strong> for Claude Code reads the rules at the version that a project pins.</li>
+      </ul>
+      <p><a class="text-link" href="/release-notes/">All release notes</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Developed by <a target="_blank" href="https://martonpaulo.com" rel="author noopener">Marton Paulo<span class="visually-hidden"> (opens in a new tab)</span></a>. MIT licensed. Version 0.1.1. © <span data-site-year>2026</span> Marton Paulo.</p>
+      <nav aria-label="Site links">
+        <a href="/release-notes/">Release notes</a>
+        <a href="/privacy/">Privacy</a>
+        <a target="_blank" href="https://github.com/martonpaulo/teseu/issues/new?template=bug_report.yml&amp;title=Teseu%3A%20" rel="noopener">Report a bug<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a target="_blank" href="https://github.com/martonpaulo/teseu" rel="noopener">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

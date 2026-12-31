@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Release notes | Teseu</title>
+  <meta name="description" content="What changed in each version of Teseu.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e2233">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="Teseu">
+  <!-- Before the first paint and the stylesheets: the scroll-in motion hides sections only when
+       this ran, and a stored appearance choice applies without a flash (#420). -->
+  <script>(function () { document.documentElement.classList.add("js"); })();</script>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/look.css">
+  <link rel="stylesheet" href="/styles/accent.css">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script>(function () { var root = document.documentElement; var show = function () { root.classList.remove("font-wait"); }; if (!document.fonts) return; root.classList.add("font-wait"); setTimeout(show, 800); Promise.all(["100 1em \"Hanken Grotesk\"","100 1em \"Noto Serif\""].map(function (font) { return document.fonts.load(font); })).then(show, show); })();</script>
+  <script src="/scripts/main.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Teseu","item":"https://teseu.martonpaulo.com/"},{"@type":"ListItem","position":2,"name":"Release notes","item":"https://teseu.martonpaulo.com/release-notes/"}]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/" aria-label="Teseu home">
+        <img src="/assets/app-icon.png" width="36" height="36" alt="">
+        <span>Teseu</span>
+      </a>
+      <nav aria-label="Site pages">
+        <a href="/rules/">Rules</a>
+        <a href="/evidence/">Evidence</a>
+        <a href="/install/">Install</a>
+        <a href="/help/">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Teseu</a></li>
+          <li aria-current="page">Release notes</li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Release notes</h1>
+      <p class="hero-summary">What changed in each version of Teseu.</p>
+    </section>
+
+    <section class="section" id="v0.1.1" aria-labelledby="title-0.1.1">
+      <p class="eyebrow"><time datetime="2026-12-30">30 December 2026</time> <span class="pill">Latest</span></p>
+      <h2 id="title-0.1.1"><a href="/release-notes/0.1.1/">Teseu 0.1.1</a></h2>
+      <ul class="notes-list">
+        <li><strong>The README</strong> has an example of the GitHub Action that you can copy into a workflow (<a target="_blank" href="https://github.com/martonpaulo/teseu/issues/24" rel="noopener">#24<span class="visually-hidden"> (opens in a new tab)</span></a>).</li>
+        <li><strong>The checker is on PyPI</strong>: <code>pip install teseu</code>. The version there is 0.1.0.</li>
+        <li><strong>Rule 10</strong> says what an adapter does when two programs write one store.</li>
+        <li><strong>The evidence</strong> has a trial of a Mac app that got a second client.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="v0.1.0" aria-labelledby="title-0.1.0">
+      <p class="eyebrow"><time datetime="2026-12-29">29 December 2026</time></p>
+      <h2 id="title-0.1.0"><a href="/release-notes/0.1.0/">Teseu 0.1.0</a></h2>
+      <p>The first version. Below 1.0.0 anything may change, the number of a rule included.</p>
+      <ul class="notes-list">
+        <li><strong>The rules</strong>, each with its reason and an example that runs, in <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/v0.1.0/docs/rules.md" rel="noopener">the rules page<span class="visually-hidden"> (opens in a new tab)</span></a>.</li>
+        <li><strong>The checker</strong> holds the rules that a program can judge, from one file, for Python, Go, JavaScript and TypeScript: <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/v0.1.0/docs/reference/checker.md" rel="noopener">the page of the checker<span class="visually-hidden"> (opens in a new tab)</span></a>.</li>
+        <li><strong>A runner</strong> keeps one pinned version of the checker in each project: <a target="_blank" href="https://github.com/martonpaulo/teseu/blob/v0.1.0/docs/reference/runner.md" rel="noopener">how to start<span class="visually-hidden"> (opens in a new tab)</span></a>.</li>
+        <li><strong>A GitHub Action</strong>, <code>martonpaulo/teseu@v0.1.0</code>, runs the checker in a build.</li>
+        <li><strong>The skill</strong> for Claude Code reads the rules at the version that a project pins.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Developed by <a target="_blank" href="https://martonpaulo.com" rel="author noopener">Marton Paulo<span class="visually-hidden"> (opens in a new tab)</span></a>. MIT licensed. Version 0.1.1. © <span data-site-year>2026</span> Marton Paulo.</p>
+      <nav aria-label="Site links">
+        <a href="/release-notes/">Release notes</a>
+        <a href="/privacy/">Privacy</a>
+        <a target="_blank" href="https://github.com/martonpaulo/teseu/issues/new?template=bug_report.yml&amp;title=Teseu%3A%20" rel="noopener">Report a bug<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a target="_blank" href="https://github.com/martonpaulo/teseu" rel="noopener">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
