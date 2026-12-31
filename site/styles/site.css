@@ -5,7 +5,6 @@
    The site has one scheme, a dark one: it is night at sea, so the disc behind the sail is the moon. */
 
 :root {
-  color-scheme: dark;
   --wood: #8a5a36;
   --wood-dark: #744a2b;
   --keel: #5c3a21;

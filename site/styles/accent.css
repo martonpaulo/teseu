@@ -1,8 +1,7 @@
-/* The site's accent tokens, written by site.mjs from site-source/site.json (theme). Light only:
-   there is no dark palette and no appearance choice (workbench#2238). Edit site.json, never this file. */
+/* The site's accent tokens, written by site.mjs from site-source/site.json (theme). One scheme, dark:
+   there is no other palette and no appearance choice (workbench#2238, #3542). Edit site.json, never this file. */
 :root {
   --bg: #0e2233;
-  --band: #14324a;
   --surface: #1d4866;
   --surface-strong: #1d4866;
   --text: #f2ece0;
@@ -13,13 +12,14 @@
   --button-primary-fg: #14324a;
   --button-primary-bg: #f2b84b;
   --button-primary-bg-hover: var(--look-button-hover);
+  --shadow: none;
+  --icon-shadow: none;
+  --band: #14324a;
   --focus-ring: #f2b84b;
   --stage: #1d4866;
   --stage-text: #f2ece0;
   --key: #1d4866;
   --key-text: #f2ece0;
-  --shadow: none;
-  --icon-shadow: none;
   --hero-bg: #0b1c2a;
   --hero-surface: #14324a;
   --hero-text: #f2ece0;

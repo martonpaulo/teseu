@@ -1,21 +1,24 @@
 {
   "generator": "skill-deck skills/bench-setup/scripts/site.mjs",
-  "revision": "58d6a3854c3e74b06c72e222fc6159c3f6ffed65",
-  "appearance": "light",
+  "revision": "8dc7e367f1b0b5d7ea15b4ac7bbf17734aedea70",
+  "appearance": "dark",
   "files": {
-    "404.html": "c1d512ebe1ceb113cd5f2ee5a60562a1f6f7c3177b5181cf13a2afc50e0ac3d7",
-    "410.html": "257fce3b1c036b28f7aaa61a7ee31f7de9859cc9268def2ade77dd75741d6eeb",
-    "evidence/index.html": "5e7e0dfec91f0da295aeb6953c37fe1bbbe4f9b52c010dc7c8cf2ca560744d8d",
-    "help/index.html": "d60f2e0c55f1df6e224d499e6d8d6b4a2aec1339c0c0cebf7b066a69c0818250",
-    "index.html": "b321fd3b1d3217979c446bac1ef8267ed608a687001edfe271cb24a5c87b4519",
-    "install/index.html": "5b2bac206a368e8a00d9c83bad8ee3c3d45ae68719c5d0194daf39925c87690c",
-    "privacy/index.html": "d30b06ff5584f4f4f37e25e4d7f49819983ba0f7c1f2b37ea2c3fab5876bde75",
+    "404.html": "f081785e4f78ad4802ef175ee8e4b815d87858540a7a93bd503d3843aa84b688",
+    "410.html": "c9bc4b429130472b01a8edc11515c46f67edfe71baf8d4e3a414a7da364cdf5a",
+    "evidence/index.html": "c810a58330b613d14b211c403ff3c6224f73a531da3a25729e0b0e6c70b266de",
+    "help/index.html": "0870a84259394a698a1991fdac48e3df436f091841d4aab27283b1e2fe572a2e",
+    "index.html": "37a0f52a29f4ab341350584b7de069a57aa861ffe1952f56a34c514eabb6820a",
+    "install/index.html": "af8ecc4cdd2ccbcbefb5c0253a94bf4dea79bb51c6f32e2fda629bd5af767469",
+    "privacy/index.html": "4eb4a3a17a67a63081782222963c5a15101fef2e2cf23ccd5e0f44fcb92d0113",
+    "release-notes/0.1.0/index.html": "47b12207d2fb21e66216d14311d37b510d2a9e3698e2642084644a31722ccfda",
+    "release-notes/0.1.1/index.html": "590461f73d5dcf6bae660489650cc8618e4f237ff8dc16242161bcf1cbb4c811",
+    "release-notes/index.html": "8ad4b34d51cd8dc439b03de635995dee01a5d5b42e1acbd35c5d716e3b6d33d0",
     "robots.txt": "720811b8ab64217abcbfb849bf7cefd9871d1fcb686efa9a6cee06ca20f58565",
-    "rules/index.html": "42f83891fe6213f9a5fefc7d46f1ef7165cb9180731c4279261657fdf0ce5578",
+    "rules/index.html": "22b482889587122024d27e0d73eba4c3388502d753bd4797ae49d2f8c822b2ca",
     "scripts/main.js": "96d3923321d8aa4e063d60fd70a5969e7add0a7e0842968f50b8e008f38bfdc1",
     "sitemap.xml": "646e7e0404bb009a740901681ffd0a9334e8d1c7f1f8771c85aee48b773aae42",
-    "styles/accent.css": "14df7bad81c6873b73c813fb5ba51901a779d55d5456dc9ba4623118ce7e4b7f",
+    "styles/accent.css": "c011e2ec3954181443cdc3e32205a05775a9b5876f044a756e601c4238b40f45",
     "styles/look.css": "2591f4ff9fb9d2915ec3da74c618abd69fde22332f59889a85e47e363cbc5671",
-    "styles/main.css": "5e7a9e1d5563c27d350ab70d73f9ae6637b41290c43a8bcb8d3fb4e5959393fb"
+    "styles/main.css": "f21c6d02a7b4953986ee423a79bdb8381bd091b789b6d36149508d72b95d5955"
   }
 }

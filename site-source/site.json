@@ -21,10 +21,10 @@
     }
   },
   "theme": {
-    "mode": "light",
+    "mode": "dark",
     "look": {
       "palette": {
-        "light": {
+        "dark": {
           "page": "#0e2233",
           "band": "#14324a",
           "surface": "#1d4866",

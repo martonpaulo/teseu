@@ -49,7 +49,7 @@
 /* --- 1. Tokens --------------------------------------------------------------- */
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   /* Palette. Accent text (eyebrows, links) is small, so it needs 4.5:1 on
      --bg: #0067d6 gives 4.9:1. Filled buttons carry their own foreground and
