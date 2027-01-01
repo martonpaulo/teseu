@@ -188,6 +188,7 @@
 
 .home .hero-get .command,
 .begin .command {
+  align-items: center; /* one short line, also on a phone, where the library sets the icon at the top */
   width: 21rem;
   max-width: 100%;
   min-height: 3.375rem;
